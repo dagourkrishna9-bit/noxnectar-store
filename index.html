@@ -1175,10 +1175,11 @@ try {
 
   var rzp1 = new Razorpay(options);
 
-  document.getElementById('place-order-btn').onclick = function (e) {
-  var selectedPayment = document.querySelector('input[name="payment"]:checked');
-
-  if (selectedPayment && !selectedPayment.value.toLowerCase().includes('cod') && !selectedPayment.value.toLowerCase().includes('cash')) {
+   document.getElementById('place-order-btn').onclick = function (e) {
+  var codRadio = document.querySelector('input[value*="COD"], input[value*="Cash"], #COD');
+  if (codRadio && codRadio.checked) {
+    console.log("COD selected");
+  } else {
     e.preventDefault();
     rzp1.open();
   }
