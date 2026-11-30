@@ -1146,5 +1146,39 @@ try {
   console.error('NOXNECTAR Firebase initialization failed:', error);
 }
 </script>
+ <!-- 1. Payment Button -->
+<button id="rzp-button">Pay Now</button>
+
+<!-- 2. Razorpay Checkout Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+  var options = {
+    "key": "rzp_live_U6OruXDgSCXUFP", // Yahan apni 'rzp_live_...' wali Key ID daalo
+    "amount": "50000", // Amount paise mein hota hai (50000 = ₹500)
+    "currency": "INR",
+    "name": "NOXNECTAR",
+    "description": "Perfume Order",
+    "handler": function (response) {
+      // Payment successful hone par ye chalega
+      alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+    },
+    "prefill": {
+      "name": "",
+      "email": "",
+      "contact": ""
+    },
+    "theme": {
+      "color": "#000000"
+    }
+  };
+
+  var rzp1 = new Razorpay(options);
+
+  document.getElementById('rzp-button').onclick = function (e) {
+    rzp1.open();
+    e.preventDefault();
+  };
+</script>
 </body>
 </html>
