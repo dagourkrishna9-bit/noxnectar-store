@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -18,6 +18,7 @@
   --cream:#f7e9d5;
   --muted:#c9b9b0;
   --line:#55303a;
+  --card:#160a0f;
 }
 
 * { box-sizing:border-box; }
@@ -49,21 +50,40 @@ nav {
   background:#090608;
   border-bottom:1px solid #29151c;
   gap:20px;
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 
 nav img {
   width:145px;
-  height:100px;
+  height:70px;
   object-fit:contain;
 }
 
 nav .links {
   display:flex;
+  align-items:center;
   gap:25px;
   font:14px Arial;
 }
 
 nav .links a:hover { color:var(--gold); }
+
+.cart-trigger {
+  background:linear-gradient(100deg,#bd8a4b,#f3d7a4);
+  color:#1b0c0d;
+  border:none;
+  border-radius:25px;
+  padding:9px 18px;
+  font:bold 13px Arial;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.cart-trigger:hover { opacity:.9; }
 
 .hero {
   min-height:450px;
@@ -133,9 +153,27 @@ nav .links a:hover { color:var(--gold); }
   color:#1b0c0d;
   padding:13px 22px;
   font:bold 13px Arial;
+  border:none;
+  cursor:pointer;
+  text-align:center;
 }
 
-.btn:hover { opacity:.85; }
+.btn:hover { opacity:.88; }
+
+.btn-outline {
+  display:inline-block;
+  border-radius:30px;
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:9px 14px;
+  font:bold 11px Arial;
+  cursor:pointer;
+}
+
+.btn-outline:hover {
+  background:rgba(231, 193, 138, 0.12);
+}
 
 .features {
   display:flex;
@@ -177,6 +215,9 @@ h2 {
   border-radius:14px;
   background:linear-gradient(160deg,#1b0c12,#10090c);
   padding:14px 10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
 }
 
 .visual {
@@ -200,6 +241,8 @@ h2 {
   color:#e9c98f;
   font-size:10px;
   text-align:center;
+  white-space:pre-line;
+  padding:4px;
 }
 
 .product h3 {
@@ -216,7 +259,7 @@ h2 {
 
 .size {
   font:12px Arial;
-  margin:10px;
+  margin:8px;
 }
 
 .price {
@@ -224,9 +267,23 @@ h2 {
   margin:8px;
 }
 
+.card-actions {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:8px;
+}
+
 .product .btn {
   font-size:11px;
   padding:10px;
+  width:100%;
+}
+
+.muted {
+  font:12px Arial;
+  color:var(--muted);
+  padding:8px;
 }
 
 .notice {
@@ -300,6 +357,215 @@ footer a:hover { color:var(--gold); }
   color:#927f78;
 }
 
+/* ==================== CHECKOUT PAGE / MODAL STYLES ==================== */
+.checkout-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.82);
+  backdrop-filter:blur(5px);
+  z-index:999;
+  display:none;
+  justify-content:center;
+  align-items:flex-start;
+  overflow-y:auto;
+  padding:30px 15px;
+}
+
+.checkout-overlay.open {
+  display:flex;
+}
+
+.checkout-container {
+  background:#13090e;
+  border:1px solid var(--line);
+  border-radius:18px;
+  width:100%;
+  max-width:920px;
+  padding:28px;
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,0.85);
+}
+
+.checkout-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:15px;
+  margin-bottom:22px;
+}
+
+.checkout-header h2 {
+  font-size:24px;
+  margin:0;
+  color:var(--gold);
+}
+
+.close-checkout {
+  background:none;
+  border:1px solid var(--line);
+  color:var(--cream);
+  font-size:18px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.checkout-grid {
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:28px;
+}
+
+.checkout-section h3 {
+  font:16px Georgia;
+  color:var(--gold);
+  margin:0 0 14px;
+  border-bottom:1px solid #2d161e;
+  padding-bottom:8px;
+}
+
+.form-group {
+  margin-bottom:12px;
+  text-align:left;
+}
+
+.form-group label {
+  display:block;
+  font:12px Arial;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width:100%;
+  background:#0b0608;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 12px;
+  color:var(--cream);
+  font:13px Arial;
+  outline:none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color:var(--gold);
+}
+
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.cart-items-list {
+  max-height:260px;
+  overflow-y:auto;
+  margin-bottom:15px;
+}
+
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#0d0609;
+  border:1px solid #2d161e;
+  border-radius:10px;
+  padding:10px 12px;
+  margin-bottom:10px;
+  font:13px Arial;
+}
+
+.cart-item-info strong {
+  display:block;
+  color:#f4d8ad;
+  font-size:14px;
+}
+
+.cart-item-info span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.qty-controls {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.qty-btn {
+  background:#261119;
+  border:1px solid var(--line);
+  color:var(--cream);
+  width:26px;
+  height:26px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.summary-box {
+  background:#0d0609;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  font:13px Arial;
+}
+
+.summary-row {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+  color:var(--muted);
+}
+
+.summary-row.total {
+  border-top:1px solid var(--line);
+  padding-top:10px;
+  margin-top:10px;
+  font-size:17px;
+  font-weight:bold;
+  color:var(--gold);
+}
+
+.payment-options {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:14px 0;
+  font:13px Arial;
+}
+
+.payment-option {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#0b0608;
+  border:1px solid var(--line);
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.toast {
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:#2b111b;
+  border:1px solid var(--gold);
+  color:var(--cream);
+  padding:12px 18px;
+  border-radius:10px;
+  font:13px Arial;
+  z-index:1100;
+  display:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
 @media(max-width:850px) {
   .products { grid-template-columns:repeat(2,1fr); }
   .hero { grid-template-columns:1fr; text-align:center; }
@@ -310,6 +576,7 @@ footer a:hover { color:var(--gold); }
     justify-content:center;
   }
   footer { grid-template-columns:1fr 1fr; }
+  .checkout-grid { grid-template-columns:1fr; }
 }
 
 @media(max-width:520px) {
@@ -321,6 +588,7 @@ footer a:hover { color:var(--gold); }
     text-align:center;
   }
   footer { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -328,193 +596,465 @@ footer a:hover { color:var(--gold); }
 <body>
 
 <div class="top">
-✦ SIGNATURE FRAGRANCES | PREMIUM PRESENTATION | MADE IN INDIA ✦
+✦ SIGNATURE FRAGRANCES | PREMIUM PRESENTATION | FREE SHIPPING ON ALL ORDERS ✦
 </div>
 
 <nav>
+  <a href="#">
+    <img src="assets/favicon.png?v=3" alt="NOXNECTAR Perfumes">
+  </a>
 
-<a href="#">
-<img src="assets/favicon.png?v=3" alt="NOXNECTAR Perfumes">
-</a>
-
-<div class="links">
-<a href="#">Home</a>
-<a href="#shop">Shop</a>
-<a href="#discovery">Discovery Box</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
-</div>
-
+  <div class="links">
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#discovery">Discovery Box</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+    <button class="cart-trigger" onclick="openCheckout()">
+      🛍 Bag (<span id="cartCount">0</span>)
+    </button>
+  </div>
 </nav>
 
 <header class="hero">
+  <div>
+    <div class="eyebrow">N O X N E C T A R</div>
+    <h1>Luxury Fragrance<br>For Modern You</h1>
+    <p>
+      Discover your signature scent.
+      A collection designed to make every moment memorable.
+    </p>
+    <a class="btn" href="#shop">Explore Collection →</a>
+  </div>
 
-<div>
-<div class="eyebrow">N O X N E C T A R</div>
-
-<h1>Luxury Fragrance<br>For Modern You</h1>
-
-<p>
-Discover your signature scent.
-A collection designed to make every moment memorable.
-</p>
-
-<a class="btn" href="#shop">Explore Collection →</a>
-</div>
-
-<div class="bottle">
-<b>Ｎ</b>
-<small>NOXNECTAR<br>PERFUMES</small>
-</div>
-
+  <div class="bottle">
+    <b>Ｎ</b>
+    <small>NOXNECTAR<br>PERFUMES</small>
+  </div>
 </header>
 
 <div class="features">
-<span>✧ Signature Fragrances</span>
-<span>✧ Premium Presentation</span>
-<span>✧ Secure Packaging</span>
-<span>✧ India Based Brand</span>
+  <span>✧ Signature Fragrances</span>
+  <span>✧ Premium Presentation</span>
+  <span>✧ Secure Packaging</span>
+  <span>✧ India Based Brand</span>
 </div>
 
 <section class="products-wrap" id="shop">
+  <h2>Our Signature Collection</h2>
+  <div class="sub">
+    Five unique fragrances. Five distinct personalities. Find your signature scent.
+  </div>
 
-<h2>Our Signature Collection</h2>
+  <div class="products" id="productsGrid">
 
-<div class="sub">
-Five unique fragrances. Five distinct personalities. Find your signature scent.
-</div>
+    <div class="product">
+      <div>
+        <div class="visual">
+          <div class="mini">NOXNECTAR<br>OUD</div>
+        </div>
+        <h3>OUD MAJESTY</h3>
+        <p>Oud • Sandalwood • Royal</p>
+        <div class="size">100 ml</div>
+        <div class="price">₹999</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn" onclick="buyNow('OUD MAJESTY', 999, '100 ml')">Buy Now</button>
+        <button class="btn-outline" onclick="addToCart('OUD MAJESTY', 999, '100 ml')">+ Add to Bag</button>
+      </div>
+    </div>
 
-<div class="products" id="productsGrid">
+    <div class="product">
+      <div>
+        <div class="visual" style="background:radial-gradient(circle,#17354c,#10090c 70%)">
+          <div class="mini">NOXNECTAR<br>NIGHT</div>
+        </div>
+        <h3>NIGHT OUT</h3>
+        <p>Fresh • Spicy • Party Wear</p>
+        <div class="size">100 ml</div>
+        <div class="price">₹999</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn" onclick="buyNow('NIGHT OUT', 999, '100 ml')">Buy Now</button>
+        <button class="btn-outline" onclick="addToCart('NIGHT OUT', 999, '100 ml')">+ Add to Bag</button>
+      </div>
+    </div>
 
-<div class="product">
-<div class="visual">
-<div class="mini">NOXNECTAR<br>OUD</div>
-</div>
-<h3>OUD MAJESTY</h3>
-<p>Oud • Sandalwood • Royal</p>
-<div class="size">100 ml</div>
-<div class="price">₹999</div>
-<a class="btn" href="https://wa.me/918817861887?text=Interested%20in%20OUD%20MAJESTY">Enquire on WhatsApp</a>
-</div>
+    <div class="product">
+      <div>
+        <div class="visual" style="background:radial-gradient(circle,#70203b,#10090c 70%)">
+          <div class="mini">NOXNECTAR<br>LOVE</div>
+        </div>
+        <h3>SOULMATE</h3>
+        <p>Romantic • Floral • Seductive</p>
+        <div class="size">100 ml</div>
+        <div class="price">₹999</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn" onclick="buyNow('SOULMATE', 999, '100 ml')">Buy Now</button>
+        <button class="btn-outline" onclick="addToCart('SOULMATE', 999, '100 ml')">+ Add to Bag</button>
+      </div>
+    </div>
 
-<div class="product">
-<div class="visual" style="background:radial-gradient(circle,#17354c,#10090c 70%)">
-<div class="mini">NOXNECTAR<br>NIGHT</div>
-</div>
-<h3>NIGHT OUT</h3>
-<p>Fresh • Spicy • Party Wear</p>
-<div class="size">100 ml</div>
-<div class="price">₹999</div>
-<a class="btn" href="https://wa.me/918817861887?text=Interested%20in%20NIGHT%20OUT">Enquire on WhatsApp</a>
-</div>
+    <div class="product">
+      <div>
+        <div class="visual" style="background:radial-gradient(circle,#34404a,#10090c 70%)">
+          <div class="mini">NOXNECTAR<br>NOIR</div>
+        </div>
+        <h3>DICTATOR</h3>
+        <p>Bold • Woody • Confident</p>
+        <div class="size">100 ml</div>
+        <div class="price">₹999</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn" onclick="buyNow('DICTATOR', 999, '100 ml')">Buy Now</button>
+        <button class="btn-outline" onclick="addToCart('DICTATOR', 999, '100 ml')">+ Add to Bag</button>
+      </div>
+    </div>
 
-<div class="product">
-<div class="visual" style="background:radial-gradient(circle,#70203b,#10090c 70%)">
-<div class="mini">NOXNECTAR<br>LOVE</div>
-</div>
-<h3>SOULMATE</h3>
-<p>Romantic • Floral • Seductive</p>
-<div class="size">100 ml</div>
-<div class="price">₹999</div>
-<a class="btn" href="https://wa.me/918817861887?text=Interested%20in%20SOULMATE">Enquire on WhatsApp</a>
-</div>
+    <div class="product">
+      <div>
+        <div class="visual" style="background:radial-gradient(circle,#27482c,#10090c 70%)">
+          <div class="mini">NOXNECTAR<br>AURA</div>
+        </div>
+        <h3>AURA</h3>
+        <p>Fresh • Clean • Everyday</p>
+        <div class="size">100 ml</div>
+        <div class="price">₹999</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn" onclick="buyNow('AURA', 999, '100 ml')">Buy Now</button>
+        <button class="btn-outline" onclick="addToCart('AURA', 999, '100 ml')">+ Add to Bag</button>
+      </div>
+    </div>
 
-<div class="product">
-<div class="visual" style="background:radial-gradient(circle,#34404a,#10090c 70%)">
-<div class="mini">NOXNECTAR<br>NOIR</div>
-</div>
-<h3>DICTATOR</h3>
-<p>Bold • Woody • Confident</p>
-<div class="size">100 ml</div>
-<div class="price">₹999</div>
-<a class="btn" href="https://wa.me/918817861887?text=Interested%20in%20DICTATOR">Enquire on WhatsApp</a>
-</div>
+  </div>
 
-<div class="product">
-<div class="visual" style="background:radial-gradient(circle,#27482c,#10090c 70%)">
-<div class="mini">NOXNECTAR<br>AURA</div>
-</div>
-<h3>AURA</h3>
-<p>Fresh • Clean • Everyday</p>
-<div class="size">100 ml</div>
-<div class="price">₹999</div>
-<a class="btn" href="https://wa.me/918817861887?text=Interested%20in%20AURA">Enquire on WhatsApp</a>
-</div>
-
-</div>
-
-<div class="notice">
-Online checkout and UPI/card payments are not enabled yet.
-Product enquiries are handled through WhatsApp while payment-gateway approval is pending.
-</div>
-
+  <div class="notice">
+    Select your signature fragrances, add them to your bag, and complete your shipping details at checkout.
+    Orders are confirmed immediately via WhatsApp & UPI/COD options.
+  </div>
 </section>
 
 <section class="discovery" id="discovery">
-
-<div class="symbol">✦ ✦ ✦</div>
-
-<div>
-<div class="eyebrow">DISCOVERY BOX</div>
-
-<h2>Try All 5 Fragrances</h2>
-
-<p>
-NOXNECTAR Discovery Box · 5 × 8 ml<br>
-Ask us for current availability and pricing.
-</p>
-
-<a class="btn" href="https://wa.me/918817861887?text=Interested%20in%20the%20NOXNECTAR%20Discovery%20Box">
-Enquire Now →
-</a>
-</div>
-
+  <div class="symbol">✦ ✦ ✦</div>
+  <div>
+    <div class="eyebrow">DISCOVERY BOX</div>
+    <h2>Try All 5 Fragrances</h2>
+    <p>
+      NOXNECTAR Discovery Box · 5 × 8 ml · ₹499<br>
+      Experience all five signature scents before choosing your full bottle.
+    </p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+      <button class="btn" onclick="buyNow('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
+        Buy Discovery Box — ₹499 →
+      </button>
+      <button class="btn-outline" onclick="addToCart('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
+        + Add to Bag
+      </button>
+    </div>
+  </div>
 </section>
 
 <section class="about" id="about">
-
-<h2>About NOXNECTAR</h2>
-
-<p>
-NOXNECTAR is a fragrance brand built around expressive scents,
-refined presentation and accessible luxury.
-Explore the collection and contact our team for product details,
-availability and ordering assistance.
-</p>
-
+  <h2>About NOXNECTAR</h2>
+  <p>
+    NOXNECTAR is a fragrance brand built around expressive scents,
+    refined presentation and accessible luxury.
+    Explore the collection and order directly online or contact our team for assistance.
+  </p>
 </section>
 
 <footer id="contact">
+  <div>
+    <h3>NOXNECTAR PERFUMES</h3>
+    <p>
+      Luxury fragrance for modern you.<br>
+      Brand enquiries and order assistance.
+    </p>
+  </div>
 
-<div>
-<h3>NOXNECTAR PERFUMES</h3>
-<p>
-Luxury fragrance for modern you.<br>
-Brand enquiries and order assistance.
-</p>
-</div>
+  <div>
+    <h3>Explore</h3>
+    <a href="#shop">Shop</a>
+    <a href="#discovery">Discovery Box</a>
+    <a href="#about">About Us</a>
+    <a href="javascript:void(0)" onclick="openCheckout()">Checkout Bag</a>
+  </div>
 
-<div>
-<h3>Explore</h3>
-<a href="#shop">Shop</a>
-<a href="#discovery">Discovery Box</a>
-<a href="#about">About Us</a>
-</div>
-
-<div>
-<h3>Contact</h3>
-<a href="https://wa.me/918817861887">WhatsApp: +91 88178 61887</a>
-<a href="mailto:contact@noxnectar.in">contact@noxnectar.in</a>
-</div>
-
+  <div>
+    <h3>Contact</h3>
+    <a href="https://wa.me/918817861887">WhatsApp: +91 88178 61887</a>
+    <a href="mailto:contact@noxnectar.in">contact@noxnectar.in</a>
+  </div>
 </footer>
 
 <div class="legal">
-© 2026 NOXNECTAR Perfumes. All rights reserved.<br>
-Terms & Conditions · Privacy Policy · Shipping Policy · Cancellation & Refund Policy<br>
-Catalogue and enquiry website. Product availability and prices are confirmed before order acceptance. Complete accurate legal disclosures and policies before enabling online payments.
+  © 2026 NOXNECTAR Perfumes. All rights reserved.<br>
+  Terms & Conditions · Privacy Policy · Shipping Policy · Cancellation & Refund Policy
 </div>
 
+<!-- ==================== CHECKOUT PAGE MODAL ==================== -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-container">
+    <div class="checkout-header">
+      <h2>✦ NOXNECTAR Secure Checkout</h2>
+      <button class="close-checkout" onclick="closeCheckout()" title="Close">✕</button>
+    </div>
+
+    <div id="emptyCartMsg" style="text-align:center; padding:40px 10px; display:none;">
+      <p style="font:16px Arial; color:var(--muted); margin-bottom:20px;">
+        Your shopping bag is currently empty.
+      </p>
+      <button class="btn" onclick="closeCheckout()">Continue Shopping</button>
+    </div>
+
+    <form id="checkoutForm" class="checkout-grid" onsubmit="handlePlaceOrder(event)">
+      <!-- Left: Shipping Details -->
+      <div class="checkout-section">
+        <h3>1. Delivery Address</h3>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="custName" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone / WhatsApp Number *</label>
+            <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+          </div>
+          <div class="form-group">
+            <label>Email (Optional)</label>
+            <input type="email" id="custEmail" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Complete Street Address / House No. *</label>
+          <textarea id="custAddress" rows="2" required placeholder="House/Flat No., Building, Street, Area"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" id="custCity" required placeholder="e.g. Indore, Mumbai">
+          </div>
+          <div class="form-group">
+            <label>Pincode *</label>
+            <input type="text" id="custPincode" required pattern="[0-9]{6}" placeholder="6-digit Pincode">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>State *</label>
+          <input type="text" id="custState" required placeholder="e.g. Madhya Pradesh">
+        </div>
+
+        <h3 style="margin-top:20px;">2. Payment Method</h3>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="UPI (GPay / PhonePe / Paytm)" checked>
+            <span><strong>UPI Payment</strong> (Pay via UPI QR / Link on confirmation)</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="Cash on Delivery (COD)">
+            <span><strong>Cash on Delivery (COD)</strong></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="checkout-section">
+        <h3>3. Order Summary</h3>
+        <div class="cart-items-list" id="checkoutItemsList"></div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotalAmount">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span style="color:#8ce99a;">FREE</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Payable</span>
+            <span id="totalAmount">₹0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%; margin-top:18px; font-size:14px; padding:15px;">
+          Confirm & Place Order →
+        </button>
+        <p style="font:11px Arial; color:var(--muted); text-align:center; margin-top:10px;">
+          Clicking "Confirm & Place Order" sends your invoice directly to NOXNECTAR Order Desk via WhatsApp.
+        </p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toastMsg">Added to bag!</div>
+
+<!-- ==================== CART & CHECKOUT SCRIPT ==================== -->
+<script>
+const WHATSAPP_NUMBER = '918817861887';
+let cart = JSON.parse(localStorage.getItem('noxnectar_cart') || '[]');
+
+function saveCart() {
+  localStorage.setItem('noxnectar_cart', JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = totalQty;
+}
+
+function showToast(text) {
+  const toast = document.getElementById('toastMsg');
+  toast.textContent = text;
+  toast.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    toast.style.display = 'none';
+  }, 2500);
+}
+
+function addToCart(name, price, size = '100 ml') {
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ name, price: Number(price), size, qty: 1 });
+  }
+  saveCart();
+  showToast(`✓ ${name} added to your bag`);
+}
+
+function buyNow(name, price, size = '100 ml') {
+  const existing = cart.find(item => item.name === name);
+  if (!existing) {
+    cart.push({ name, price: Number(price), size, qty: 1 });
+    saveCart();
+  }
+  openCheckout();
+}
+
+function changeQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+  saveCart();
+  renderCheckoutItems();
+}
+
+function openCheckout() {
+  document.getElementById('checkoutOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderCheckoutItems();
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderCheckoutItems() {
+  const list = document.getElementById('checkoutItemsList');
+  const form = document.getElementById('checkoutForm');
+  const emptyMsg = document.getElementById('emptyCartMsg');
+
+  if (cart.length === 0) {
+    form.style.display = 'none';
+    emptyMsg.style.display = 'block';
+    return;
+  }
+
+  form.style.display = 'grid';
+  emptyMsg.style.display = 'none';
+  list.innerHTML = '';
+
+  let subtotal = 0;
+
+  cart.forEach((item, idx) => {
+    const itemTotal = item.price * item.qty;
+    subtotal += itemTotal;
+
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-info">
+        <strong>${item.name}</strong>
+        <span>${item.size} · ₹${item.price.toLocaleString('en-IN')} each</span>
+      </div>
+      <div class="qty-controls">
+        <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+        <span>${item.qty}</span>
+        <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+
+  document.getElementById('subtotalAmount').textContent = '₹' + subtotal.toLocaleString('en-IN');
+  document.getElementById('totalAmount').textContent = '₹' + subtotal.toLocaleString('en-IN');
+}
+
+function handlePlaceOrder(e) {
+  e.preventDefault();
+  if (cart.length === 0) return;
+
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  const city = document.getElementById('custCity').value.trim();
+  const pincode = document.getElementById('custPincode').value.trim();
+  const state = document.getElementById('custState').value.trim();
+  const payment = document.querySelector('input[name="payMethod"]:checked').value;
+
+  const orderId = 'NOX-' + Math.floor(100000 + Math.random() * 900000);
+  let subtotal = 0;
+
+  const itemsText = cart.map((item, i) => {
+    const lineTotal = item.price * item.qty;
+    subtotal += lineTotal;
+    return `${i + 1}. ${item.name} (${item.size}) x ${item.qty} = ₹${lineTotal.toLocaleString('en-IN')}`;
+  }).join('\n');
+
+  const message =
+`✦ *NEW ORDER — NOXNECTAR PERFUMES* ✦
+*Order ID:* ${orderId}
+
+*Items Ordered:*
+${itemsText}
+
+*Total Payable:* ₹${subtotal.toLocaleString('en-IN')} (Free Shipping)
+*Payment Mode:* ${payment}
+
+*Delivery Details:*
+Name: ${name}
+Phone: ${phone}${email ? `\nEmail: ${email}` : ''}
+Address: ${address}, ${city}, ${state} - ${pincode}`;
+
+  // Clear cart after order
+  cart = [];
+  saveCart();
+  closeCheckout();
+
+  // Open WhatsApp with full order summary
+  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+}
+
+// Initialize badge on page load
+updateCartBadge();
+</script>
+
+<!-- ==================== FIREBASE DYNAMIC PRODUCTS ==================== -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getFirestore, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -522,7 +1062,6 @@ import { firebaseConfig } from './firebase-config.js';
 
 const grid = document.getElementById('productsGrid');
 const initialCatalogue = grid.innerHTML;
-const whatsappNumber = '918817861887';
 const notice = document.querySelector('.notice');
 
 function element(tag, className, value) {
@@ -531,6 +1070,7 @@ function element(tag, className, value) {
   if (value !== undefined) el.textContent = String(value);
   return el;
 }
+
 function drawProducts(products) {
   grid.replaceChildren();
   const visible = products.filter(p => p.visible !== false);
@@ -538,8 +1078,11 @@ function drawProducts(products) {
     grid.append(element('p', 'sub', 'No fragrances are currently available. Please check back soon.'));
     return;
   }
+
   for (const p of visible) {
     const card = element('div', 'product');
+    const topWrap = element('div');
+
     const visual = element('div', 'visual');
     if (typeof p.imageUrl === 'string' && /^https:\/\//i.test(p.imageUrl)) {
       const img = document.createElement('img');
@@ -551,32 +1094,47 @@ function drawProducts(products) {
     } else {
       visual.append(element('div', 'mini', 'NOXNECTAR\n' + (p.name || 'PERFUME')));
     }
-    card.append(visual);
-    card.append(element('h3', '', p.name || 'NOXNECTAR Fragrance'));
-    card.append(element('p', '', p.description || 'Signature fragrance'));
-    card.append(element('div', 'size', p.size || '100 ml'));
+
+    const pName = p.name || 'NOXNECTAR Fragrance';
+    const pSize = p.size || '100 ml';
     const price = Number(p.price);
-    card.append(element('div', 'price', Number.isFinite(price) ? '₹' + price.toLocaleString('en-IN') : 'Price on request'));
+
+    topWrap.append(visual);
+    topWrap.append(element('h3', '', pName));
+    topWrap.append(element('p', '', p.description || 'Signature fragrance'));
+    topWrap.append(element('div', 'size', pSize));
+    topWrap.append(element('div', 'price', Number.isFinite(price) ? '₹' + price.toLocaleString('en-IN') : 'Price on request'));
+
+    card.append(topWrap);
+
     const stock = Number(p.stock);
     const available = p.inStock !== false && (!Number.isFinite(stock) || stock > 0);
-    if (available) {
-      const a = element('a', 'btn', 'Enquire on WhatsApp');
-      a.href = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Interested in ' + (p.name || 'NOXNECTAR perfume'));
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      card.append(a);
+
+    if (available && Number.isFinite(price)) {
+      const actions = element('div', 'card-actions');
+
+      const buyBtn = element('button', 'btn', 'Buy Now');
+      buyBtn.onclick = () => window.buyNow(pName, price, pSize);
+
+      const addBtn = element('button', 'btn-outline', '+ Add to Bag');
+      addBtn.onclick = () => window.addToCart(pName, price, pSize);
+
+      actions.append(buyBtn, addBtn);
+      card.append(actions);
     } else {
       card.append(element('div', 'muted', 'Currently unavailable'));
     }
+
     grid.append(card);
   }
 }
+
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
-      grid.innerHTML = initialCatalogue; // Show original five perfumes until products are added in admin.
+      grid.innerHTML = initialCatalogue;
       return;
     }
     drawProducts(snapshot.docs.map(doc => doc.data()));
