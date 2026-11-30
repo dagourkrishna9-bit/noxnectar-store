@@ -884,7 +884,7 @@ footer a:hover { color:var(--gold); }
           </div>
         </div>
 
-        <button type="submit" class="btn" style="width:100%; margin-top:18px; font-size:14px; padding:15px;">
+        <button id="place-order-btn" type="submit" class="btn" style="width:100%; margin-top:14px;">
           Confirm & Place Order →
         </button>
         <p style="font:11px Arial; color:var(--muted); text-align:center; margin-top:10px;">
@@ -1175,7 +1175,7 @@ try {
 
   var rzp1 = new Razorpay(options);
 
-  document.getElementById('rzp-button').onclick = function (e) {
+  document.getElementById('place-order-btn').onclick = function (e) {
     rzp1.open();
     e.preventDefault();
   };
