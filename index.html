@@ -1176,9 +1176,13 @@ try {
   var rzp1 = new Razorpay(options);
 
   document.getElementById('place-order-btn').onclick = function (e) {
-    rzp1.open();
+  var selectedPayment = document.querySelector('input[name="payment"]:checked');
+
+  if (selectedPayment && !selectedPayment.value.toLowerCase().includes('cod') && !selectedPayment.value.toLowerCase().includes('cash')) {
     e.preventDefault();
-  };
+    rzp1.open();
+  }
+};
 </script>
 </body>
 </html>
