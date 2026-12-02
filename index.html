@@ -1056,23 +1056,49 @@ Total: ₹${subtotal.toLocaleString('en-IN')} (Free Shipping)
 Payment: ${paymentStatus}
 Delivery Address: ${fullAddress}`;
 
+    const orderDate = new Date().toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+
+    const emailData = {
+      order_id: orderId,
+      order_date: orderDate,
+      name: name,
+      phone: phone,
+      customer_email: email,
+      address: fullAddress,
+      payment_mode: paymentStatus,
+      items: itemsText,
+      total: subtotal.toLocaleString('en-IN')
+    };
+
     if (typeof emailjs !== "undefined") {
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_ORDER_TEMPLATE_ID, {
-        order_id: orderId,
-        name: name,
-        phone: phone,
-        customer_email: email,
-        address: fullAddress,
-        payment_mode: paymentStatus,
-        orders: ordersArray,
-        cost: { shipping: "0" },
-        order_details: orderSummaryText,
-        total: subtotal.toLocaleString('en-IN')
+      // 1. Aapke paas (Admin Email)
+      emailjs.send(EMAILJS_SERVICE_ID, "template_b88zumc", {
+        ...emailData,
+        to_email: "noxnectar.official@gmail.com"
       }).then(() => {
-        console.log("Order & Customer emails sent!");
+        console.log("Admin email sent!");
       }).catch((err) => {
-        console.error("EmailJS Error:", err);
+        console.error("Admin EmailJS Error:", err);
       });
+
+      // 2. Customer ke paas (Wahi same Order Confirmed template)
+      if (email) {
+        emailjs.send(EMAILJS_SERVICE_ID, "template_b88zumc", {
+          ...emailData,
+          to_email: email
+        }).then(() => {
+          console.log("Customer email sent!");
+        }).catch((err) => {
+          console.error("Customer EmailJS Error:", err);
+        });
+      }
     }
 
     fetch('https://noxnectar-store.vercel.app/api/order', {
