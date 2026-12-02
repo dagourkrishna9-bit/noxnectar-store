@@ -1183,7 +1183,7 @@ try {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify 
      //Form fields yahan grab karein)
-     
+     emailjs.send("service_5h79a3y", "template_uj3qb1n", {name: document.getElementById('name').value, phone: document.getElementById('phone').value});
         amount: 499
     })
 })
