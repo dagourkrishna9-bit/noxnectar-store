@@ -1045,9 +1045,7 @@ Address: ${address}, ${city}, ${state} - ${pincode}`;
   saveCart();
   closeCheckout();
 
-  // Open WhatsApp with full order summary
-  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(waUrl, '_blank', 'noopener,noreferrer');
+
 }
 
 // Initialize badge on page load
@@ -1175,30 +1173,41 @@ try {
 
   var rzp1 = new Razorpay(options);
 
-   document.getElementById('place-order-btn').onclick = function (e) {
-  var codRadio = document.querySelector('input[value*="COD"], input[value*="Cash"], #COD');
+    document.getElementById('place-order-btn').onclick = function (e) {
+  e.preventDefault();
+
+  var codRadio = document.querySelector('input[value="COD"], input[value="Cash"], #COD');
+  var orderId = "NX" + Math.floor(100000 + Math.random() * 900000);
+  var userName = document.getElementById('name')?.value || "Customer";
+  var userPhone = document.getElementById('phone')?.value || "N/A";
+
   if (codRadio && codRadio.checked) {
-   fetch('https://noxnectar-store.vercel.app/api/order', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    name: document.getElementById('name')?.value,
-    phone: document.getElementById('phone')?.value,
-    amount: 499
-  })
-})
-.then(res => res.json())
-.then(data => {
-  alert('Order placed!');
-  emailjs.send("service_5h79a3y", "template_uj3qb1n", {
-    name: document.getElementById('name')?.value,
-    phone: document.getElementById('phone')?.value
-  });
-})
-.catch(err => console.error(err));
+    emailjs.send("service_5h79a3y", "template_uj3qb1n", {
+      order_id: orderId,
+      name: userName,
+      phone: userPhone
+    }).then(function () {
+      console.log("Email sent successfully!");
+    }).catch(function (err) {
+      console.error("EmailJS Error:", err);
+    });
+
+    fetch('https://noxnectar-store.vercel.app/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderId: orderId,
+        name: userName,
+        phone: userPhone,
+        amount: 499
+      })
+    }).catch(err => console.error(err));
+
+    alert("HAPPY SHOPPING!\nAapka Order ID: " + orderId);
   } else {
-    e.preventDefault();
     rzp1.open();
+  }
+};
   }
 };
 </script>
