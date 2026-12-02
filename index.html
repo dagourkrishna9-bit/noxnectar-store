@@ -1040,38 +1040,42 @@ Name: ${name}
 Phone: ${phone}${email ? `\nEmail: ${email}` : ''}
 Address: ${address}, ${city}, ${state} - ${pincode}`;
 
-  // Clear cart after order
+ // Clear cart and close checkout
   cart = [];
   saveCart();
- 
-    if (typeof emailjs !== "undefined") {
-      emailjs.send("service_5h79a3y", "template_uj3qb1n", {
-        order_id: orderId,
-        name: name,
-        phone: phone,
-        email: email || "N/A",
-        address: `${address}, ${city}, ${state} - ${pincode}`,
-        payment: payment,
-        total: subtotal
-      }).then(() => {
-        console.log("Email sent!");
-      }).catch((err) => {
-        console.error("EmailJS Error:", err);
-      });
-    }
+  closeCheckout();
 
-    fetch('https://noxnectar-store.vercel.app/api/order', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        orderId: orderId,
-        name: name,
-        phone: phone,
-        amount: subtotal
-      })
-    }).catch(err => console.error(err));
+  if (typeof emailjs !== "undefined") {
+    emailjs.send("service_5h79a3y", "template_uj3qb1n", {
+      order_id: orderId,
+      name: name,
+      phone: phone,
+      email: email || "N/A",
+      address: `${address}, ${city}, ${state} - ${pincode}`,
+      payment: payment,
+      items: itemsText,
+      total: subtotal,
+      message: message
+    }).then(() => {
+      console.log("Email sent!");
+    }).catch((err) => {
+      console.error("EmailJS Error:", err);
+    });
+  }
 
-    alert("HAPPY SHOPPING!\nAapka Order ID: " + orderId);
+  fetch('https://noxnectar-store.vercel.app/api/order', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      orderId: orderId,
+      name: name,
+      phone: phone,
+      amount: subtotal
+    })
+  }).catch(err => console.error(err));
+
+  alert("HAPPY SHOPPING!\nAapka Order ID: " + orderId);
+}
 
 // Initialize badge on page load
 updateCartBadge();
