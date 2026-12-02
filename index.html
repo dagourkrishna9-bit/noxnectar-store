@@ -1,6 +1,8 @@
  <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script emailjs.init("hwEcvEJNbI8nN_FH6")
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOXNECTAR Perfumes | Luxury Fragrances</title>
@@ -1190,6 +1192,7 @@ try {
 })
 .then(res => res.json())
 .then(data => alert('Order placed!'))
+ emailjs.send("service_5h79a3y", "template_uj3qb1n", {name: document.getElementById('name').value, phone: document.getElementById('phone').value, order_details: "Order details here"})
 .catch(err => console.error(err));
   } else {
     e.preventDefault();
