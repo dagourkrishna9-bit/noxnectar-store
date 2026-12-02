@@ -1043,8 +1043,7 @@ Address: ${address}, ${city}, ${state} - ${pincode}`;
   // Clear cart after order
   cart = [];
   saveCart();
-  const orderId = "NX" + Math.floor(100000 + Math.random() * 900000);
-
+ 
     if (typeof emailjs !== "undefined") {
       emailjs.send("service_5h79a3y", "template_uj3qb1n", {
         order_id: orderId,
