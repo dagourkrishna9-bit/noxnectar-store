@@ -732,7 +732,7 @@ footer a:hover { color:var(--gold); }
 
   <div class="notice">
     Select your signature fragrances, add them to your bag, and complete your shipping details at checkout.
-    Orders are confirmed immediately via WhatsApp & UPI/COD options.
+    Orders are confirmed immediately via Email with Online Payment (Razorpay) & COD options.
   </div>
 </section>
 
@@ -825,8 +825,8 @@ footer a:hover { color:var(--gold); }
             <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
           </div>
           <div class="form-group">
-            <label>Email (Optional)</label>
-            <input type="email" id="custEmail" placeholder="you@example.com">
+            <label>Email Address * (for Order Receipt)</label>
+            <input type="email" id="custEmail" required placeholder="you@example.com">
           </div>
         </div>
 
@@ -854,8 +854,8 @@ footer a:hover { color:var(--gold); }
         <h3 style="margin-top:20px;">2. Payment Method</h3>
         <div class="payment-options">
           <label class="payment-option">
-            <input type="radio" name="payMethod" value="UPI (GPay / PhonePe / Paytm)" checked>
-            <span><strong>UPI Payment</strong> (Pay via UPI QR / Link on confirmation)</span>
+            <input type="radio" name="payMethod" value="Online Payment (Razorpay)" checked>
+            <span><strong>Online Payment</strong> (UPI / Cards / NetBanking via Razorpay)</span>
           </label>
           <label class="payment-option">
             <input type="radio" name="payMethod" value="Cash on Delivery (COD)">
@@ -888,7 +888,7 @@ footer a:hover { color:var(--gold); }
           Confirm & Place Order →
         </button>
         <p style="font:11px Arial; color:var(--muted); text-align:center; margin-top:10px;">
-          Clicking "Confirm & Place Order" sends your invoice directly to NOXNECTAR Order Desk via WhatsApp.
+          Order confirmation and receipt will be sent directly to your Email.
         </p>
       </div>
     </form>
@@ -897,9 +897,17 @@ footer a:hover { color:var(--gold); }
 
 <div class="toast" id="toastMsg">Added to bag!</div>
 
+<!-- ==================== RAZORPAY & EMAILJS SDKs ==================== -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
+
 <!-- ==================== CART & CHECKOUT SCRIPT ==================== -->
 <script>
-const WHATSAPP_NUMBER = '918817861887';
+const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
+const EMAILJS_SERVICE_ID = "service_5h79a3y";
+const EMAILJS_ORDER_TEMPLATE_ID = "template_u87hnrr";
+
 let cart = JSON.parse(localStorage.getItem('noxnectar_cart') || '[]');
 
 function saveCart() {
@@ -1019,65 +1027,115 @@ function handlePlaceOrder(e) {
   const orderId = 'NOX-' + Math.floor(100000 + Math.random() * 900000);
   let subtotal = 0;
 
-  const itemsText = cart.map((item, i) => {
+  const ordersArray = cart.map((item) => {
     const lineTotal = item.price * item.qty;
     subtotal += lineTotal;
+    return {
+      name: `${item.name} (${item.size})`,
+      units: item.qty,
+      price: lineTotal.toLocaleString('en-IN')
+    };
+  });
+
+  const itemsText = cart.map((item, i) => {
+    const lineTotal = item.price * item.qty;
     return `${i + 1}. ${item.name} (${item.size}) x ${item.qty} = ₹${lineTotal.toLocaleString('en-IN')}`;
   }).join('\n');
 
-  const message =
-`✦ *NEW ORDER — NOXNECTAR PERFUMES* ✦
-*Order ID:* ${orderId}
+  const fullAddress = `${address}, ${city}, ${state} - ${pincode}`;
 
-*Items Ordered:*
-${itemsText}
+  function finalizeOrder(paymentId) {
+    const paymentStatus = paymentId
+      ? `Online Paid (Razorpay ID: ${paymentId})`
+      : payment;
 
-*Total Payable:* ₹${subtotal.toLocaleString('en-IN')} (Free Shipping)
-*Payment Mode:* ${payment}
+    const orderSummaryText =
+`${itemsText}
 
-*Delivery Details:*
-Name: ${name}
-Phone: ${phone}${email ? `\nEmail: ${email}` : ''}
-Address: ${address}, ${city}, ${state} - ${pincode}`;
+Total: ₹${subtotal.toLocaleString('en-IN')} (Free Shipping)
+Payment: ${paymentStatus}
+Delivery Address: ${fullAddress}`;
 
- // Clear cart and close checkout
-  cart = [];
-  saveCart();
-  closeCheckout();
+    if (typeof emailjs !== "undefined") {
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_ORDER_TEMPLATE_ID, {
+        order_id: orderId,
+        name: name,
+        phone: phone,
+        customer_email: email,
+        address: fullAddress,
+        payment_mode: paymentStatus,
+        orders: ordersArray,
+        cost: { shipping: "0" },
+        order_details: orderSummaryText,
+        total: subtotal.toLocaleString('en-IN')
+      }).then(() => {
+        console.log("Order & Customer emails sent!");
+      }).catch((err) => {
+        console.error("EmailJS Error:", err);
+      });
+    }
 
-  if (typeof emailjs !== "undefined") {
-    emailjs.send("service_5h79a3y", "template_uj3qb1n", {
-      order_id: orderId,
-      name: name,
-      phone: phone,
-      email: email || "N/A",
-      address: `${address}, ${city}, ${state} - ${pincode}`,
-      payment: payment,
-      items: itemsText,
-      total: subtotal,
-      message: message
-    }).then(() => {
-      console.log("Email sent!");
-    }).catch((err) => {
-      console.error("EmailJS Error:", err);
-    });
+    fetch('https://noxnectar-store.vercel.app/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderId: orderId,
+        name: name,
+        phone: phone,
+        email: email,
+        amount: subtotal,
+        paymentId: paymentId || 'COD'
+      })
+    }).catch(err => console.error(err));
+
+    cart = [];
+    saveCart();
+    closeCheckout();
+
+    alert(
+      "HAPPY SHOPPING!\n" +
+      "Aapka Order ID: " + orderId +
+      (paymentId ? "\nPayment ID: " + paymentId : "") +
+      "\nOrder confirmation aapki email (" + email + ") par bhej di gayi hai."
+    );
   }
 
-  fetch('https://noxnectar-store.vercel.app/api/order', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      orderId: orderId,
-      name: name,
-      phone: phone,
-      amount: subtotal
-    })
-  }).catch(err => console.error(err));
+  if (payment === "Online Payment (Razorpay)") {
+    if (typeof Razorpay === "undefined") {
+      alert("Razorpay load nahi ho paya. Kripya internet check karke page refresh karein.");
+      return;
+    }
 
-  alert("HAPPY SHOPPING!\nAapka Order ID: " + orderId);
+    const rzpOptions = {
+      key: RAZORPAY_KEY_ID,
+      amount: subtotal * 100, // Amount in paise
+      currency: "INR",
+      name: "NOXNECTAR",
+      description: "Order " + orderId,
+      handler: function (response) {
+        finalizeOrder(response.razorpay_payment_id);
+      },
+      prefill: {
+        name: name,
+        email: email,
+        contact: "+91" + phone
+      },
+      notes: {
+        noxnectar_order_id: orderId,
+        address: fullAddress
+      },
+      theme: {
+        color: "#bd8a4b"
+      }
+    };
+
+    const rzp = new Razorpay(rzpOptions);
+    rzp.open();
+  } else {
+    finalizeOrder(null);
+  }
 }
 
-// Initialize badge on page load
 updateCartBadge();
 </script>
 
@@ -1173,37 +1231,5 @@ try {
   console.error('NOXNECTAR Firebase initialization failed:', error);
 }
 </script>
- <!-- 1. Payment Button -->
-<button id="rzp-button">Pay Now</button>
-
-<!-- 2. Razorpay Checkout Script -->
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
-<script>
-  var options = {
-    "key": "rzp_live_U6OruXDgSCXUFP", // Yahan apni 'rzp_live_...' wali Key ID daalo
-    "amount": "50000", // Amount paise mein hota hai (50000 = ₹500)
-    "currency": "INR",
-    "name": "NOXNECTAR",
-    "description": "Perfume Order",
-    "handler": function (response) {
-      // Payment successful hone par ye chalega
-      alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
-    },
-    "prefill": {
-      "name": "",
-      "email": "",
-      "contact": ""
-    },
-    "theme": {
-      "color": "#000000"
-    }
-  };
-
-  var rzp1 = new Razorpay(options);
-
-</script>
- <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-<script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 </body>
 </html>
