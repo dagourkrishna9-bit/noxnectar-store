@@ -610,6 +610,7 @@ footer a:hover { color:var(--gold); }
     <a href="#discovery">Discovery Box</a>
     <a href="#about">About Us</a>
     <a href="#contact">Contact</a>
+    <a href="#track">Track Order</a>
     <button class="cart-trigger" onclick="openCheckout()">
       🛍 Bag (<span id="cartCount">0</span>)
     </button>
@@ -764,7 +765,27 @@ footer a:hover { color:var(--gold); }
     Explore the collection and order directly online or contact our team for assistance.
   </p>
 </section>
-
+<section id="track" style="padding: 60px 20px; max-width: 600px; margin: 40px auto; text-align: center; background: var(--card, #160a0f); border: 1px solid var(--line, #55303a); border-radius: 12px;">
+  <h2 style="color: var(--gold, #e7c18a); margin-top: 0; font-size: 28px;">Track Your Order</h2>
+  <p style="color: var(--muted, #c9b9b0); font-size: 14px; margin-bottom: 24px;">
+    Apna Order ID (e.g., NOX-584034) ya Shiprocket AWB Tracking Number daal kar live delivery status dekhein.
+  </p>
+  <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+    <input
+      type="text"
+      id="trackOrderInput"
+      placeholder="Enter Order ID or AWB Number"
+      style="padding: 12px 16px; width: 65%; min-width: 220px; border-radius: 8px; border: 1px solid var(--line, #55303a); background: var(--bg, #0c0709); color: var(--cream, #f7e9d5); font-size: 15px;"
+    >
+    <button
+      onclick="trackNoxOrder()"
+      style="padding: 12px 24px; border-radius: 8px; border: none; background: var(--gold, #e7c18a); color: #0c0709; font-weight: bold; font-size: 15px; cursor: pointer;"
+    >
+      Track Now
+    </button>
+  </div>
+  <p id="trackErrorMsg" style="color: #ff7b7b; font-size: 13px; margin-top: 12px; display: none;"></p>
+</section>
 <footer id="contact">
   <div>
     <h3>NOXNECTAR PERFUMES</h3>
@@ -1256,6 +1277,24 @@ try {
 } catch (error) {
   console.error('NOXNECTAR Firebase initialization failed:', error);
 }
+  window.trackNoxOrder = function() {
+    const input = document.getElementById('trackOrderInput').value.trim().toUpperCase();
+    const errorMsg = document.getElementById('trackErrorMsg');
+
+    if (!input) {
+      errorMsg.textContent = "Kripya apna Order ID ya AWB Tracking Number daalein.";
+      errorMsg.style.display = "block";
+      return;
+    }
+
+    errorMsg.style.display = "none";
+
+    if (input.startsWith("NOX-")) {
+      window.open("https://www.shiprocket.in/shipment-tracking/", "_blank");
+    } else {
+      window.open("https://shiprocket.co/tracking/" + encodeURIComponent(input), "_blank");
+    }
+  };
 </script>
 </body>
 </html>
