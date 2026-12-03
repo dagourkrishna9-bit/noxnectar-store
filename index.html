@@ -348,7 +348,7 @@ h2 {
   gap:16px;
 }
 
-/* Product Card Layout: Full Bottle Fit + Left-Aligned Name/Price + Clickable */
+/* Product Card Layout */
 .product {
   border:1px solid var(--line);
   border-radius:16px;
@@ -454,6 +454,29 @@ h2 {
   font:bold 20px Arial;
   color: var(--gold);
   margin:0;
+}
+
+.stock-tag {
+  font: bold 11px Arial;
+  margin-top: 4px;
+  display: block;
+}
+
+.stock-low {
+  color: #ffb86c;
+}
+
+.stock-out-badge {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid #7a2d36;
+  color: #ff8b8b;
+  padding: 10px;
+  border-radius: 25px;
+  font: bold 12px Arial;
+  margin-top: 12px;
 }
 
 .view-details-hint {
@@ -649,7 +672,7 @@ footer a:hover { color:var(--gold); }
   margin: 0 0 22px;
 }
 
-/* Product Detail Quick View Modal (Full Uncropped Image) */
+/* Product Detail Quick View Modal */
 .product-detail-grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
@@ -1047,17 +1070,16 @@ footer a:hover { color:var(--gold); }
   </div>
 </nav>
 
-<!-- Backdrop Overlay (Click anywhere outside to close menu) -->
+<!-- Backdrop Overlay -->
 <div class="menu-backdrop" id="menu-backdrop" onclick="closeMobileMenu()"></div>
 
-<!-- Left Slide Menu Drawer with Google Sign-In & Close Button -->
+<!-- Left Slide Menu Drawer -->
 <div class="menu-wrapper" id="nav-menu">
   <div class="menu-drawer-header">
     <span>NOXNECTAR</span>
     <button class="close-drawer-btn" onclick="closeMobileMenu()" aria-label="Close Menu">✕</button>
   </div>
 
-  <!-- Account / Login Box inside Menu -->
   <div class="drawer-auth-card" id="drawerAuthCard">
     <div id="drawerLoggedOut">
       <div style="color:var(--muted); font-size:12px; margin-bottom:10px;">
@@ -1512,7 +1534,7 @@ footer a:hover { color:var(--gold); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 
-<!-- ==================== CART, MANDATORY GOOGLE AUTH, ₹50 COD CHARGE & MODALS ==================== -->
+<!-- ==================== CART, REAL-TIME STOCK LOCK, ₹50 COD CHARGE & MODALS ==================== -->
 <script>
 const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
 const EMAILJS_SERVICE_ID = "service_5h79a3y";
@@ -1520,6 +1542,9 @@ const EMAILJS_ORDER_TEMPLATE_ID = "template_b88zumc";
 const COD_CHARGE_FEE = 50;
 
 const DEFAULT_DISCLAIMER = "For external use only. Flammable: Keep away from heat, sparks, and open flame. Avoid spraying near eyes or irritated skin. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.";
+
+// Live inventory map populated from Firestore: { [productName.toLowerCase()]: { id, stock, inStock, visible } }
+window.liveProductInventory = window.liveProductInventory || {};
 
 let cart = JSON.parse(localStorage.getItem('noxnectar_cart') || '[]');
 
@@ -1540,11 +1565,30 @@ function showToast(text) {
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => {
     toast.style.display = 'none';
-  }, 2500);
+  }, 2800);
+}
+
+function getLiveStockInfo(name) {
+  const key = String(name || '').trim().toLowerCase();
+  return window.liveProductInventory[key] || null;
 }
 
 function addToCart(name, price, size = '100 ml') {
+  const inv = getLiveStockInfo(name);
   const existing = cart.find(item => item.name === name);
+  const currentQty = existing ? existing.qty : 0;
+
+  if (inv) {
+    if (inv.inStock === false || (Number.isFinite(inv.stock) && inv.stock <= 0)) {
+      showToast(`✕ ${name} is currently Out of Stock.`);
+      return false;
+    }
+    if (Number.isFinite(inv.stock) && currentQty + 1 > inv.stock) {
+      showToast(`✕ Only ${inv.stock} unit(s) of ${name} available in stock!`);
+      return false;
+    }
+  }
+
   if (existing) {
     existing.qty += 1;
   } else {
@@ -1552,13 +1596,20 @@ function addToCart(name, price, size = '100 ml') {
   }
   saveCart();
   showToast(`✓ ${name} added to your bag`);
+  return true;
 }
 
 function buyNow(name, price, size = '100 ml') {
+  const inv = getLiveStockInfo(name);
+  if (inv && (inv.inStock === false || (Number.isFinite(inv.stock) && inv.stock <= 0))) {
+    showToast(`✕ ${name} is currently Out of Stock.`);
+    return;
+  }
+
   const existing = cart.find(item => item.name === name);
   if (!existing) {
-    cart.push({ name, price: Number(price), size, qty: 1 });
-    saveCart();
+    const added = addToCart(name, price, size);
+    if (!added) return;
   }
   openCheckout();
 }
@@ -1644,18 +1695,26 @@ function openProductDetail(product) {
   const pDesc = product.description || 'Signature luxury Eau De Parfum crafted for long-lasting impression.';
   const pNotes = product.notes || '';
   const pDisclaimer = product.disclaimer || DEFAULT_DISCLAIMER;
-  const available = product.available !== false && Number.isFinite(pPrice);
+  const inv = getLiveStockInfo(pName);
+  const liveStock = inv && Number.isFinite(inv.stock) ? inv.stock : Number(product.stock);
+  const available = product.available !== false && (!inv || inv.inStock !== false) && (!Number.isFinite(liveStock) || liveStock > 0);
 
   const imgHtml = (typeof product.imageUrl === 'string' && /^https:\/\//i.test(product.imageUrl))
     ? `<img src="${product.imageUrl}" alt="${pName}">`
     : `<div class="mini" style="width:110px; height:170px; font-size:13px;">NOXNECTAR<br>${pName}</div>`;
+
+  const stockInfoLine = Number.isFinite(liveStock)
+    ? (liveStock > 0
+        ? `<div style="font:bold 12px Arial; color:#8ce99a; margin-bottom:10px;">In Stock (${liveStock} unit${liveStock > 1 ? 's' : ''} left)</div>`
+        : `<div style="font:bold 12px Arial; color:#ff8b8b; margin-bottom:10px;">Out of Stock</div>`)
+    : '';
 
   const actionButtonsHtml = available
     ? `<div style="display:flex; gap:12px; flex-wrap:wrap;">
          <button class="btn" style="flex:1; min-width:140px;" id="detailBuyBtn">Buy Now →</button>
          <button class="btn-outline" style="flex:1; min-width:140px; padding:12px 16px; font-size:12px;" id="detailAddBtn">+ Add to Bag</button>
        </div>`
-    : `<div class="muted" style="font-size:14px; color:#ff8b8b;">Currently unavailable</div>`;
+    : `<div class="stock-out-badge" style="max-width:240px;">Out of Stock</div>`;
 
   body.innerHTML = `
     <div class="detail-img-box">${imgHtml}</div>
@@ -1666,6 +1725,7 @@ function openProductDetail(product) {
         <span class="detail-price">${Number.isFinite(pPrice) ? '₹' + pPrice.toLocaleString('en-IN') : 'Price on request'}</span>
         <span class="detail-size-badge">${pSize} · Eau De Parfum</span>
       </div>
+      ${stockInfoLine}
       <p class="detail-desc">${pDesc}</p>
       ${pNotes ? `<div style="font:13px/1.6 Arial; color:#e6cfa8; margin-bottom:14px;"><strong>Fragrance Profile:</strong> ${pNotes}</div>` : ''}
       <div class="detail-disclaimer-box">
@@ -1696,8 +1756,19 @@ function closeProductDetail() {
 }
 
 function changeQty(index, delta) {
-  cart[index].qty += delta;
-  if (cart[index].qty <= 0) {
+  const item = cart[index];
+  if (!item) return;
+
+  if (delta > 0) {
+    const inv = getLiveStockInfo(item.name);
+    if (inv && Number.isFinite(inv.stock) && item.qty + delta > inv.stock) {
+      showToast(`✕ Maximum ${inv.stock} unit(s) available for ${item.name}`);
+      return;
+    }
+  }
+
+  item.qty += delta;
+  if (item.qty <= 0) {
     cart.splice(index, 1);
   }
   saveCart();
@@ -1715,7 +1786,6 @@ function openCheckout() {
   const form = document.getElementById('checkoutForm');
   const emptyMsg = document.getElementById('emptyCartMsg');
 
-  // Block guest checkout if user is not signed in with Google
   if (!window.currentNoxUser) {
     if (loginGate) loginGate.style.display = 'block';
     if (form) form.style.display = 'none';
@@ -1783,6 +1853,25 @@ function renderCheckoutItems() {
 
   if (loginGate) loginGate.style.display = 'none';
 
+  // Clamp cart items to available live stock automatically
+  let adjusted = false;
+  for (let i = cart.length - 1; i >= 0; i--) {
+    const inv = getLiveStockInfo(cart[i].name);
+    if (inv) {
+      if (inv.inStock === false || (Number.isFinite(inv.stock) && inv.stock <= 0)) {
+        cart.splice(i, 1);
+        adjusted = true;
+      } else if (Number.isFinite(inv.stock) && cart[i].qty > inv.stock) {
+        cart[i].qty = inv.stock;
+        adjusted = true;
+      }
+    }
+  }
+  if (adjusted) {
+    saveCart();
+    showToast('Cart updated based on latest available stock.');
+  }
+
   if (cart.length === 0) {
     form.style.display = 'none';
     emptyMsg.style.display = 'block';
@@ -1799,12 +1888,15 @@ function renderCheckoutItems() {
     const itemTotal = item.price * item.qty;
     subtotal += itemTotal;
 
+    const inv = getLiveStockInfo(item.name);
+    const stockNote = inv && Number.isFinite(inv.stock) ? ` · ${inv.stock} left` : '';
+
     const div = document.createElement('div');
     div.className = 'cart-item';
     div.innerHTML = `
       <div class="cart-item-info">
         <strong>${item.name}</strong>
-        <span>${item.size} · ₹${item.price.toLocaleString('en-IN')} each</span>
+        <span>${item.size} · ₹${item.price.toLocaleString('en-IN')} each${stockNote}</span>
       </div>
       <div class="qty-controls">
         <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
@@ -1819,15 +1911,31 @@ function renderCheckoutItems() {
   updatePaymentSelection();
 }
 
-function handlePlaceOrder(e) {
+async function handlePlaceOrder(e) {
   e.preventDefault();
   if (cart.length === 0) return;
 
-  // Enforce verified Google Sign-In before processing any order
   if (!window.currentNoxUser || !window.currentNoxUser.email) {
     showToast('Please sign in with Google first to place your order.');
     openCheckout();
     return;
+  }
+
+  // Verify live stock before taking payment or confirming order
+  for (const item of cart) {
+    const inv = getLiveStockInfo(item.name);
+    if (inv) {
+      if (inv.inStock === false || (Number.isFinite(inv.stock) && inv.stock <= 0)) {
+        alert(`Sorry! "${item.name}" just went Out of Stock.`);
+        renderCheckoutItems();
+        return;
+      }
+      if (Number.isFinite(inv.stock) && item.qty > inv.stock) {
+        alert(`Sorry! Only ${inv.stock} unit(s) of "${item.name}" left in stock. Please reduce quantity.`);
+        renderCheckoutItems();
+        return;
+      }
+    }
   }
 
   const submitBtn = document.getElementById('place-order-btn');
@@ -1840,7 +1948,7 @@ function handlePlaceOrder(e) {
   const state = document.getElementById('custState').value.trim();
   const codOrder = isCodSelected();
 
-  // 11-Digit Order ID based on Year + Month (YYYYMM + 5 random digits, e.g., 20261248391)
+  // 11-Digit Order ID based on Year + Month (YYYYMM + 5 random digits)
   const nowObj = new Date();
   const yyyy = nowObj.getFullYear();
   const mm = String(nowObj.getMonth() + 1).padStart(2, '0');
@@ -1873,10 +1981,23 @@ function handlePlaceOrder(e) {
 
   const fullAddress = `${address}, ${city}, ${state} - ${pincode}`;
 
-  function finalizeOrder(paymentId) {
+  async function finalizeOrder(paymentId) {
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Confirming Order...';
+    }
+
+    // Deduct stock atomically in Firestore and mark Out of Stock if stock hits 0
+    if (typeof window.deductStockInFirestore === 'function') {
+      const stockOk = await window.deductStockInFirestore(orderedItemsCopy);
+      if (!stockOk) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          updatePaymentSelection();
+        }
+        renderCheckoutItems();
+        return;
+      }
     }
 
     const paymentStatus = paymentId
@@ -1939,7 +2060,6 @@ function handlePlaceOrder(e) {
       }
     }
 
-    // Automatic Shiprocket Order Sync (Includes ₹50 COD charge in total amount for COD orders)
     const shiprocketItems = [...orderedItemsCopy];
     if (appliedCodFee > 0) {
       shiprocketItems.push({
@@ -2014,8 +2134,7 @@ function handlePlaceOrder(e) {
     const rzp = new Razorpay(rzpOptions);
     rzp.open();
   } else {
-    // Cash on Delivery (COD) direct confirmation with ₹50 COD fee
-    finalizeOrder(null);
+    await finalizeOrder(null);
   }
 }
 
@@ -2086,10 +2205,10 @@ function closePolicyModal() {
 updateCartBadge();
 </script>
 
-<!-- ==================== FIREBASE PRODUCTS, GOOGLE AUTH & ORDER HISTORY ==================== -->
+<!-- ==================== FIREBASE PRODUCTS, ATOMIC STOCK DEDUCTION & GOOGLE AUTH ==================== -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getFirestore, collection, doc, setDoc, query, where, getDocs, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, setDoc, query, where, getDocs, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { firebaseConfig } from './firebase-config.js';
 
@@ -2130,7 +2249,8 @@ function drawProducts(products) {
     const pName = p.name || 'NOXNECTAR Fragrance';
     const pSize = p.size || '100 ml';
     const price = Number(p.price);
-    const stock = Number(p.stock);
+    const hasStockField = p.stock !== undefined && p.stock !== null && p.stock !== '';
+    const stock = hasStockField ? Number(p.stock) : NaN;
     const available = p.inStock !== false && (!Number.isFinite(stock) || stock > 0);
 
     const infoBlock = element('div', 'product-info-block');
@@ -2142,6 +2262,11 @@ function drawProducts(products) {
     metaRow.append(element('span', 'price', Number.isFinite(price) ? '₹' + price.toLocaleString('en-IN') : 'Price on request'));
 
     infoBlock.append(metaRow);
+
+    if (available && Number.isFinite(stock) && stock <= 5) {
+      infoBlock.append(element('span', 'stock-tag stock-low', `Only ${stock} left in stock!`));
+    }
+
     infoBlock.append(element('span', 'view-details-hint', 'Tap for details & disclaimer →'));
 
     clickableArea.append(visual, infoBlock);
@@ -2149,6 +2274,7 @@ function drawProducts(products) {
       name: pName,
       price: price,
       size: pSize,
+      stock: stock,
       imageUrl: p.imageUrl || '',
       description: p.description || '',
       notes: p.notes || '',
@@ -2170,7 +2296,7 @@ function drawProducts(products) {
       actions.append(buyBtn, addBtn);
       card.append(actions);
     } else {
-      card.append(element('div', 'muted', 'Currently unavailable'));
+      card.append(element('div', 'stock-out-badge', 'Out of Stock'));
     }
 
     grid.append(card);
@@ -2183,17 +2309,89 @@ try {
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
 
-  // Live Products Sync
+  // Live Products & Inventory Sync
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
+      window.liveProductInventory = {};
       grid.innerHTML = initialCatalogue;
       return;
     }
-    drawProducts(snapshot.docs.map(doc => doc.data()));
+
+    const invMap = {};
+    const productList = [];
+
+    snapshot.docs.forEach(docSnap => {
+      const data = docSnap.data();
+      productList.push(data);
+      if (data.name) {
+        const hasStockField = data.stock !== undefined && data.stock !== null && data.stock !== '';
+        invMap[String(data.name).trim().toLowerCase()] = {
+          id: docSnap.id,
+          stock: hasStockField ? Number(data.stock) : NaN,
+          inStock: data.inStock !== false,
+          visible: data.visible !== false
+        };
+      }
+    });
+
+    window.liveProductInventory = invMap;
+    drawProducts(productList);
   }, error => {
     console.error('NOXNECTAR product sync failed:', error);
     if (notice) notice.textContent = 'Live catalogue is temporarily unavailable. Please contact us on WhatsApp for current availability.';
   });
+
+  // Atomic Firestore Stock Deduction Transaction
+  window.deductStockInFirestore = async function(orderedItems) {
+    try {
+      await runTransaction(db, async (transaction) => {
+        const updates = [];
+
+        for (const item of orderedItems) {
+          const inv = window.getLiveStockInfo(item.name);
+          if (!inv || !inv.id) continue;
+
+          const prodRef = doc(db, 'products', inv.id);
+          const prodSnap = await transaction.get(prodRef);
+          if (!prodSnap.exists()) continue;
+
+          const pData = prodSnap.data();
+          if (pData.stock !== undefined && pData.stock !== null && pData.stock !== '') {
+            const currentStock = Number(pData.stock);
+            if (Number.isFinite(currentStock)) {
+              if (currentStock < item.qty) {
+                throw new Error(`INSUFFICIENT_STOCK:${item.name}:${currentStock}`);
+              }
+              const newStock = Math.max(0, currentStock - item.qty);
+              updates.push({
+                ref: prodRef,
+                newStock: newStock,
+                inStock: newStock > 0
+              });
+            }
+          }
+        }
+
+        for (const u of updates) {
+          transaction.update(u.ref, {
+            stock: u.newStock,
+            inStock: u.inStock
+          });
+        }
+      });
+      return true;
+    } catch (err) {
+      console.error('Stock deduction error:', err);
+      const msg = String(err.message || '');
+      if (msg.startsWith('INSUFFICIENT_STOCK:')) {
+        const parts = msg.split(':');
+        alert(`Sorry! Only ${parts[2]} unit(s) of "${parts[1]}" left in stock. Please update your bag.`);
+      } else {
+        alert('Could not verify live stock right now. Please try again.');
+      }
+      return false;
+    }
+  };
 
   // Save Order to Firestore
   window.saveOrderToFirestore = async function(orderData) {
@@ -2314,7 +2512,6 @@ try {
       document.getElementById('modalUserName').textContent = user.displayName || 'Customer';
       document.getElementById('modalUserEmail').textContent = user.email || '';
 
-      // If checkout modal is currently open, immediately unlock checkout form and fill email
       if (checkoutOverlay && checkoutOverlay.classList.contains('open')) {
         const emailInput = document.getElementById('custEmail');
         const nameInput = document.getElementById('custName');
