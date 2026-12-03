@@ -47,7 +47,7 @@ nav {
   display:grid;
   grid-template-columns: 1fr auto 1fr;
   align-items:center;
-  padding:12px 6%;
+  padding:10px 6%;
   background:#090608;
   border-bottom:1px solid #29151c;
   position:sticky;
@@ -77,7 +77,7 @@ nav {
 
 nav img {
   width:210px;
-  height:90px;
+  height:92px;
   object-fit:contain;
 }
 
@@ -854,6 +854,16 @@ footer a:hover { color:var(--gold); }
   cursor:pointer;
 }
 
+.cod-note-box {
+  background: rgba(231, 193, 138, 0.08);
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font: 12px/1.5 Arial;
+  color: #e8d3b5;
+  margin-top: 6px;
+}
+
 /* Custom Order Confirmation Modal */
 .confirm-modal-box {
   background: linear-gradient(160deg, #1b0c12, #0d0609);
@@ -964,8 +974,8 @@ footer a:hover { color:var(--gold); }
 }
 
 @media(max-width:520px) {
-  nav { padding: 10px 4%; }
-  nav img { width: 110px; height: 52px; }
+  nav { padding: 8px 4%; }
+  nav img { width: 155px; height: 70px; }
   .account-nav-btn { padding: 6px 10px; font-size: 11px; }
   .cart-trigger { padding: 7px 11px; font-size: 11px; }
   .products { grid-template-columns:1fr 1fr; gap: 12px; }
@@ -986,7 +996,7 @@ footer a:hover { color:var(--gold); }
 <body>
 
 <div class="top">
-✦ SIGNATURE FRAGRANCES | PREMIUM PRESENTATION | FREE SHIPPING ON ALL ORDERS ✦
+✦ SIGNATURE FRAGRANCES | PREMIUM PRESENTATION | FREE SHIPPING ON PREPAID ORDERS ✦
 </div>
 
 <nav>
@@ -1089,7 +1099,7 @@ footer a:hover { color:var(--gold); }
 <div class="features">
   <span>✧ Signature Fragrances</span>
   <span>✧ Premium Presentation</span>
-  <span>✧ Secure Packaging</span>
+  <span>✧ Free Prepaid Shipping</span>
   <span>✧ India Based Brand</span>
 </div>
 
@@ -1210,7 +1220,7 @@ footer a:hover { color:var(--gold); }
 
   <div class="notice">
     Select your signature fragrances, add them to your bag, and complete your shipping details at checkout.
-    Orders are confirmed immediately via Email with Online Payment (Razorpay) & COD options.
+    Orders are confirmed immediately via Email with Cash on Delivery (COD) & Online Payment (Razorpay) options.
   </div>
 </section>
 
@@ -1350,13 +1360,16 @@ footer a:hover { color:var(--gold); }
         <h3 style="margin-top:20px;">2. Payment Method</h3>
         <div class="payment-options">
           <label class="payment-option">
-            <input type="radio" name="payMethod" value="Online Payment (Razorpay)" checked>
-            <span><strong>Online Payment</strong> (UPI / Cards / NetBanking via Razorpay)</span>
+            <input type="radio" name="payMethod" value="Cash on Delivery (COD)" checked onchange="updatePaymentSelection()">
+            <span><strong>Cash on Delivery (COD)</strong> (+₹50 COD Charge)</span>
           </label>
           <label class="payment-option">
-            <input type="radio" name="payMethod" value="Cash on Delivery (COD)">
-            <span><strong>Cash on Delivery (COD)</strong></span>
+            <input type="radio" name="payMethod" value="Online Payment (Razorpay)" onchange="updatePaymentSelection()">
+            <span><strong>Online Payment</strong> (UPI / Cards / NetBanking — <span style="color:#8ce99a;">Save ₹50</span>)</span>
           </label>
+        </div>
+        <div id="codInfoNote" class="cod-note-box">
+          कोई एडवांस पेमेंट ज़रूरी नहीं है, डिलीवरी पर कैश या UPI दें (₹50 COD चार्ज लागू)।
         </div>
       </div>
 
@@ -1374,6 +1387,10 @@ footer a:hover { color:var(--gold); }
             <span>Shipping</span>
             <span style="color:#8ce99a;">FREE</span>
           </div>
+          <div class="summary-row" id="codChargeRow">
+            <span>COD Charge</span>
+            <span id="codChargeAmount" style="color:var(--gold);">+₹50</span>
+          </div>
           <div class="summary-row total">
             <span>Total Payable</span>
             <span id="totalAmount">₹0</span>
@@ -1381,7 +1398,7 @@ footer a:hover { color:var(--gold); }
         </div>
 
         <button id="place-order-btn" type="submit" class="btn" style="width:100%; margin-top:14px;">
-          Confirm & Place Order →
+          Place COD Order →
         </button>
         <p style="font:11px Arial; color:var(--muted); text-align:center; margin-top:10px;">
           Order confirmation and receipt will be sent directly to your Email.
@@ -1464,11 +1481,12 @@ footer a:hover { color:var(--gold); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 
-<!-- ==================== CART, CHECKOUT, PINCODE CHECK & MODALS SCRIPT ==================== -->
+<!-- ==================== CART, ₹50 COD CHARGE, PINCODE CHECK & MODALS SCRIPT ==================== -->
 <script>
 const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
 const EMAILJS_SERVICE_ID = "service_5h79a3y";
 const EMAILJS_ORDER_TEMPLATE_ID = "template_b88zumc";
+const COD_CHARGE_FEE = 50;
 
 const DEFAULT_DISCLAIMER = "For external use only. Flammable: Keep away from heat, sparks, and open flame. Avoid spraying near eyes or irritated skin. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.";
 
@@ -1514,6 +1532,38 @@ function buyNow(name, price, size = '100 ml') {
   openCheckout();
 }
 
+function isCodSelected() {
+  const selected = document.querySelector('input[name="payMethod"]:checked');
+  return !selected || selected.value === 'Cash on Delivery (COD)';
+}
+
+function updatePaymentSelection() {
+  const btn = document.getElementById('place-order-btn');
+  const codNote = document.getElementById('codInfoNote');
+  const codRow = document.getElementById('codChargeRow');
+  const codAmtEl = document.getElementById('codChargeAmount');
+  const totalEl = document.getElementById('totalAmount');
+
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const codFee = isCodSelected() ? COD_CHARGE_FEE : 0;
+  const finalTotal = subtotal + codFee;
+
+  if (isCodSelected()) {
+    if (btn) btn.textContent = 'Place COD Order →';
+    if (codNote) codNote.style.display = 'block';
+    if (codRow) codRow.style.display = 'flex';
+    if (codAmtEl) codAmtEl.textContent = '+₹' + COD_CHARGE_FEE;
+  } else {
+    if (btn) btn.textContent = 'Proceed to Online Payment →';
+    if (codNote) codNote.style.display = 'none';
+    if (codRow) codRow.style.display = 'none';
+  }
+
+  if (totalEl) {
+    totalEl.textContent = '₹' + finalTotal.toLocaleString('en-IN');
+  }
+}
+
 /* ==================== LIVE PINCODE DELIVERY TIME CHECK ==================== */
 let lastCheckedPin = '';
 async function checkPincodeDelivery(rawPin) {
@@ -1542,7 +1592,7 @@ async function checkPincodeDelivery(rawPin) {
         ? `Delivery by ${data.etd} (${data.days} days)`
         : `Estimated Delivery in ${data.days || '3-5'} days`;
       statusEl.style.color = '#8ce99a';
-      statusEl.textContent = `✓ ${deliveryText} · Free Shipping & COD Available`;
+      statusEl.textContent = `✓ ${deliveryText} · COD Available (+₹50)`;
 
       const cityInput = document.getElementById('custCity');
       const stateInput = document.getElementById('custState');
@@ -1627,6 +1677,10 @@ function changeQty(index, delta) {
 }
 
 function openCheckout() {
+  // Always select Cash on Delivery (COD) by default when checkout opens
+  const codRadio = document.querySelector('input[name="payMethod"][value="Cash on Delivery (COD)"]');
+  if (codRadio) codRadio.checked = true;
+
   document.getElementById('checkoutOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
   if (window.currentNoxUser) {
@@ -1660,7 +1714,7 @@ function openOrderConfirmModal(orderId, email, paymentId, totalAmount) {
   const detailsBox = document.getElementById('confirmModalDetails');
   detailsBox.innerHTML = `
     <div><strong>Order ID:</strong> <span style="color:var(--gold);">${orderId}</span></div>
-    ${paymentId ? `<div><strong>Payment ID:</strong> ${paymentId}</div>` : `<div><strong>Payment Mode:</strong> Cash on Delivery (COD)</div>`}
+    ${paymentId ? `<div><strong>Payment ID:</strong> ${paymentId}</div>` : `<div><strong>Payment Mode:</strong> Cash on Delivery (Includes ₹50 COD Charge)</div>`}
     <div><strong>Total Amount:</strong> ₹${totalAmount.toLocaleString('en-IN')}</div>
     <div><strong>Email Sent To:</strong> ${email}</div>
   `;
@@ -1711,13 +1765,14 @@ function renderCheckoutItems() {
   });
 
   document.getElementById('subtotalAmount').textContent = '₹' + subtotal.toLocaleString('en-IN');
-  document.getElementById('totalAmount').textContent = '₹' + subtotal.toLocaleString('en-IN');
+  updatePaymentSelection();
 }
 
 function handlePlaceOrder(e) {
   e.preventDefault();
   if (cart.length === 0) return;
 
+  const submitBtn = document.getElementById('place-order-btn');
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
   const email = document.getElementById('custEmail').value.trim().toLowerCase();
@@ -1725,7 +1780,7 @@ function handlePlaceOrder(e) {
   const city = document.getElementById('custCity').value.trim();
   const pincode = document.getElementById('custPincode').value.trim();
   const state = document.getElementById('custState').value.trim();
-  const payment = document.querySelector('input[name="payMethod"]:checked').value;
+  const codOrder = isCodSelected();
 
   // 11-Digit Order ID based on Year + Month (YYYYMM + 5 random digits, e.g., 20261248391)
   const nowObj = new Date();
@@ -1746,17 +1801,29 @@ function handlePlaceOrder(e) {
     };
   });
 
-  const itemsText = orderedItemsCopy.map((item, i) => {
+  const appliedCodFee = codOrder ? COD_CHARGE_FEE : 0;
+  const grandTotal = subtotal + appliedCodFee;
+
+  let itemsText = orderedItemsCopy.map((item, i) => {
     const lineTotal = item.price * item.qty;
     return `${i + 1}. ${item.name} (${item.size}) x ${item.qty} = ₹${lineTotal.toLocaleString('en-IN')}`;
   }).join('\n');
 
+  if (appliedCodFee > 0) {
+    itemsText += `\n+ COD Handling Charge = ₹${appliedCodFee}`;
+  }
+
   const fullAddress = `${address}, ${city}, ${state} - ${pincode}`;
 
   function finalizeOrder(paymentId) {
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Confirming Order...';
+    }
+
     const paymentStatus = paymentId
       ? `Online Paid (Razorpay ID: ${paymentId})`
-      : payment;
+      : `Cash on Delivery (COD - ₹${appliedCodFee} Fee Included)`;
 
     const orderDate = new Date().toLocaleString('en-IN', {
       day: '2-digit',
@@ -1780,7 +1847,8 @@ function handlePlaceOrder(e) {
         paymentId: paymentId || 'COD',
         items: orderedItemsCopy,
         itemsSummary: itemsText,
-        total: subtotal,
+        codCharge: appliedCodFee,
+        total: grandTotal,
         status: 'Confirmed',
         awb: ''
       });
@@ -1795,7 +1863,7 @@ function handlePlaceOrder(e) {
       address: fullAddress,
       payment_mode: paymentStatus,
       items: itemsText,
-      total: subtotal.toLocaleString('en-IN')
+      total: grandTotal.toLocaleString('en-IN')
     };
 
     if (typeof emailjs !== "undefined") {
@@ -1812,7 +1880,17 @@ function handlePlaceOrder(e) {
       }
     }
 
-    // Automatic Shiprocket Order Sync via Vercel Backend
+    // Automatic Shiprocket Order Sync (Includes ₹50 COD charge in total amount for COD orders)
+    const shiprocketItems = [...orderedItemsCopy];
+    if (appliedCodFee > 0) {
+      shiprocketItems.push({
+        name: 'COD Handling Charge',
+        size: 'Fee',
+        price: appliedCodFee,
+        qty: 1
+      });
+    }
+
     fetch('https://noxnectar-store.vercel.app/api/order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1825,23 +1903,29 @@ function handlePlaceOrder(e) {
         city: city,
         pincode: pincode,
         state: state,
-        items: orderedItemsCopy,
-        amount: subtotal,
+        items: shiprocketItems,
+        amount: grandTotal,
         paymentMode: paymentStatus,
         paymentId: paymentId || 'COD'
       })
     }).catch(err => console.error('Shiprocket Sync Error:', err));
 
-    const paidTotal = subtotal;
+    const paidTotal = grandTotal;
     cart = [];
     saveCart();
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      updatePaymentSelection();
+    }
+
     closeCheckout();
     openOrderConfirmModal(orderId, email, paymentId, paidTotal);
   }
 
-  if (payment === "Online Payment (Razorpay)") {
+  if (!codOrder) {
     if (typeof Razorpay === "undefined") {
-      alert("Razorpay load nahi ho paya. Kripya internet check karke page refresh karein.");
+      alert("Razorpay load nahi ho paya. Kripya internet check karke page refresh karein ya Cash on Delivery (COD) chunein.");
       return;
     }
 
@@ -1871,6 +1955,7 @@ function handlePlaceOrder(e) {
     const rzp = new Razorpay(rzpOptions);
     rzp.open();
   } else {
+    // Cash on Delivery (COD) direct confirmation with ₹50 COD fee
     finalizeOrder(null);
   }
 }
@@ -1882,7 +1967,7 @@ const POLICIES = {
     html: `
       <p>Welcome to <strong>NOXNECTAR Perfumes</strong> (noxnectar.in). By accessing or purchasing from our website, you agree to be bound by the following terms and conditions.</p>
       <h4>1. Products & Pricing</h4>
-      <p>All fragrances are listed in Indian Rupees (INR) inclusive of applicable taxes. Prices and product availability are subject to change without prior notice.</p>
+      <p>All fragrances are listed in Indian Rupees (INR) inclusive of applicable taxes. Prepaid orders qualify for free shipping, while Cash on Delivery (COD) orders carry a ₹50 COD handling fee.</p>
       <h4>2. Order Acceptance</h4>
       <p>We reserve the right to cancel or refuse any order in case of pricing errors, stock unavailability, or unserviceable delivery pin codes. In case of prepaid orders, a 100% refund will be processed to the original payment source.</p>
       <h4>3. Intellectual Property</h4>
@@ -1904,8 +1989,8 @@ const POLICIES = {
   shipping: {
     title: "Shipping Policy",
     html: `
-      <h4>1. Free Shipping Across India</h4>
-      <p>We offer <strong>FREE shipping</strong> on all prepaid and Cash on Delivery (COD) orders across India.</p>
+      <h4>1. Shipping & COD Charges</h4>
+      <p>We offer <strong>FREE shipping</strong> on all prepaid orders across India. For Cash on Delivery (COD) orders, a nominal <strong>₹50 COD handling charge</strong> applies.</p>
       <h4>2. Dispatch & Delivery Timeline</h4>
       <p>Orders are typically processed and dispatched within <strong>24 to 48 business hours</strong>. Delivery takes <strong>3 to 7 business days</strong> depending on your city and pin code.</p>
       <h4>3. Live Order Tracking</h4>
