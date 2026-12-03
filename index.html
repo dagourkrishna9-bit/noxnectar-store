@@ -759,6 +759,12 @@ footer a:hover { color:var(--gold); }
   gap:10px;
 }
 
+.pincode-status-msg {
+  font: 12px/1.4 Arial;
+  margin-top: 6px;
+  min-height: 16px;
+}
+
 .cart-items-list {
   max-height:260px;
   overflow-y:auto;
@@ -1326,12 +1332,13 @@ footer a:hover { color:var(--gold); }
 
         <div class="form-row">
           <div class="form-group">
-            <label>City *</label>
-            <input type="text" id="custCity" required placeholder="e.g. Satna, Mumbai">
+            <label>Pincode * (Enter 6 digits for Delivery Time)</label>
+            <input type="text" id="custPincode" required pattern="[0-9]{6}" maxlength="6" placeholder="6-digit Pincode" oninput="checkPincodeDelivery(this.value)">
+            <div id="pincodeStatus" class="pincode-status-msg"></div>
           </div>
           <div class="form-group">
-            <label>Pincode *</label>
-            <input type="text" id="custPincode" required pattern="[0-9]{6}" placeholder="6-digit Pincode">
+            <label>City *</label>
+            <input type="text" id="custCity" required placeholder="e.g. Satna, Mumbai">
           </div>
         </div>
 
@@ -1457,7 +1464,7 @@ footer a:hover { color:var(--gold); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 
-<!-- ==================== CART, CHECKOUT, PRODUCT DETAIL & MODALS SCRIPT ==================== -->
+<!-- ==================== CART, CHECKOUT, PINCODE CHECK & MODALS SCRIPT ==================== -->
 <script>
 const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
 const EMAILJS_SERVICE_ID = "service_5h79a3y";
@@ -1505,6 +1512,49 @@ function buyNow(name, price, size = '100 ml') {
     saveCart();
   }
   openCheckout();
+}
+
+/* ==================== LIVE PINCODE DELIVERY TIME CHECK ==================== */
+let lastCheckedPin = '';
+async function checkPincodeDelivery(rawPin) {
+  const pin = String(rawPin || '').replace(/\D/g, '').slice(0, 6);
+  const statusEl = document.getElementById('pincodeStatus');
+  if (!statusEl) return;
+
+  if (pin.length < 6) {
+    lastCheckedPin = '';
+    statusEl.textContent = '';
+    return;
+  }
+
+  if (pin === lastCheckedPin) return;
+  lastCheckedPin = pin;
+
+  statusEl.style.color = '#e7c18a';
+  statusEl.textContent = 'Checking delivery time...';
+
+  try {
+    const res = await fetch(`https://noxnectar-store.vercel.app/api/serviceability?pincode=${pin}`);
+    const data = await res.json();
+
+    if (data.serviceable) {
+      const deliveryText = data.etd
+        ? `Delivery by ${data.etd} (${data.days} days)`
+        : `Estimated Delivery in ${data.days || '3-5'} days`;
+      statusEl.style.color = '#8ce99a';
+      statusEl.textContent = `✓ ${deliveryText} · Free Shipping & COD Available`;
+
+      const cityInput = document.getElementById('custCity');
+      const stateInput = document.getElementById('custState');
+      if (cityInput && !cityInput.value && data.city) cityInput.value = data.city;
+      if (stateInput && !stateInput.value && data.state) stateInput.value = data.state;
+    } else {
+      statusEl.style.color = '#ff7b7b';
+      statusEl.textContent = '✕ Delivery not available on this pincode.';
+    }
+  } catch (err) {
+    statusEl.textContent = '';
+  }
 }
 
 /* ==================== PRODUCT DETAIL MODAL ==================== */
@@ -1677,11 +1727,13 @@ function handlePlaceOrder(e) {
   const state = document.getElementById('custState').value.trim();
   const payment = document.querySelector('input[name="payMethod"]:checked').value;
 
-  const now = new Date();
-const yyyy = now.getFullYear();
-const mm = String(now.getMonth() + 1).padStart(2, '0');
-const rand5 = Math.floor(10000 + Math.random() * 90000);
-const orderId = `${yyyy}${mm}${rand5}`; // Example: 20261248391 (11 digits)
+  // 11-Digit Order ID based on Year + Month (YYYYMM + 5 random digits, e.g., 20261248391)
+  const nowObj = new Date();
+  const yyyy = nowObj.getFullYear();
+  const mm = String(nowObj.getMonth() + 1).padStart(2, '0');
+  const rand5 = Math.floor(10000 + Math.random() * 90000);
+  const orderId = `${yyyy}${mm}${rand5}`;
+
   let subtotal = 0;
 
   const orderedItemsCopy = cart.map(item => {
