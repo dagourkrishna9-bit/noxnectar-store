@@ -1587,7 +1587,7 @@ footer a:hover { color:var(--gold); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 
-<!-- ==================== CART, NOTIFY ME WHATSAPP, REAL-TIME STOCK LOCK & MODALS ==================== -->
+<!-- ==================== CART, NOTIFY ME WHATSAPP (DB ONLY), REAL-TIME STOCK & MODALS ==================== -->
 <script>
 const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
 const EMAILJS_SERVICE_ID = "service_5h79a3y";
@@ -1621,7 +1621,7 @@ function showToast(text) {
   }, 3000);
 }
 
-/* ==================== BACK-IN-STOCK WHATSAPP NOTIFICATION MODAL ==================== */
+/* ==================== BACK-IN-STOCK WHATSAPP NOTIFICATION MODAL (DATABASE ONLY) ==================== */
 function openNotifyModal(productName, productSize = '') {
   selectedNotifyProduct = { name: productName || 'NOXNECTAR Fragrance', size: productSize || '' };
   const titleEl = document.getElementById('notifyProductTitle');
@@ -1675,22 +1675,6 @@ async function submitNotifyStock(e) {
         requestedAt: new Date().toLocaleString('en-IN'),
         notified: false
       });
-    }
-
-    // Also send instant alert email to admin so you never miss a customer request
-    if (typeof emailjs !== "undefined") {
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_ORDER_TEMPLATE_ID, {
-        order_id: "STOCK-ALERT",
-        order_date: new Date().toLocaleString('en-IN'),
-        name: custName,
-        phone: phone,
-        customer_email: custEmail,
-        to_email: "noxnectar.official@gmail.com",
-        address: "WhatsApp Back-in-Stock Request",
-        payment_mode: "Stock Alert Request",
-        items: `Notify on WhatsApp (+91 ${phone}) when "${selectedNotifyProduct.name} (${selectedNotifyProduct.size})" is back in stock.`,
-        total: "0"
-      }).catch(err => console.error("Alert EmailJS Error:", err));
     }
 
     phoneInput.value = '';
