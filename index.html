@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -348,7 +348,7 @@ h2 {
   gap:16px;
 }
 
-/* Updated Product Card Layout (Clean Image Top + Left-Aligned Name/Price + Clickable) */
+/* Product Card Layout: Full Bottle Fit + Left-Aligned Name/Price + Clickable */
 .product {
   border:1px solid var(--line);
   border-radius:16px;
@@ -373,21 +373,22 @@ h2 {
 
 .visual {
   width: 100%;
-  height: 195px;
+  height: 215px;
   border-radius: 12px;
   margin-bottom: 14px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, #3e1522, #12080c 80%);
+  background: radial-gradient(circle, #32111d, #0d0609 85%);
   position: relative;
 }
 
 .visual img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 8px;
   display: block;
   transition: transform 0.35s ease;
 }
@@ -625,21 +626,21 @@ footer a:hover { color:var(--gold); }
   color: var(--gold);
 }
 
-/* Product Detail Quick View Modal */
+/* Product Detail Quick View Modal (Full Uncropped Image) */
 .product-detail-grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
   gap: 26px;
-  align-items: start;
+  align-items: center;
 }
 
 .detail-img-box {
   width: 100%;
-  height: 320px;
+  height: 380px;
   border-radius: 14px;
   border: 1px solid var(--line);
   overflow: hidden;
-  background: radial-gradient(circle, #3e1522, #0e0609 80%);
+  background: radial-gradient(circle, #32111d, #0b0508 85%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -648,7 +649,8 @@ footer a:hover { color:var(--gold); }
 .detail-img-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 14px;
 }
 
 .detail-info-col {
@@ -952,7 +954,7 @@ footer a:hover { color:var(--gold); }
   footer { grid-template-columns:1fr 1fr; }
   .checkout-grid { grid-template-columns:1fr; }
   .product-detail-grid { grid-template-columns: 1fr; }
-  .detail-img-box { height: 240px; }
+  .detail-img-box { height: 280px; }
 }
 
 @media(max-width:520px) {
@@ -962,7 +964,7 @@ footer a:hover { color:var(--gold); }
   .cart-trigger { padding: 7px 11px; font-size: 11px; }
   .products { grid-template-columns:1fr 1fr; gap: 12px; }
   .product { padding: 10px; }
-  .visual { height:150px; }
+  .visual { height:170px; }
   .product h3 { font-size: 15px; }
   .price { font-size: 17px; }
   .discovery {
