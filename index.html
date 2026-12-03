@@ -79,7 +79,7 @@ nav img {
   width:210px;
   height:92px;
   object-fit:contain;
- mix-blend-mode: lighten;
+  mix-blend-mode: lighten;
 }
 
 .hamburger {
@@ -531,17 +531,6 @@ h2 {
   color:var(--muted);
   padding:8px;
   text-align: left;
-}
-
-.notice {
-  font:12px/1.6 Arial;
-  color:#d6bba4;
-  background:#211017;
-  border:1px solid #583044;
-  padding:12px;
-  border-radius:10px;
-  max-width:900px;
-  margin:22px auto;
 }
 
 .discovery {
@@ -1044,10 +1033,21 @@ footer a:hover { color:var(--gold); }
 }
 
 @media(max-width:520px) {
-  nav { padding: 8px 3%; grid-template-columns: 44px 1fr auto; }
-  nav img { width: 125px; height: 58px; }
-  .account-nav-btn { padding: 5px 8px; font-size: 10px; }
-  .cart-trigger { padding: 6px 9px; font-size: 10px; }
+  nav {
+    padding: 8px 4%;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  nav img {
+    width: 155px;
+    height: 70px;
+  }
+  .account-nav-btn {
+    display: none;
+  }
+  .cart-trigger {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
   .products { grid-template-columns:1fr 1fr; gap: 12px; }
   .product { padding: 10px; }
   .visual { height:170px; }
@@ -1286,8 +1286,6 @@ footer a:hover { color:var(--gold); }
     </div>
 
   </div>
-
-  
 </section>
 
 <section class="discovery" id="discovery">
@@ -2342,7 +2340,6 @@ import { firebaseConfig } from './firebase-config.js';
 
 const grid = document.getElementById('productsGrid');
 const initialCatalogue = grid.innerHTML;
-const notice = document.querySelector('.notice');
 
 function element(tag, className, value) {
   const el = document.createElement(tag);
@@ -2473,7 +2470,6 @@ try {
     drawProducts(productList);
   }, error => {
     console.error('NOXNECTAR product sync failed:', error);
-    if (notice) notice.textContent = 'Live catalogue is temporarily unavailable. Please contact us on WhatsApp for current availability.';
   });
 
   // Save Back-in-Stock WhatsApp Alert to Firestore
@@ -2639,7 +2635,8 @@ try {
     const checkoutOverlay = document.getElementById('checkoutOverlay');
 
     if (user) {
-      const firstName = (user.displayName || 'My Orders').split(' ')[0];
+      const cleanName = (user.displayName || 'My Orders').replace(/^(mr|mrs|ms|dr)\.?\s+/i, '').trim();
+      const firstName = cleanName.split(' ')[0] || 'My Orders';
       if (navText) navText.textContent = firstName;
 
       if (drawerLoggedOut) drawerLoggedOut.style.display = 'none';
