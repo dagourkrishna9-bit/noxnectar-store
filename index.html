@@ -626,6 +626,29 @@ footer a:hover { color:var(--gold); }
   color: var(--gold);
 }
 
+/* Checkout Login Gate */
+.checkout-login-gate {
+  text-align: center;
+  padding: 36px 20px;
+  background: #0d0609;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  max-width: 480px;
+  margin: 10px auto;
+}
+
+.checkout-login-gate h3 {
+  font: 22px Georgia;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+
+.checkout-login-gate p {
+  font: 14px/1.6 Arial;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
 /* Product Detail Quick View Modal (Full Uncropped Image) */
 .product-detail-grid {
   display: grid;
@@ -748,6 +771,13 @@ footer a:hover { color:var(--gold); }
   outline:none;
 }
 
+.form-group input[readonly] {
+  background:#170d11;
+  color:#d9c2a3;
+  border-color:#3a2029;
+  cursor:not-allowed;
+}
+
 .form-group input:focus,
 .form-group textarea:focus {
   border-color:var(--gold);
@@ -852,16 +882,6 @@ footer a:hover { color:var(--gold); }
   padding:10px;
   border-radius:8px;
   cursor:pointer;
-}
-
-.cod-note-box {
-  background: rgba(231, 193, 138, 0.08);
-  border: 1px dashed var(--gold);
-  border-radius: 8px;
-  padding: 9px 12px;
-  font: 12px/1.5 Arial;
-  color: #e8d3b5;
-  margin-top: 6px;
 }
 
 /* Custom Order Confirmation Modal */
@@ -1041,7 +1061,7 @@ footer a:hover { color:var(--gold); }
   <div class="drawer-auth-card" id="drawerAuthCard">
     <div id="drawerLoggedOut">
       <div style="color:var(--muted); font-size:12px; margin-bottom:10px;">
-        Sign in to view your past orders & tracking status.
+        Sign in to place orders and view your tracking history.
       </div>
       <button type="button" class="google-btn" onclick="signInWithGoogle()">
         <span>G</span> Continue with Google
@@ -1219,7 +1239,7 @@ footer a:hover { color:var(--gold); }
   </div>
 
   <div class="notice">
-    Select your signature fragrances, add them to your bag, and complete your shipping details at checkout.
+    Select your signature fragrances, sign in with Google at checkout, and complete your shipping details.
     Orders are confirmed immediately via Email with Cash on Delivery (COD) & Online Payment (Razorpay) options.
   </div>
 </section>
@@ -1299,7 +1319,7 @@ footer a:hover { color:var(--gold); }
   </div>
 </div>
 
-<!-- ==================== CHECKOUT PAGE MODAL ==================== -->
+<!-- ==================== CHECKOUT PAGE MODAL (GOOGLE SIGN-IN REQUIRED) ==================== -->
 <div class="checkout-overlay" id="checkoutOverlay">
   <div class="checkout-container">
     <div class="checkout-header">
@@ -1307,6 +1327,19 @@ footer a:hover { color:var(--gold); }
       <button class="close-checkout" onclick="closeCheckout()" title="Close">✕</button>
     </div>
 
+    <!-- Step 0: Mandatory Google Sign-In Gate -->
+    <div id="checkoutLoginGate" class="checkout-login-gate" style="display:none;">
+      <div class="eyebrow" style="margin-bottom:8px;">VERIFIED CHECKOUT</div>
+      <h3>Sign in with Google to Order</h3>
+      <p>
+        For order security, instant email receipts, and live shipment tracking, please sign in with your Google account before placing an order.
+      </p>
+      <button type="button" class="google-btn" style="max-width:290px; margin:0 auto; padding:13px 20px; font-size:14px;" onclick="signInWithGoogle()">
+        <span>G</span> Continue with Google
+      </button>
+    </div>
+
+    <!-- Empty Bag Message -->
     <div id="emptyCartMsg" style="text-align:center; padding:40px 10px; display:none;">
       <p style="font:16px Arial; color:var(--muted); margin-bottom:20px;">
         Your shopping bag is currently empty.
@@ -1314,7 +1347,8 @@ footer a:hover { color:var(--gold); }
       <button class="btn" onclick="closeCheckout()">Continue Shopping</button>
     </div>
 
-    <form id="checkoutForm" class="checkout-grid" onsubmit="handlePlaceOrder(event)">
+    <!-- Main Checkout Form (Shown Only After Google Sign-In) -->
+    <form id="checkoutForm" class="checkout-grid" onsubmit="handlePlaceOrder(event)" style="display:none;">
       <!-- Left: Shipping Details -->
       <div class="checkout-section">
         <h3>1. Delivery Address</h3>
@@ -1330,8 +1364,8 @@ footer a:hover { color:var(--gold); }
             <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
           </div>
           <div class="form-group">
-            <label>Email Address * (for Order Receipt & History)</label>
-            <input type="email" id="custEmail" required placeholder="you@example.com">
+            <label>Verified Google Email * (Locked)</label>
+            <input type="email" id="custEmail" required readonly placeholder="Signed-in Google email">
           </div>
         </div>
 
@@ -1368,7 +1402,7 @@ footer a:hover { color:var(--gold); }
             <span><strong>Online Payment</strong> (UPI / Cards / NetBanking — <span style="color:#8ce99a;">Save ₹50</span>)</span>
           </label>
         </div>
-        
+      </div>
 
       <!-- Right: Order Summary -->
       <div class="checkout-section">
@@ -1398,7 +1432,7 @@ footer a:hover { color:var(--gold); }
           Place COD Order →
         </button>
         <p style="font:11px Arial; color:var(--muted); text-align:center; margin-top:10px;">
-          Order confirmation and receipt will be sent directly to your Email.
+          Order confirmation and receipt will be sent directly to your verified Google Email.
         </p>
       </div>
     </form>
@@ -1478,7 +1512,7 @@ footer a:hover { color:var(--gold); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 
-<!-- ==================== CART, ₹50 COD CHARGE, PINCODE CHECK & MODALS SCRIPT ==================== -->
+<!-- ==================== CART, MANDATORY GOOGLE AUTH, ₹50 COD CHARGE & MODALS ==================== -->
 <script>
 const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
 const EMAILJS_SERVICE_ID = "service_5h79a3y";
@@ -1536,7 +1570,6 @@ function isCodSelected() {
 
 function updatePaymentSelection() {
   const btn = document.getElementById('place-order-btn');
-  const codNote = document.getElementById('codInfoNote');
   const codRow = document.getElementById('codChargeRow');
   const codAmtEl = document.getElementById('codChargeAmount');
   const totalEl = document.getElementById('totalAmount');
@@ -1547,12 +1580,10 @@ function updatePaymentSelection() {
 
   if (isCodSelected()) {
     if (btn) btn.textContent = 'Place COD Order →';
-    if (codNote) codNote.style.display = 'block';
     if (codRow) codRow.style.display = 'flex';
     if (codAmtEl) codAmtEl.textContent = '+₹' + COD_CHARGE_FEE;
   } else {
     if (btn) btn.textContent = 'Proceed to Online Payment →';
-    if (codNote) codNote.style.display = 'none';
     if (codRow) codRow.style.display = 'none';
   }
 
@@ -1674,18 +1705,31 @@ function changeQty(index, delta) {
 }
 
 function openCheckout() {
-  // Always select Cash on Delivery (COD) by default when checkout opens
   const codRadio = document.querySelector('input[name="payMethod"][value="Cash on Delivery (COD)"]');
   if (codRadio) codRadio.checked = true;
 
   document.getElementById('checkoutOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-  if (window.currentNoxUser) {
-    const emailInput = document.getElementById('custEmail');
-    const nameInput = document.getElementById('custName');
-    if (emailInput && !emailInput.value) emailInput.value = window.currentNoxUser.email || '';
-    if (nameInput && !nameInput.value) nameInput.value = window.currentNoxUser.displayName || '';
+
+  const loginGate = document.getElementById('checkoutLoginGate');
+  const form = document.getElementById('checkoutForm');
+  const emptyMsg = document.getElementById('emptyCartMsg');
+
+  // Block guest checkout if user is not signed in with Google
+  if (!window.currentNoxUser) {
+    if (loginGate) loginGate.style.display = 'block';
+    if (form) form.style.display = 'none';
+    if (emptyMsg) emptyMsg.style.display = 'none';
+    return;
   }
+
+  if (loginGate) loginGate.style.display = 'none';
+
+  const emailInput = document.getElementById('custEmail');
+  const nameInput = document.getElementById('custName');
+  if (emailInput) emailInput.value = (window.currentNoxUser.email || '').toLowerCase();
+  if (nameInput && !nameInput.value) nameInput.value = window.currentNoxUser.displayName || '';
+
   renderCheckoutItems();
 }
 
@@ -1728,6 +1772,16 @@ function renderCheckoutItems() {
   const list = document.getElementById('checkoutItemsList');
   const form = document.getElementById('checkoutForm');
   const emptyMsg = document.getElementById('emptyCartMsg');
+  const loginGate = document.getElementById('checkoutLoginGate');
+
+  if (!window.currentNoxUser) {
+    if (loginGate) loginGate.style.display = 'block';
+    if (form) form.style.display = 'none';
+    if (emptyMsg) emptyMsg.style.display = 'none';
+    return;
+  }
+
+  if (loginGate) loginGate.style.display = 'none';
 
   if (cart.length === 0) {
     form.style.display = 'none';
@@ -1769,10 +1823,17 @@ function handlePlaceOrder(e) {
   e.preventDefault();
   if (cart.length === 0) return;
 
+  // Enforce verified Google Sign-In before processing any order
+  if (!window.currentNoxUser || !window.currentNoxUser.email) {
+    showToast('Please sign in with Google first to place your order.');
+    openCheckout();
+    return;
+  }
+
   const submitBtn = document.getElementById('place-order-btn');
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
-  const email = document.getElementById('custEmail').value.trim().toLowerCase();
+  const email = window.currentNoxUser.email.trim().toLowerCase();
   const address = document.getElementById('custAddress').value.trim();
   const city = document.getElementById('custCity').value.trim();
   const pincode = document.getElementById('custPincode').value.trim();
@@ -1836,6 +1897,7 @@ function handlePlaceOrder(e) {
         orderId: orderId,
         orderDate: orderDate,
         createdAtMs: Date.now(),
+        uid: window.currentNoxUser.uid || '',
         name: name,
         phone: phone,
         email: email,
@@ -1976,7 +2038,7 @@ const POLICIES = {
     html: `
       <p>At <strong>NOXNECTAR Perfumes</strong>, we respect your privacy and protect your personal information.</p>
       <h4>1. Information We Collect</h4>
-      <p>When you place an order or sign in with Google, we collect your name, phone number, email address, and shipping address solely to process, ship, and display your order history.</p>
+      <p>When you sign in with Google and place an order, we collect your name, phone number, email address, and shipping address solely to process, ship, and display your order history.</p>
       <h4>2. Payment Security</h4>
       <p>Online payments are processed securely through <strong>Razorpay</strong>. NOXNECTAR never stores your credit/debit card numbers, UPI PINs, or net banking credentials.</p>
       <h4>3. Third-Party Sharing</h4>
@@ -2236,6 +2298,7 @@ try {
     const drawerLoggedIn = document.getElementById('drawerLoggedIn');
     const ordersLoggedOutView = document.getElementById('ordersLoggedOutView');
     const ordersLoggedInView = document.getElementById('ordersLoggedInView');
+    const checkoutOverlay = document.getElementById('checkoutOverlay');
 
     if (user) {
       const firstName = (user.displayName || 'My Orders').split(' ')[0];
@@ -2251,6 +2314,15 @@ try {
       document.getElementById('modalUserName').textContent = user.displayName || 'Customer';
       document.getElementById('modalUserEmail').textContent = user.email || '';
 
+      // If checkout modal is currently open, immediately unlock checkout form and fill email
+      if (checkoutOverlay && checkoutOverlay.classList.contains('open')) {
+        const emailInput = document.getElementById('custEmail');
+        const nameInput = document.getElementById('custName');
+        if (emailInput) emailInput.value = (user.email || '').toLowerCase();
+        if (nameInput && !nameInput.value) nameInput.value = user.displayName || '';
+        window.renderCheckoutItems();
+      }
+
       window.loadUserOrders(user.email);
     } else {
       if (navText) navText.textContent = 'My Orders';
@@ -2258,6 +2330,10 @@ try {
       if (drawerLoggedIn) drawerLoggedIn.style.display = 'none';
       if (ordersLoggedOutView) ordersLoggedOutView.style.display = 'block';
       if (ordersLoggedInView) ordersLoggedInView.style.display = 'none';
+
+      if (checkoutOverlay && checkoutOverlay.classList.contains('open')) {
+        window.renderCheckoutItems();
+      }
     }
   });
 } catch (error) {
