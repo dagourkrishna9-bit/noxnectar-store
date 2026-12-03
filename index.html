@@ -72,7 +72,7 @@ nav {
   display:flex;
   align-items:center;
   justify-content:flex-end;
-  gap:10px;
+  gap:8px;
 }
 
 nav img {
@@ -112,7 +112,8 @@ nav img {
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
 }
 
 .account-nav-btn:hover {
@@ -228,12 +229,13 @@ nav img {
   color:#1b0c0d;
   border:none;
   border-radius:25px;
-  padding:9px 18px;
+  padding:9px 16px;
   font:bold 13px Arial;
   cursor:pointer;
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:5px;
+  white-space: nowrap;
 }
 
 .cart-trigger:hover { opacity:.9; }
@@ -466,6 +468,13 @@ h2 {
   color: #ffb86c;
 }
 
+.stock-out-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .stock-out-badge {
   display: block;
   width: 100%;
@@ -473,10 +482,27 @@ h2 {
   background: rgba(255, 107, 107, 0.12);
   border: 1px solid #7a2d36;
   color: #ff8b8b;
-  padding: 10px;
+  padding: 8px;
   border-radius: 25px;
-  font: bold 12px Arial;
-  margin-top: 12px;
+  font: bold 11px Arial;
+}
+
+.notify-stock-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid #25d366;
+  color: #7ef2a6;
+  padding: 9px 10px;
+  border-radius: 25px;
+  font: bold 11px Arial;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.notify-stock-btn:hover {
+  background: rgba(37, 211, 102, 0.22);
 }
 
 .view-details-hint {
@@ -1017,10 +1043,10 @@ footer a:hover { color:var(--gold); }
 }
 
 @media(max-width:520px) {
-  nav { padding: 8px 4%; }
-  nav img { width: 155px; height: 70px; }
-  .account-nav-btn { padding: 6px 10px; font-size: 11px; }
-  .cart-trigger { padding: 7px 11px; font-size: 11px; }
+  nav { padding: 8px 3%; }
+  nav img { width: 145px; height: 66px; }
+  .account-nav-btn { padding: 6px 9px; font-size: 11px; }
+  .cart-trigger { padding: 7px 10px; font-size: 11px; }
   .products { grid-template-columns:1fr 1fr; gap: 12px; }
   .product { padding: 10px; }
   .visual { height:170px; }
@@ -1341,6 +1367,33 @@ footer a:hover { color:var(--gold); }
   </div>
 </div>
 
+<!-- ==================== BACK-IN-STOCK WHATSAPP NOTIFY MODAL ==================== -->
+<div class="checkout-overlay" id="notifyStockOverlay">
+  <div class="confirm-modal-box" style="max-width: 430px; text-align: left;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div class="eyebrow" style="letter-spacing:3px; color:#7ef2a6;">BACK IN STOCK ALERT</div>
+      <button class="close-checkout" onclick="closeNotifyModal()" title="Close">✕</button>
+    </div>
+    <h2 style="color:var(--gold); font-size:22px; margin:0 0 8px;">Get WhatsApp Notification</h2>
+    <p style="font:13px/1.6 Arial; color:var(--muted); margin:0 0 16px;">
+      Enter your WhatsApp number below. We will message you as soon as <strong id="notifyProductTitle" style="color:var(--cream);">this fragrance</strong> is back in stock!
+    </p>
+    <form id="notifyStockForm" onsubmit="submitNotifyStock(event)">
+      <div class="form-group">
+        <label>Your Name (Optional)</label>
+        <input type="text" id="notifyCustName" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Mobile Number *</label>
+        <input type="tel" id="notifyWhatsappPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit WhatsApp number">
+      </div>
+      <button type="submit" id="notifySubmitBtn" class="btn" style="width:100%; margin-top:8px;">
+        🔔 Notify Me on WhatsApp →
+      </button>
+    </form>
+  </div>
+</div>
+
 <!-- ==================== CHECKOUT PAGE MODAL (GOOGLE SIGN-IN REQUIRED) ==================== -->
 <div class="checkout-overlay" id="checkoutOverlay">
   <div class="checkout-container">
@@ -1534,7 +1587,7 @@ footer a:hover { color:var(--gold); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 
-<!-- ==================== CART, REAL-TIME STOCK LOCK, ₹50 COD CHARGE & MODALS ==================== -->
+<!-- ==================== CART, NOTIFY ME WHATSAPP, REAL-TIME STOCK LOCK & MODALS ==================== -->
 <script>
 const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
 const EMAILJS_SERVICE_ID = "service_5h79a3y";
@@ -1543,8 +1596,8 @@ const COD_CHARGE_FEE = 50;
 
 const DEFAULT_DISCLAIMER = "For external use only. Flammable: Keep away from heat, sparks, and open flame. Avoid spraying near eyes or irritated skin. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.";
 
-// Live inventory map populated from Firestore: { [productName.toLowerCase()]: { id, stock, inStock, visible } }
 window.liveProductInventory = window.liveProductInventory || {};
+let selectedNotifyProduct = { name: '', size: '' };
 
 let cart = JSON.parse(localStorage.getItem('noxnectar_cart') || '[]');
 
@@ -1565,7 +1618,93 @@ function showToast(text) {
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => {
     toast.style.display = 'none';
-  }, 2800);
+  }, 3000);
+}
+
+/* ==================== BACK-IN-STOCK WHATSAPP NOTIFICATION MODAL ==================== */
+function openNotifyModal(productName, productSize = '') {
+  selectedNotifyProduct = { name: productName || 'NOXNECTAR Fragrance', size: productSize || '' };
+  const titleEl = document.getElementById('notifyProductTitle');
+  if (titleEl) {
+    titleEl.textContent = productSize ? `${productName} (${productSize})` : productName;
+  }
+
+  const nameInput = document.getElementById('notifyCustName');
+  if (nameInput && !nameInput.value && window.currentNoxUser && window.currentNoxUser.displayName) {
+    nameInput.value = window.currentNoxUser.displayName;
+  }
+
+  document.getElementById('notifyStockOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeNotifyModal() {
+  document.getElementById('notifyStockOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function submitNotifyStock(e) {
+  e.preventDefault();
+  const phoneInput = document.getElementById('notifyWhatsappPhone');
+  const nameInput = document.getElementById('notifyCustName');
+  const btn = document.getElementById('notifySubmitBtn');
+
+  const phone = (phoneInput.value || '').replace(/\D/g, '').slice(0, 10);
+  if (phone.length !== 10) {
+    alert('Please enter a valid 10-digit WhatsApp number.');
+    return;
+  }
+
+  const custName = (nameInput.value || '').trim() || 'Customer';
+  const custEmail = (window.currentNoxUser && window.currentNoxUser.email) ? window.currentNoxUser.email : 'Guest';
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Saving Alert...';
+  }
+
+  try {
+    if (typeof window.saveStockAlertToFirestore === 'function') {
+      await window.saveStockAlertToFirestore({
+        productName: selectedNotifyProduct.name,
+        productSize: selectedNotifyProduct.size,
+        whatsapp: phone,
+        customerName: custName,
+        email: custEmail,
+        createdAtMs: Date.now(),
+        requestedAt: new Date().toLocaleString('en-IN'),
+        notified: false
+      });
+    }
+
+    // Also send instant alert email to admin so you never miss a customer request
+    if (typeof emailjs !== "undefined") {
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_ORDER_TEMPLATE_ID, {
+        order_id: "STOCK-ALERT",
+        order_date: new Date().toLocaleString('en-IN'),
+        name: custName,
+        phone: phone,
+        customer_email: custEmail,
+        to_email: "noxnectar.official@gmail.com",
+        address: "WhatsApp Back-in-Stock Request",
+        payment_mode: "Stock Alert Request",
+        items: `Notify on WhatsApp (+91 ${phone}) when "${selectedNotifyProduct.name} (${selectedNotifyProduct.size})" is back in stock.`,
+        total: "0"
+      }).catch(err => console.error("Alert EmailJS Error:", err));
+    }
+
+    phoneInput.value = '';
+    closeNotifyModal();
+    showToast(`✓ Saved! We will notify +91 ${phone} on WhatsApp when ${selectedNotifyProduct.name} is back in stock.`);
+  } catch (err) {
+    console.error('Notify stock save error:', err);
+    alert('Could not save your request right now. Please try again.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🔔 Notify Me on WhatsApp →';
+    }
+  }
 }
 
 function getLiveStockInfo(name) {
@@ -1714,7 +1853,10 @@ function openProductDetail(product) {
          <button class="btn" style="flex:1; min-width:140px;" id="detailBuyBtn">Buy Now →</button>
          <button class="btn-outline" style="flex:1; min-width:140px; padding:12px 16px; font-size:12px;" id="detailAddBtn">+ Add to Bag</button>
        </div>`
-    : `<div class="stock-out-badge" style="max-width:240px;">Out of Stock</div>`;
+    : `<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+         <span class="stock-out-badge" style="width:auto; padding:10px 18px;">Out of Stock</span>
+         <button class="notify-stock-btn" style="width:auto; padding:11px 18px; font-size:12px;" id="detailNotifyBtn">🔔 Notify Me on WhatsApp</button>
+       </div>`;
 
   body.innerHTML = `
     <div class="detail-img-box">${imgHtml}</div>
@@ -1744,6 +1886,14 @@ function openProductDetail(product) {
     document.getElementById('detailAddBtn').onclick = () => {
       addToCart(pName, pPrice, pSize);
     };
+  } else {
+    const notifyBtn = document.getElementById('detailNotifyBtn');
+    if (notifyBtn) {
+      notifyBtn.onclick = () => {
+        closeProductDetail();
+        openNotifyModal(pName, pSize);
+      };
+    }
   }
 
   document.getElementById('productDetailOverlay').classList.add('open');
@@ -1853,7 +2003,6 @@ function renderCheckoutItems() {
 
   if (loginGate) loginGate.style.display = 'none';
 
-  // Clamp cart items to available live stock automatically
   let adjusted = false;
   for (let i = cart.length - 1; i >= 0; i--) {
     const inv = getLiveStockInfo(cart[i].name);
@@ -1921,7 +2070,6 @@ async function handlePlaceOrder(e) {
     return;
   }
 
-  // Verify live stock before taking payment or confirming order
   for (const item of cart) {
     const inv = getLiveStockInfo(item.name);
     if (inv) {
@@ -1948,7 +2096,6 @@ async function handlePlaceOrder(e) {
   const state = document.getElementById('custState').value.trim();
   const codOrder = isCodSelected();
 
-  // 11-Digit Order ID based on Year + Month (YYYYMM + 5 random digits)
   const nowObj = new Date();
   const yyyy = nowObj.getFullYear();
   const mm = String(nowObj.getMonth() + 1).padStart(2, '0');
@@ -1987,7 +2134,6 @@ async function handlePlaceOrder(e) {
       submitBtn.textContent = 'Confirming Order...';
     }
 
-    // Deduct stock atomically in Firestore and mark Out of Stock if stock hits 0
     if (typeof window.deductStockInFirestore === 'function') {
       const stockOk = await window.deductStockInFirestore(orderedItemsCopy);
       if (!stockOk) {
@@ -2205,10 +2351,10 @@ function closePolicyModal() {
 updateCartBadge();
 </script>
 
-<!-- ==================== FIREBASE PRODUCTS, ATOMIC STOCK DEDUCTION & GOOGLE AUTH ==================== -->
+<!-- ==================== FIREBASE PRODUCTS, STOCK ALERTS, ATOMIC STOCK & GOOGLE AUTH ==================== -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getFirestore, collection, doc, setDoc, query, where, getDocs, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, setDoc, addDoc, query, where, getDocs, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { firebaseConfig } from './firebase-config.js';
 
@@ -2296,7 +2442,14 @@ function drawProducts(products) {
       actions.append(buyBtn, addBtn);
       card.append(actions);
     } else {
-      card.append(element('div', 'stock-out-badge', 'Out of Stock'));
+      const outWrap = element('div', 'stock-out-wrap');
+      outWrap.append(element('div', 'stock-out-badge', 'Out of Stock'));
+
+      const notifyBtn = element('button', 'notify-stock-btn', '🔔 Notify Me on WhatsApp');
+      notifyBtn.onclick = () => window.openNotifyModal(pName, pSize);
+      outWrap.append(notifyBtn);
+
+      card.append(outWrap);
     }
 
     grid.append(card);
@@ -2340,6 +2493,11 @@ try {
     console.error('NOXNECTAR product sync failed:', error);
     if (notice) notice.textContent = 'Live catalogue is temporarily unavailable. Please contact us on WhatsApp for current availability.';
   });
+
+  // Save Back-in-Stock WhatsApp Alert to Firestore
+  window.saveStockAlertToFirestore = async function(alertData) {
+    await addDoc(collection(db, 'stock_alerts'), alertData);
+  };
 
   // Atomic Firestore Stock Deduction Transaction
   window.deductStockInFirestore = async function(orderedItems) {
