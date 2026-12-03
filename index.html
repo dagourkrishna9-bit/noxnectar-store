@@ -79,6 +79,7 @@ nav img {
   width:210px;
   height:92px;
   object-fit:contain;
+ mix-blend-mode: lighten;
 }
 
 .hamburger {
@@ -1043,10 +1044,10 @@ footer a:hover { color:var(--gold); }
 }
 
 @media(max-width:520px) {
-  nav { padding: 8px 3%; }
-  nav img { width: 145px; height: 66px; }
-  .account-nav-btn { padding: 6px 9px; font-size: 11px; }
-  .cart-trigger { padding: 7px 10px; font-size: 11px; }
+  nav { padding: 8px 3%; grid-template-columns: 44px 1fr auto; }
+  nav img { width: 125px; height: 58px; }
+  .account-nav-btn { padding: 5px 8px; font-size: 10px; }
+  .cart-trigger { padding: 6px 9px; font-size: 10px; }
   .products { grid-template-columns:1fr 1fr; gap: 12px; }
   .product { padding: 10px; }
   .visual { height:170px; }
