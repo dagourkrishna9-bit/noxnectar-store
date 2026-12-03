@@ -68,11 +68,14 @@ nav .links {
   font:14px Arial;
 }
 
-nav .links a:hover { color:var(--gold); }
-
-/* टॉगल बटन के लिए (डेस्कटॉप पर छुपा रहेगा, मोबाइल पर दिखेगा) */
-.hamburger {
+/* लैपटॉप और मोबाइल दोनों पर सामान्य लिंक्स छुपे रहेंगे */
+nav .links a {
   display: none;
+}
+
+/* लैपटॉप और मोबाइल दोनों पर हैम्बर्गर बटन दिखेगा */
+.hamburger {
+  display: flex;
   flex-direction: column;
   justify-content: space-between;
   width: 30px;
@@ -92,18 +95,19 @@ nav .links a:hover { color:var(--gold); }
   transition: 0.3s;
 }
 
-/* मोबाइल मेन्यू ड्रॉवर के लिए */
+/* साइड स्लाइडर मेन्यू ड्रॉवर */
 .menu-wrapper {
   position: fixed;
   top: 0;
-  right: -260px;
-  width: 250px;
+  right: -280px;
+  width: 260px;
   height: 100%;
   background-color: #090608;
   border-left: 1px solid var(--line);
   transition: 0.3s ease;
-  padding: 80px 25px 25px;
+  padding: 90px 28px 28px;
   z-index: 200;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.8);
 }
 
 .menu-wrapper.active {
@@ -116,7 +120,7 @@ nav .links a:hover { color:var(--gold); }
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
   font: 16px Arial;
 }
 
@@ -624,15 +628,6 @@ footer a:hover { color:var(--gold); }
   .products { grid-template-columns:repeat(2,1fr); }
   .hero { grid-template-columns:1fr; text-align:center; }
   .hero .bottle { margin-top:60px; }
-  
-  /* मोबाइल पर सामान्य लिंक्स छुपाएँ और हैम्बर्गर बटन दिखाएँ */
-  nav .links a {
-    display: none;
-  }
-  .hamburger {
-    display: flex;
-  }
-  
   footer { grid-template-columns:1fr 1fr; }
   .checkout-grid { grid-template-columns:1fr; }
 }
@@ -680,7 +675,7 @@ footer a:hover { color:var(--gold); }
   </div>
 </nav>
 
-<!-- मोबाइल स्लाइडर मेन्यू ड्रॉवर -->
+<!-- साइड स्लाइडर मेन्यू ड्रॉवर -->
 <div class="menu-wrapper" id="nav-menu">
   <ul class="nav-links">
     <li><a href="#" onclick="closeMobileMenu()">Home</a></li>
