@@ -42,35 +42,41 @@ a { color:inherit; text-decoration:none; }
   letter-spacing:1px;
 }
 
+/* नेवबार लेआउट: लेफ्ट में बटन, सेंटर में लोगो, राइट में कार्ट */
 nav {
-  display:flex;
+  display:grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items:center;
-  justify-content:space-between;
   padding:12px 6%;
   background:#090608;
   border-bottom:1px solid #29151c;
-  gap:20px;
   position:sticky;
   top:0;
   z-index:100;
+}
+
+.nav-left {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+.nav-center {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
 }
 
 nav img {
   width:145px;
   height:70px;
   object-fit:contain;
-}
-
-nav .links {
-  display:flex;
-  align-items:center;
-  gap:20px;
-  font:14px Arial;
-}
-
-/* लैपटॉप और मोबाइल दोनों पर सामान्य लिंक्स छुपे रहेंगे */
-nav .links a {
-  display: none;
 }
 
 /* लैपटॉप और मोबाइल दोनों पर हैम्बर्गर बटन दिखेगा */
@@ -95,23 +101,23 @@ nav .links a {
   transition: 0.3s;
 }
 
-/* साइड स्लाइडर मेन्यू ड्रॉवर */
+/* बाईं तरफ (Left) से खुलने वाला साइड स्लाइडर मेन्यू ड्रॉवर */
 .menu-wrapper {
   position: fixed;
   top: 0;
-  right: -280px;
+  left: -280px;
   width: 260px;
   height: 100%;
   background-color: #090608;
-  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
   transition: 0.3s ease;
   padding: 90px 28px 28px;
   z-index: 200;
-  box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+  box-shadow: 10px 0 30px rgba(0,0,0,0.8);
 }
 
 .menu-wrapper.active {
-  right: 0;
+  left: 0;
 }
 
 .menu-wrapper .nav-links {
@@ -633,6 +639,9 @@ footer a:hover { color:var(--gold); }
 }
 
 @media(max-width:520px) {
+  nav { padding: 10px 4%; }
+  nav img { width: 115px; height: 55px; }
+  .cart-trigger { padding: 7px 12px; font-size: 12px; }
   .products { grid-template-columns:1fr 1fr; }
   .visual { height:120px; }
   .mini { height:90px; width:58px; }
@@ -653,29 +662,31 @@ footer a:hover { color:var(--gold); }
 </div>
 
 <nav>
-  <a href="#">
-    <img src="WhatsApp Image 2026-12-01 at 11.18.34 PM.jpeg" alt="NOXNECTAR Perfumes">
-  </a>
-
-  <div class="links">
-    <a href="#">Home</a>
-    <a href="#shop">Shop</a>
-    <a href="#discovery">Discovery Box</a>
-    <a href="#about">About Us</a>
-    <a href="#contact">Contact</a>
-    <a href="#track">Track Order</a>
-    <button class="cart-trigger" onclick="openCheckout()">
-      🛍 Bag (<span id="cartCount">0</span>)
-    </button>
+  <!-- 1. Left: 3-Line Hamburger Button -->
+  <div class="nav-left">
     <button class="hamburger" id="menu-btn" aria-label="Menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
   </div>
+
+  <!-- 2. Center: Brand Logo -->
+  <div class="nav-center">
+    <a href="#">
+      <img src="WhatsApp Image 2026-12-01 at 11.18.34 PM.jpeg" alt="NOXNECTAR Perfumes">
+    </a>
+  </div>
+
+  <!-- 3. Right: Bag / Cart Button -->
+  <div class="nav-right">
+    <button class="cart-trigger" onclick="openCheckout()">
+      🛍 Bag (<span id="cartCount">0</span>)
+    </button>
+  </div>
 </nav>
 
-<!-- साइड स्लाइडर मेन्यू ड्रॉवर -->
+<!-- बाईं तरफ (Left) से खुलने वाला साइड स्लाइडर मेन्यू ड्रॉवर -->
 <div class="menu-wrapper" id="nav-menu">
   <ul class="nav-links">
     <li><a href="#" onclick="closeMobileMenu()">Home</a></li>
