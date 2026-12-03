@@ -59,6 +59,7 @@ nav {
   display:flex;
   align-items:center;
   justify-content:flex-start;
+  gap:14px;
 }
 
 .nav-center {
@@ -71,6 +72,7 @@ nav {
   display:flex;
   align-items:center;
   justify-content:flex-end;
+  gap:10px;
 }
 
 nav img {
@@ -100,6 +102,24 @@ nav img {
   transition: 0.3s;
 }
 
+.account-nav-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  border-radius: 25px;
+  padding: 8px 14px;
+  font: bold 12px Arial;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.account-nav-btn:hover {
+  border-color: var(--gold);
+  background: rgba(231, 193, 138, 0.1);
+}
+
 /* Menu Backdrop & Left Slide Drawer */
 .menu-backdrop {
   position: fixed;
@@ -117,15 +137,16 @@ nav img {
 .menu-wrapper {
   position: fixed;
   top: 0;
-  left: -280px;
-  width: 265px;
+  left: -290px;
+  width: 275px;
   height: 100%;
   background-color: #090608;
   border-right: 1px solid var(--line);
   transition: 0.3s ease;
-  padding: 24px 28px 28px;
+  padding: 24px 24px 28px;
   z-index: 205;
   box-shadow: 10px 0 30px rgba(0,0,0,0.85);
+  overflow-y: auto;
 }
 
 .menu-wrapper.active {
@@ -138,7 +159,7 @@ nav img {
   align-items: center;
   border-bottom: 1px solid #29151c;
   padding-bottom: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .menu-drawer-header span {
@@ -166,13 +187,35 @@ nav img {
   color: var(--gold);
 }
 
+.drawer-auth-card {
+  background: #14090e;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 20px;
+  font: 13px Arial;
+}
+
+.drawer-user-info {
+  color: var(--cream);
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+.drawer-user-info small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
 .menu-wrapper .nav-links {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
   font: 16px Arial;
 }
 
@@ -249,6 +292,25 @@ nav img {
 
 .btn-outline:hover {
   background:rgba(231, 193, 138, 0.12);
+}
+
+.google-btn {
+  width: 100%;
+  background: #ffffff;
+  color: #1b0c0d;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 14px;
+  font: bold 13px Arial;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.google-btn:hover {
+  background: #f1e6d6;
 }
 
 .features {
@@ -694,6 +756,38 @@ footer a:hover { color:var(--gold); }
   color: var(--cream);
 }
 
+/* My Orders History Cards */
+.order-history-card {
+  background: #0d0609;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  text-align: left;
+  font: 13px/1.6 Arial;
+}
+
+.order-history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #29151c;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.order-badge {
+  background: rgba(231, 193, 138, 0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
 /* Policy Modal Content */
 .policy-body {
   font: 14px/1.75 Arial;
@@ -734,8 +828,9 @@ footer a:hover { color:var(--gold); }
 
 @media(max-width:520px) {
   nav { padding: 10px 4%; }
-  nav img { width: 115px; height: 55px; }
-  .cart-trigger { padding: 7px 12px; font-size: 12px; }
+  nav img { width: 110px; height: 52px; }
+  .account-nav-btn { padding: 6px 10px; font-size: 11px; }
+  .cart-trigger { padding: 7px 11px; font-size: 11px; }
   .products { grid-template-columns:1fr 1fr; }
   .visual { height:120px; }
   .mini { height:90px; width:58px; }
@@ -772,8 +867,11 @@ footer a:hover { color:var(--gold); }
     </a>
   </div>
 
-  <!-- 3. Right: Bag / Cart Button -->
+  <!-- 3. Right: My Orders / Account + Bag Button -->
   <div class="nav-right">
+    <button class="account-nav-btn" id="navAccountBtn" onclick="openMyOrdersModal()">
+      👤 <span id="navAccountText">My Orders</span>
+    </button>
     <button class="cart-trigger" onclick="openCheckout()">
       🛍 Bag (<span id="cartCount">0</span>)
     </button>
@@ -783,19 +881,47 @@ footer a:hover { color:var(--gold); }
 <!-- Backdrop Overlay (Click anywhere outside to close menu) -->
 <div class="menu-backdrop" id="menu-backdrop" onclick="closeMobileMenu()"></div>
 
-<!-- Left Slide Menu Drawer with Close Button -->
+<!-- Left Slide Menu Drawer with Google Sign-In & Close Button -->
 <div class="menu-wrapper" id="nav-menu">
   <div class="menu-drawer-header">
     <span>NOXNECTAR</span>
     <button class="close-drawer-btn" onclick="closeMobileMenu()" aria-label="Close Menu">✕</button>
   </div>
+
+  <!-- Account / Login Box inside Menu -->
+  <div class="drawer-auth-card" id="drawerAuthCard">
+    <div id="drawerLoggedOut">
+      <div style="color:var(--muted); font-size:12px; margin-bottom:10px;">
+        Sign in to view your past orders & tracking status.
+      </div>
+      <button type="button" class="google-btn" onclick="signInWithGoogle()">
+        <span>G</span> Continue with Google
+      </button>
+    </div>
+    <div id="drawerLoggedIn" style="display:none;">
+      <div class="drawer-user-info">
+        <strong id="drawerUserName">Customer</strong>
+        <small id="drawerUserEmail"></small>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn" style="padding:8px 12px; font-size:11px; flex:1;" onclick="closeMobileMenu(); openMyOrdersModal();">
+          My Orders
+        </button>
+        <button type="button" class="btn-outline" style="padding:8px 10px; font-size:11px;" onclick="signOutUser()">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
   <ul class="nav-links">
     <li><a href="#" onclick="closeMobileMenu()">Home</a></li>
     <li><a href="#shop" onclick="closeMobileMenu()">Shop</a></li>
     <li><a href="#discovery" onclick="closeMobileMenu()">Discovery Box</a></li>
+    <li><a href="javascript:void(0)" onclick="closeMobileMenu(); openMyOrdersModal();">My Order History</a></li>
+    <li><a href="#track" onclick="closeMobileMenu()">Track Order</a></li>
     <li><a href="#about" onclick="closeMobileMenu()">About Us</a></li>
     <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
-    <li><a href="#track" onclick="closeMobileMenu()">Track Order</a></li>
   </ul>
 </div>
 
@@ -990,7 +1116,7 @@ footer a:hover { color:var(--gold); }
     <h3>Explore</h3>
     <a href="#shop">Shop</a>
     <a href="#discovery">Discovery Box</a>
-    <a href="#about">About Us</a>
+    <a href="javascript:void(0)" onclick="openMyOrdersModal()">My Orders (Login)</a>
     <a href="javascript:void(0)" onclick="openCheckout()">Checkout Bag</a>
   </div>
 
@@ -1040,7 +1166,7 @@ footer a:hover { color:var(--gold); }
             <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
           </div>
           <div class="form-group">
-            <label>Email Address * (for Order Receipt)</label>
+            <label>Email Address * (for Order Receipt & History)</label>
             <input type="email" id="custEmail" required placeholder="you@example.com">
           </div>
         </div>
@@ -1110,6 +1236,44 @@ footer a:hover { color:var(--gold); }
   </div>
 </div>
 
+<!-- ==================== MY ORDERS HISTORY MODAL (GOOGLE LOGIN) ==================== -->
+<div class="checkout-overlay" id="myOrdersOverlay">
+  <div class="checkout-container" style="max-width: 720px;">
+    <div class="checkout-header">
+      <h2>✦ My Orders & Account</h2>
+      <button class="close-checkout" onclick="closeMyOrdersModal()" title="Close">✕</button>
+    </div>
+
+    <!-- State 1: Not Logged In -->
+    <div id="ordersLoggedOutView" style="text-align:center; padding:30px 15px;">
+      <p style="font:15px/1.6 Arial; color:var(--cream); margin-bottom:8px;">
+        Sign in with the Google account you used during checkout to view your complete order history.
+      </p>
+      <p style="font:12px Arial; color:var(--muted); margin-bottom:24px;">
+        Your orders are securely linked to your email address.
+      </p>
+      <button type="button" class="google-btn" style="max-width:280px; margin:0 auto; padding:12px 20px;" onclick="signInWithGoogle()">
+        <span>G</span> Sign in with Google
+      </button>
+    </div>
+
+    <!-- State 2: Logged In -->
+    <div id="ordersLoggedInView" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#0d0609; border:1px solid var(--line); padding:12px 16px; border-radius:10px; margin-bottom:20px; font:13px Arial;">
+        <div>
+          Signed in as <strong id="modalUserName" style="color:var(--gold);"></strong>
+          <div id="modalUserEmail" style="color:var(--muted); font-size:12px;"></div>
+        </div>
+        <button type="button" class="btn-outline" onclick="signOutUser()">Sign Out</button>
+      </div>
+
+      <div id="ordersListContainer" style="max-height:55vh; overflow-y:auto; padding-right:4px;">
+        <p style="text-align:center; color:var(--muted); font:14px Arial;">Loading your orders...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== CUSTOM ORDER CONFIRMATION MODAL ==================== -->
 <div class="checkout-overlay" id="orderConfirmOverlay">
   <div class="confirm-modal-box">
@@ -1120,7 +1284,10 @@ footer a:hover { color:var(--gold); }
       Thank you for choosing NOXNECTAR. Your order confirmation has been sent to your email:
     </p>
     <div class="confirm-details-card" id="confirmModalDetails"></div>
-    <button class="btn" style="width:100%;" onclick="closeOrderConfirmModal()">Continue Exploring →</button>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button class="btn" style="width:100%;" onclick="closeOrderConfirmModal(); openMyOrdersModal();">View in My Orders →</button>
+      <button class="btn-outline" style="width:100%;" onclick="closeOrderConfirmModal()">Continue Exploring</button>
+    </div>
   </div>
 </div>
 
@@ -1202,11 +1369,30 @@ function changeQty(index, delta) {
 function openCheckout() {
   document.getElementById('checkoutOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  if (window.currentNoxUser) {
+    const emailInput = document.getElementById('custEmail');
+    const nameInput = document.getElementById('custName');
+    if (emailInput && !emailInput.value) emailInput.value = window.currentNoxUser.email || '';
+    if (nameInput && !nameInput.value) nameInput.value = window.currentNoxUser.displayName || '';
+  }
   renderCheckoutItems();
 }
 
 function closeCheckout() {
   document.getElementById('checkoutOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openMyOrdersModal() {
+  document.getElementById('myOrdersOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (window.currentNoxUser && typeof window.loadUserOrders === 'function') {
+    window.loadUserOrders(window.currentNoxUser.email);
+  }
+}
+
+function closeMyOrdersModal() {
+  document.getElementById('myOrdersOverlay').classList.remove('open');
   document.body.style.overflow = '';
 }
 
@@ -1274,7 +1460,7 @@ function handlePlaceOrder(e) {
 
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
-  const email = document.getElementById('custEmail').value.trim();
+  const email = document.getElementById('custEmail').value.trim().toLowerCase();
   const address = document.getElementById('custAddress').value.trim();
   const city = document.getElementById('custCity').value.trim();
   const pincode = document.getElementById('custPincode').value.trim();
@@ -1284,11 +1470,17 @@ function handlePlaceOrder(e) {
   const orderId = 'NOX-' + Math.floor(100000 + Math.random() * 900000);
   let subtotal = 0;
 
-  cart.forEach((item) => {
+  const orderedItemsCopy = cart.map(item => {
     subtotal += item.price * item.qty;
+    return {
+      name: item.name,
+      size: item.size,
+      price: item.price,
+      qty: item.qty
+    };
   });
 
-  const itemsText = cart.map((item, i) => {
+  const itemsText = orderedItemsCopy.map((item, i) => {
     const lineTotal = item.price * item.qty;
     return `${i + 1}. ${item.name} (${item.size}) x ${item.qty} = ₹${lineTotal.toLocaleString('en-IN')}`;
   }).join('\n');
@@ -1309,6 +1501,26 @@ function handlePlaceOrder(e) {
       hour12: true
     });
 
+    // Save order to Firebase Firestore for Customer Order History
+    if (typeof window.saveOrderToFirestore === 'function') {
+      window.saveOrderToFirestore({
+        orderId: orderId,
+        orderDate: orderDate,
+        createdAtMs: Date.now(),
+        name: name,
+        phone: phone,
+        email: email,
+        address: fullAddress,
+        paymentMode: paymentStatus,
+        paymentId: paymentId || 'COD',
+        items: orderedItemsCopy,
+        itemsSummary: itemsText,
+        total: subtotal,
+        status: 'Confirmed',
+        awb: ''
+      });
+    }
+
     const emailData = {
       order_id: orderId,
       order_date: orderDate,
@@ -1325,21 +1537,13 @@ function handlePlaceOrder(e) {
       emailjs.send(EMAILJS_SERVICE_ID, "template_b88zumc", {
         ...emailData,
         to_email: "noxnectar.official@gmail.com"
-      }).then(() => {
-        console.log("Admin email sent!");
-      }).catch((err) => {
-        console.error("Admin EmailJS Error:", err);
-      });
+      }).catch((err) => console.error("Admin EmailJS Error:", err));
 
       if (email) {
         emailjs.send(EMAILJS_SERVICE_ID, "template_b88zumc", {
           ...emailData,
           to_email: email
-        }).then(() => {
-          console.log("Customer email sent!");
-        }).catch((err) => {
-          console.error("Customer EmailJS Error:", err);
-        });
+        }).catch((err) => console.error("Customer EmailJS Error:", err));
       }
     }
 
@@ -1418,7 +1622,7 @@ const POLICIES = {
     html: `
       <p>At <strong>NOXNECTAR Perfumes</strong>, we respect your privacy and protect your personal information.</p>
       <h4>1. Information We Collect</h4>
-      <p>When you place an order, we collect your name, phone number, email address, and shipping address solely to process, ship, and confirm your order.</p>
+      <p>When you place an order or sign in with Google, we collect your name, phone number, email address, and shipping address solely to process, ship, and display your order history.</p>
       <h4>2. Payment Security</h4>
       <p>Online payments are processed securely through <strong>Razorpay</strong>. NOXNECTAR never stores your credit/debit card numbers, UPI PINs, or net banking credentials.</p>
       <h4>3. Third-Party Sharing</h4>
@@ -1466,10 +1670,11 @@ function closePolicyModal() {
 updateCartBadge();
 </script>
 
-<!-- ==================== FIREBASE DYNAMIC PRODUCTS & TRACKING ==================== -->
+<!-- ==================== FIREBASE PRODUCTS, GOOGLE AUTH & ORDER HISTORY ==================== -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getFirestore, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, setDoc, query, where, getDocs, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { firebaseConfig } from './firebase-config.js';
 
 const grid = document.getElementById('productsGrid');
@@ -1544,6 +1749,10 @@ function drawProducts(products) {
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+
+  // Live Products Sync
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
       grid.innerHTML = initialCatalogue;
@@ -1553,6 +1762,134 @@ try {
   }, error => {
     console.error('NOXNECTAR product sync failed:', error);
     if (notice) notice.textContent = 'Live catalogue is temporarily unavailable. Please contact us on WhatsApp for current availability.';
+  });
+
+  // Save Order to Firestore
+  window.saveOrderToFirestore = async function(orderData) {
+    try {
+      await setDoc(doc(db, 'orders', orderData.orderId), orderData);
+      console.log('Order saved to Firestore:', orderData.orderId);
+    } catch (err) {
+      console.error('Failed to save order to Firestore:', err);
+    }
+  };
+
+  // Load Logged-in User's Orders
+  window.loadUserOrders = async function(userEmail) {
+    const container = document.getElementById('ordersListContainer');
+    if (!container || !userEmail) return;
+
+    container.innerHTML = '<p style="text-align:center; color:var(--muted); font:14px Arial; padding:20px;">Fetching your orders...</p>';
+
+    try {
+      const q = query(collection(db, 'orders'), where('email', '==', userEmail.toLowerCase()));
+      const snap = await getDocs(q);
+
+      if (snap.empty) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:30px 15px; background:#0d0609; border:1px solid var(--line); border-radius:12px;">
+            <p style="font:15px Arial; color:var(--cream); margin:0 0 8px;">No orders found for <strong>${userEmail}</strong></p>
+            <p style="font:12px Arial; color:var(--muted); margin:0 0 18px;">Orders placed using this email address will automatically appear here.</p>
+            <button class="btn" onclick="closeMyOrdersModal(); document.getElementById('shop').scrollIntoView();">Explore Fragrances →</button>
+          </div>
+        `;
+        return;
+      }
+
+      const orders = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      container.innerHTML = '';
+
+      orders.forEach(ord => {
+        const itemsHtml = Array.isArray(ord.items)
+          ? ord.items.map(it => `• ${it.name} (${it.size}) × ${it.qty} — ₹${(it.price * it.qty).toLocaleString('en-IN')}`).join('<br>')
+          : (ord.itemsSummary || '').replace(/\n/g, '<br>');
+
+        const trackActionHtml = ord.awb
+          ? `<a href="https://shiprocket.co/tracking/${encodeURIComponent(ord.awb)}" target="_blank" class="btn" style="padding:7px 14px; font-size:11px;">Track Shipment (${ord.awb}) →</a>`
+          : `<a href="https://wa.me/918817861887?text=Hi%20NOXNECTAR,%20please%20share%20tracking%20status%20for%20${encodeURIComponent(ord.orderId)}" target="_blank" class="btn-outline" style="padding:6px 12px; font-size:11px;">Ask Status on WhatsApp</a>`;
+
+        const card = document.createElement('div');
+        card.className = 'order-history-card';
+        card.innerHTML = `
+          <div class="order-history-top">
+            <div>
+              <strong style="color:var(--gold); font-size:15px;">${ord.orderId}</strong>
+              <span style="color:var(--muted); font-size:12px; margin-left:8px;">${ord.orderDate || ''}</span>
+            </div>
+            <span class="order-badge">${ord.status || 'Confirmed'}</span>
+          </div>
+          <div style="color:var(--cream); margin-bottom:10px;">
+            ${itemsHtml}
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+            <strong>Delivery Address:</strong> ${ord.address || ''}<br>
+            <strong>Payment:</strong> ${ord.paymentMode || ''}
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #29151c; padding-top:10px;">
+            <strong style="color:var(--gold); font-size:15px;">Total: ₹${Number(ord.total || 0).toLocaleString('en-IN')}</strong>
+            ${trackActionHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    } catch (err) {
+      console.error('Error loading user orders:', err);
+      container.innerHTML = '<p style="color:#ff7b7b; text-align:center; font:13px Arial;">Could not load orders right now. Please refresh and try again.</p>';
+    }
+  };
+
+  // Google Sign-In & Sign-Out Handlers
+  window.signInWithGoogle = async function() {
+    try {
+      await signInWithPopup(auth, googleProvider);
+      window.showToast('✓ Signed in successfully!');
+    } catch (err) {
+      console.error('Google Sign-In error:', err);
+      alert('Sign-in failed: ' + (err.message || 'Please allow popups and try again.'));
+    }
+  };
+
+  window.signOutUser = async function() {
+    try {
+      await signOut(auth);
+      window.showToast('Signed out');
+    } catch (err) {
+      console.error('Sign-out error:', err);
+    }
+  };
+
+  // Auth State Observer
+  onAuthStateChanged(auth, user => {
+    window.currentNoxUser = user || null;
+
+    const navText = document.getElementById('navAccountText');
+    const drawerLoggedOut = document.getElementById('drawerLoggedOut');
+    const drawerLoggedIn = document.getElementById('drawerLoggedIn');
+    const ordersLoggedOutView = document.getElementById('ordersLoggedOutView');
+    const ordersLoggedInView = document.getElementById('ordersLoggedInView');
+
+    if (user) {
+      const firstName = (user.displayName || 'My Orders').split(' ')[0];
+      if (navText) navText.textContent = firstName;
+
+      if (drawerLoggedOut) drawerLoggedOut.style.display = 'none';
+      if (drawerLoggedIn) drawerLoggedIn.style.display = 'block';
+      document.getElementById('drawerUserName').textContent = user.displayName || 'Customer';
+      document.getElementById('drawerUserEmail').textContent = user.email || '';
+
+      if (ordersLoggedOutView) ordersLoggedOutView.style.display = 'none';
+      if (ordersLoggedInView) ordersLoggedInView.style.display = 'block';
+      document.getElementById('modalUserName').textContent = user.displayName || 'Customer';
+      document.getElementById('modalUserEmail').textContent = user.email || '';
+
+      window.loadUserOrders(user.email);
+    } else {
+      if (navText) navText.textContent = 'My Orders';
+      if (drawerLoggedOut) drawerLoggedOut.style.display = 'block';
+      if (drawerLoggedIn) drawerLoggedIn.style.display = 'none';
+      if (ordersLoggedOutView) ordersLoggedOutView.style.display = 'block';
+      if (ordersLoggedInView) ordersLoggedInView.style.display = 'none';
+    }
   });
 } catch (error) {
   console.error('NOXNECTAR Firebase initialization failed:', error);
@@ -1575,7 +1912,7 @@ window.trackNoxOrder = function() {
   if (input.startsWith("NOX-")) {
     resultCard.innerHTML = `
       <strong style="color:var(--gold); font-size:14px;">Order ID: ${input}</strong><br>
-      Your order is confirmed and being prepared for dispatch. Once shipped, your <strong>Shiprocket AWB Tracking Number</strong> will be sent to your email. Enter that AWB number here for live courier tracking, or <a href="https://wa.me/918817861887?text=Hi%20NOXNECTAR,%20please%20share%20tracking%20status%20for%20${encodeURIComponent(input)}" target="_blank" style="color:var(--gold); text-decoration:underline;">message us on WhatsApp</a>.
+      Your order is confirmed and being prepared for dispatch. Once shipped, your <strong>Shiprocket AWB Tracking Number</strong> will be sent to your email. You can also sign in via <strong>My Orders</strong> at the top to view all your orders, or <a href="https://wa.me/918817861887?text=Hi%20NOXNECTAR,%20please%20share%20tracking%20status%20for%20${encodeURIComponent(input)}" target="_blank" style="color:var(--gold); text-decoration:underline;">message us on WhatsApp</a>.
     `;
     resultCard.style.display = "block";
   } else {
