@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1756,6 +1756,7 @@ function handlePlaceOrder(e) {
       }
     }
 
+    // Automatic Shiprocket Order Sync via Vercel Backend
     fetch('https://noxnectar-store.vercel.app/api/order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1764,10 +1765,16 @@ function handlePlaceOrder(e) {
         name: name,
         phone: phone,
         email: email,
+        address: address,
+        city: city,
+        pincode: pincode,
+        state: state,
+        items: orderedItemsCopy,
         amount: subtotal,
+        paymentMode: paymentStatus,
         paymentId: paymentId || 'COD'
       })
-    }).catch(err => console.error(err));
+    }).catch(err => console.error('Shiprocket Sync Error:', err));
 
     const paidTotal = subtotal;
     cart = [];
