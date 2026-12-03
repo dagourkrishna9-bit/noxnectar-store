@@ -19,6 +19,40 @@
   --muted:#c9b9b0;
   --line:#55303a;
   --card:#160a0f;
+  /* टॉगल बटन के लिए */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background-color: var(--cream);
+  transition: 0.3s;
+}
+
+/* मेन्यू ड्रॉवर के लिए */
+.menu-wrapper {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  background-color: var(--bg);
+  transition: 0.3s;
+  padding-top: 60px;
+}
+
+.menu-wrapper.active {
+  right: 0;
+}
 }
 
 * { box-sizing:border-box; }
@@ -62,11 +96,23 @@ nav img {
 }
 
 nav .links {
-  display:flex;
-  align-items:center;
-  gap:25px;
-  font:14px Arial;
-}
+ <!-- यह रहा नया डिव और बटन -->
+<div class="menu-wrapper" id="nav-menu">
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">Discovery Box</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Track Order</a></li>
+  </ul>
+</div>
+
+<button class="hamburger" id="menu-btn">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
 
 nav .links a:hover { color:var(--gold); }
 
