@@ -42,7 +42,7 @@ a { color:inherit; text-decoration:none; }
   letter-spacing:1px;
 }
 
-/* Navbar Layout: Left Hamburger, Center Logo, Right Account & Cart */
+/* Navbar Layout: Left Hamburger & Search, Center Logo, Right Account & Cart */
 nav {
   display:grid;
   grid-template-columns: 1fr auto 1fr;
@@ -101,6 +101,26 @@ nav img {
   height: 3px;
   background-color: var(--cream);
   transition: 0.3s;
+}
+
+.nav-search-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+}
+
+.nav-search-btn:hover {
+  border-color: var(--gold);
+  background: rgba(231, 193, 138, 0.12);
 }
 
 .account-nav-btn {
@@ -342,7 +362,64 @@ h2 {
 .sub {
   font:14px Arial;
   color:var(--muted);
-  margin-bottom:30px;
+  margin-bottom:22px;
+}
+
+/* ==================== PRODUCT SEARCH BAR ==================== */
+.search-bar-wrap {
+  max-width: 520px;
+  margin: 0 auto 30px;
+  position: relative;
+}
+
+.search-bar-wrap input {
+  width: 100%;
+  background: #14090e;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 13px 44px;
+  color: var(--cream);
+  font: 14px Arial;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.search-bar-wrap input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(231, 193, 138, 0.16);
+}
+
+.search-bar-wrap .search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.search-bar-wrap .clear-search-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #29151c;
+  border: none;
+  color: var(--cream);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-bar-wrap .clear-search-btn:hover {
+  background: var(--gold);
+  color: #1b0c0d;
 }
 
 .products {
@@ -548,6 +625,9 @@ h2 {
 .discovery .symbol {
   font-size:55px;
   color:var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 .discovery p,.about p {
@@ -1070,12 +1150,15 @@ footer a:hover { color:var(--gold); }
 </div>
 
 <nav>
-  <!-- 1. Left: 3-Line Hamburger Button -->
+  <!-- 1. Left: 3-Line Hamburger Button & Search Icon -->
   <div class="nav-left">
     <button class="hamburger" id="menu-btn" aria-label="Open Menu">
       <span></span>
       <span></span>
       <span></span>
+    </button>
+    <button class="nav-search-btn" onclick="focusProductSearch()" title="Search Fragrances" aria-label="Search Fragrances">
+      🔍
     </button>
   </div>
 
@@ -1135,6 +1218,7 @@ footer a:hover { color:var(--gold); }
   <ul class="nav-links">
     <li><a href="#" onclick="closeMobileMenu()">Home</a></li>
     <li><a href="#shop" onclick="closeMobileMenu()">Shop</a></li>
+    <li><a href="javascript:void(0)" onclick="closeMobileMenu(); focusProductSearch();">Search Fragrances</a></li>
     <li><a href="#discovery" onclick="closeMobileMenu()">Discovery Box</a></li>
     <li><a href="javascript:void(0)" onclick="closeMobileMenu(); openMyOrdersModal();">My Order History</a></li>
     <li><a href="#about" onclick="closeMobileMenu()">About Us</a></li>
@@ -1178,9 +1262,21 @@ footer a:hover { color:var(--gold); }
     Click on any fragrance to view notes, details & disclaimer.
   </div>
 
+  <!-- Live Product Search Bar -->
+  <div class="search-bar-wrap">
+    <span class="search-icon">🔍</span>
+    <input 
+      type="text" 
+      id="productSearchInput" 
+      placeholder="Search fragrance by name, notes (Oud, Rose, Fresh)..." 
+      oninput="filterProducts(this.value)"
+      autocomplete="off">
+    <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="clearProductSearch()" title="Clear search">✕</button>
+  </div>
+
   <div class="products" id="productsGrid">
 
-    <div class="product">
+    <div class="product" data-search="oud majesty oud sandalwood royal saffron bergamot rose amber">
       <div class="product-clickable" onclick="openProductDetail({name:'OUD MAJESTY', price:999, size:'100 ml', description:'A regal blend of aged Agarwood (Oud), warm Mysore Sandalwood, and amber spice crafted for commanding evening presence.', notes:'Top: Saffron, Bergamot • Heart: Pure Oud, Rose • Base: Sandalwood, Amber', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
         <div class="visual">
           <div class="mini">NOXNECTAR<br>OUD</div>
@@ -1201,7 +1297,7 @@ footer a:hover { color:var(--gold); }
       </div>
     </div>
 
-    <div class="product">
+    <div class="product" data-search="night out fresh spicy party wear blood orange cardamom lavender cinnamon tonka bean cedar">
       <div class="product-clickable" onclick="openProductDetail({name:'NIGHT OUT', price:999, size:'100 ml', description:'An electrifying mix of crisp citrus, aromatic cardamom, and smoky tonka bean designed for late-night celebrations.', notes:'Top: Blood Orange, Cardamom • Heart: Lavender, Cinnamon • Base: Tonka Bean, Cedar', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
         <div class="visual" style="background:radial-gradient(circle,#17354c,#10090c 70%)">
           <div class="mini">NOXNECTAR<br>NIGHT</div>
@@ -1222,7 +1318,7 @@ footer a:hover { color:var(--gold); }
       </div>
     </div>
 
-    <div class="product">
+    <div class="product" data-search="soulmate romantic floral seductive pink pepper pear damask rose jasmine vanilla white musk">
       <div class="product-clickable" onclick="openProductDetail({name:'SOULMATE', price:999, size:'100 ml', description:'An intimate, velvety composition of Damask rose, jasmine petals, and warm vanilla musk that leaves a lasting trail.', notes:'Top: Pink Pepper, Pear • Heart: Damask Rose, Jasmine • Base: Vanilla, White Musk', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
         <div class="visual" style="background:radial-gradient(circle,#70203b,#10090c 70%)">
           <div class="mini">NOXNECTAR<br>LOVE</div>
@@ -1243,7 +1339,7 @@ footer a:hover { color:var(--gold); }
       </div>
     </div>
 
-    <div class="product">
+    <div class="product" data-search="dictator bold woody confident black pepper grapefruit patchouli geranium vetiver leather">
       <div class="product-clickable" onclick="openProductDetail({name:'DICTATOR', price:999, size:'100 ml', description:'A bold, authoritative fragrance built on smoked vetiver, black pepper, and rich leather accords.', notes:'Top: Black Pepper, Grapefruit • Heart: Patchouli, Geranium • Base: Vetiver, Leather', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
         <div class="visual" style="background:radial-gradient(circle,#34404a,#10090c 70%)">
           <div class="mini">NOXNECTAR<br>NOIR</div>
@@ -1264,7 +1360,7 @@ footer a:hover { color:var(--gold); }
       </div>
     </div>
 
-    <div class="product">
+    <div class="product" data-search="aura fresh clean everyday mandarin sea notes white tea neroli cedarwood clean musk">
       <div class="product-clickable" onclick="openProductDetail({name:'AURA', price:999, size:'100 ml', description:'Crisp sea breeze, white tea, and clean cedarwood balanced for effortless all-day freshness.', notes:'Top: Mandarin, Sea Notes • Heart: White Tea, Neroli • Base: Cedarwood, Clean Musk', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
         <div class="visual" style="background:radial-gradient(circle,#27482c,#10090c 70%)">
           <div class="mini">NOXNECTAR<br>AURA</div>
@@ -1585,7 +1681,7 @@ footer a:hover { color:var(--gold); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 
-<!-- ==================== CART, NOTIFY ME WHATSAPP (DB ONLY), REAL-TIME STOCK & MODALS ==================== -->
+<!-- ==================== CART, SEARCH, NOTIFY ME WHATSAPP, REAL-TIME STOCK & MODALS ==================== -->
 <script>
 const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
 const EMAILJS_SERVICE_ID = "service_5h79a3y";
@@ -1617,6 +1713,63 @@ function showToast(text) {
   window._toastTimer = setTimeout(() => {
     toast.style.display = 'none';
   }, 3000);
+}
+
+/* ==================== LIVE PRODUCT SEARCH FILTER ==================== */
+function focusProductSearch() {
+  const shopEl = document.getElementById('shop');
+  if (shopEl) shopEl.scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    const input = document.getElementById('productSearchInput');
+    if (input) input.focus();
+  }, 350);
+}
+
+function filterProducts(rawQuery) {
+  const q = String(rawQuery || '').trim().toLowerCase();
+  const clearBtn = document.getElementById('clearSearchBtn');
+  if (clearBtn) {
+    clearBtn.style.display = q.length > 0 ? 'flex' : 'none';
+  }
+
+  const grid = document.getElementById('productsGrid');
+  if (!grid) return;
+
+  const cards = grid.querySelectorAll('.product');
+  let matchCount = 0;
+
+  cards.forEach(card => {
+    const searchData = (card.dataset.search || card.innerText || '').toLowerCase();
+    const isMatch = !q || searchData.includes(q);
+    card.style.display = isMatch ? 'flex' : 'none';
+    if (isMatch) matchCount++;
+  });
+
+  let noResEl = document.getElementById('noSearchResultsMsg');
+  if (matchCount === 0 && q.length > 0) {
+    if (!noResEl) {
+      noResEl = document.createElement('p');
+      noResEl.id = 'noSearchResultsMsg';
+      noResEl.className = 'sub';
+      noResEl.style.gridColumn = '1 / -1';
+      noResEl.style.padding = '24px 10px';
+      grid.appendChild(noResEl);
+    }
+    const safeQuery = rawQuery.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    noResEl.innerHTML = `No fragrance found matching "<strong style="color:var(--gold);">${safeQuery}</strong>". <a href="javascript:void(0)" onclick="clearProductSearch()" style="color:var(--gold); text-decoration:underline; margin-left:6px;">Show all</a>`;
+    noResEl.style.display = 'block';
+  } else if (noResEl) {
+    noResEl.style.display = 'none';
+  }
+}
+
+function clearProductSearch() {
+  const input = document.getElementById('productSearchInput');
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+  filterProducts('');
 }
 
 /* ==================== BACK-IN-STOCK WHATSAPP NOTIFICATION MODAL (DATABASE ONLY) ==================== */
@@ -1694,7 +1847,6 @@ function getLiveStockInfo(name) {
   if (window.liveProductInventory[key]) {
     return window.liveProductInventory[key];
   }
-  // Fallback match if Discovery Box name varies slightly in Firestore
   if (key.includes('discovery')) {
     const foundKey = Object.keys(window.liveProductInventory).find(k => k.includes('discovery'));
     if (foundKey) return window.liveProductInventory[foundKey];
@@ -2377,11 +2529,10 @@ function updateDiscoverySection(d) {
   const stock = hasStockField ? Number(d.stock) : NaN;
   const available = d.inStock !== false && (!Number.isFinite(stock) || stock > 0);
 
-  // Image agar Firestore mein dali ho to symbol ki jagah image dikhayein
   const visualBox = document.getElementById('discoveryVisualBox');
   if (visualBox) {
     if (typeof d.imageUrl === 'string' && /^https:\/\//i.test(d.imageUrl)) {
-      visualBox.innerHTML = `<img src="${d.imageUrl}" alt="${dName}" style="width:150px; height:150px; object-fit:contain; border-radius:14px;">`;
+      visualBox.innerHTML = `<img src="${d.imageUrl}" alt="${dName}" style="width:210px; height:210px; object-fit:contain; border-radius:16px;">`;
     } else {
       visualBox.textContent = '✦ ✦ ✦';
     }
@@ -2446,7 +2597,6 @@ function updateDiscoverySection(d) {
 
 function drawProducts(products) {
   grid.replaceChildren();
-  // Discovery box ko alag banner mein dikhane ke liye grid se filter karein
   const visible = products.filter(p => {
     if (p.visible === false) return false;
     const isDiscovery = String(p.id || '').toLowerCase().includes('discovery') ||
@@ -2461,22 +2611,26 @@ function drawProducts(products) {
 
   for (const p of visible) {
     const card = element('div', 'product');
+    const pName = p.name || 'NOXNECTAR Fragrance';
+    const pSize = p.size || '100 ml';
+    const price = Number(p.price);
+
+    // Store searchable keywords (Name + Description + Notes + Size)
+    card.dataset.search = `${pName} ${p.description || ''} ${p.notes || ''} ${pSize}`.toLowerCase();
+
     const clickableArea = element('div', 'product-clickable');
 
     const visual = element('div', 'visual');
     if (typeof p.imageUrl === 'string' && /^https:\/\//i.test(p.imageUrl)) {
       const img = document.createElement('img');
       img.src = p.imageUrl;
-      img.alt = p.name || 'NOXNECTAR perfume';
+      img.alt = pName;
       img.loading = 'lazy';
       visual.append(img);
     } else {
-      visual.append(element('div', 'mini', 'NOXNECTAR\n' + (p.name || 'PERFUME')));
+      visual.append(element('div', 'mini', 'NOXNECTAR\n' + pName));
     }
 
-    const pName = p.name || 'NOXNECTAR Fragrance';
-    const pSize = p.size || '100 ml';
-    const price = Number(p.price);
     const hasStockField = p.stock !== undefined && p.stock !== null && p.stock !== '';
     const stock = hasStockField ? Number(p.stock) : NaN;
     const available = p.inStock !== false && (!Number.isFinite(stock) || stock > 0);
@@ -2535,6 +2689,12 @@ function drawProducts(products) {
     }
 
     grid.append(card);
+  }
+
+  // Re-apply active search filter if user has typed in the search box
+  const currentSearch = document.getElementById('productSearchInput');
+  if (currentSearch && currentSearch.value.trim()) {
+    window.filterProducts(currentSearch.value);
   }
 }
 
