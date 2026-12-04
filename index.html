@@ -1288,23 +1288,25 @@ footer a:hover { color:var(--gold); }
   </div>
 </section>
 
+<!-- ==================== LIVE FIRESTORE CONTROLLED DISCOVERY BOX ==================== -->
 <section class="discovery" id="discovery">
-  <div class="symbol">✦ ✦ ✦</div>
+  <div class="symbol" id="discoveryVisualBox">✦ ✦ ✦</div>
   <div>
     <div class="eyebrow">DISCOVERY BOX</div>
-    <h2>Try All 5 Fragrances</h2>
-    <p>
+    <h2 id="discoveryHeading">Try All 5 Fragrances</h2>
+    <p id="discoveryText">
       NOXNECTAR Discovery Box · 5 × 8 ml · ₹499<br>
       Experience all five signature scents before choosing your full bottle.
     </p>
-    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
-      <button class="btn" onclick="buyNow('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
+    <div id="discoveryStockTag" style="font:bold 12px Arial; color:#ffb86c; margin-top:6px; display:none;"></div>
+    <div id="discoveryActions" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+      <button class="btn" id="discoveryBuyBtn" onclick="buyNow('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
         Buy Discovery Box — ₹499 →
       </button>
-      <button class="btn-outline" onclick="addToCart('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
+      <button class="btn-outline" id="discoveryBagBtn" onclick="addToCart('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
         + Add to Bag
       </button>
-      <button class="btn-outline" onclick="openProductDetail({name:'NOXNECTAR Discovery Box (5 x 8ml)', price:499, size:'5 × 8 ml (40 ml)', description:'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and AURA.', notes:'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Store in a cool, dry place.'})">
+      <button class="btn-outline" id="discoveryDetailBtn" onclick="openProductDetail({name:'NOXNECTAR Discovery Box (5 x 8ml)', price:499, size:'5 × 8 ml (40 ml)', description:'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and AURA.', notes:'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Store in a cool, dry place.'})">
         View Details & Disclaimer
       </button>
     </div>
@@ -1689,7 +1691,15 @@ async function submitNotifyStock(e) {
 
 function getLiveStockInfo(name) {
   const key = String(name || '').trim().toLowerCase();
-  return window.liveProductInventory[key] || null;
+  if (window.liveProductInventory[key]) {
+    return window.liveProductInventory[key];
+  }
+  // Fallback match if Discovery Box name varies slightly in Firestore
+  if (key.includes('discovery')) {
+    const foundKey = Object.keys(window.liveProductInventory).find(k => k.includes('discovery'));
+    if (foundKey) return window.liveProductInventory[foundKey];
+  }
+  return null;
 }
 
 function addToCart(name, price, size = '100 ml') {
@@ -2331,7 +2341,7 @@ function closePolicyModal() {
 updateCartBadge();
 </script>
 
-<!-- ==================== FIREBASE PRODUCTS, STOCK ALERTS, ATOMIC STOCK & GOOGLE AUTH ==================== -->
+<!-- ==================== FIREBASE PRODUCTS, DISCOVERY BOX SYNC, STOCK ALERTS & GOOGLE AUTH ==================== -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getFirestore, collection, doc, setDoc, addDoc, query, where, getDocs, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -2348,9 +2358,102 @@ function element(tag, className, value) {
   return el;
 }
 
+/* ==================== LIVE DISCOVERY BOX BANNER UPDATER ==================== */
+function updateDiscoverySection(d) {
+  const section = document.getElementById('discovery');
+  if (!section) return;
+
+  if (!d || d.visible === false) {
+    section.style.display = d && d.visible === false ? 'none' : 'flex';
+    return;
+  }
+  section.style.display = 'flex';
+
+  const dName = d.name || 'NOXNECTAR Discovery Box (5 x 8ml)';
+  const dSize = d.size || '5 × 8 ml';
+  const price = Number(d.price);
+  const priceStr = Number.isFinite(price) ? '₹' + price.toLocaleString('en-IN') : '₹499';
+  const hasStockField = d.stock !== undefined && d.stock !== null && d.stock !== '';
+  const stock = hasStockField ? Number(d.stock) : NaN;
+  const available = d.inStock !== false && (!Number.isFinite(stock) || stock > 0);
+
+  // Image agar Firestore mein dali ho to symbol ki jagah image dikhayein
+  const visualBox = document.getElementById('discoveryVisualBox');
+  if (visualBox) {
+    if (typeof d.imageUrl === 'string' && /^https:\/\//i.test(d.imageUrl)) {
+      visualBox.innerHTML = `<img src="${d.imageUrl}" alt="${dName}" style="width:150px; height:150px; object-fit:contain; border-radius:14px;">`;
+    } else {
+      visualBox.textContent = '✦ ✦ ✦';
+    }
+  }
+
+  const textEl = document.getElementById('discoveryText');
+  if (textEl) {
+    const descLine = d.description || 'Experience all five signature scents before choosing your full bottle.';
+    textEl.innerHTML = `${dName} · ${dSize} · <strong style="color:var(--gold);">${priceStr}</strong><br>${descLine}`;
+  }
+
+  const stockTag = document.getElementById('discoveryStockTag');
+  if (stockTag) {
+    if (available && Number.isFinite(stock) && stock <= 5) {
+      stockTag.style.display = 'block';
+      stockTag.textContent = `Only ${stock} box${stock > 1 ? 'es' : ''} left in stock!`;
+    } else {
+      stockTag.style.display = 'none';
+    }
+  }
+
+  const actionsEl = document.getElementById('discoveryActions');
+  if (actionsEl) {
+    actionsEl.replaceChildren();
+
+    if (available && Number.isFinite(price)) {
+      const buyBtn = element('button', 'btn', `Buy Discovery Box — ${priceStr} →`);
+      buyBtn.onclick = () => window.buyNow(dName, price, dSize);
+
+      const bagBtn = element('button', 'btn-outline', '+ Add to Bag');
+      bagBtn.onclick = () => window.addToCart(dName, price, dSize);
+
+      actionsEl.append(buyBtn, bagBtn);
+    } else {
+      const outBadge = element('span', 'stock-out-badge', 'Out of Stock');
+      outBadge.style.width = 'auto';
+      outBadge.style.padding = '10px 18px';
+
+      const notifyBtn = element('button', 'notify-stock-btn', '🔔 Notify Me on WhatsApp');
+      notifyBtn.style.width = 'auto';
+      notifyBtn.style.padding = '10px 18px';
+      notifyBtn.onclick = () => window.openNotifyModal(dName, dSize);
+
+      actionsEl.append(outBadge, notifyBtn);
+    }
+
+    const detailBtn = element('button', 'btn-outline', 'View Details & Disclaimer');
+    detailBtn.onclick = () => window.openProductDetail({
+      name: dName,
+      price: price,
+      size: dSize,
+      stock: stock,
+      imageUrl: d.imageUrl || '',
+      description: d.description || 'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and AURA.',
+      notes: d.notes || 'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays',
+      disclaimer: d.disclaimer || '',
+      available: available
+    });
+    actionsEl.append(detailBtn);
+  }
+}
+
 function drawProducts(products) {
   grid.replaceChildren();
-  const visible = products.filter(p => p.visible !== false);
+  // Discovery box ko alag banner mein dikhane ke liye grid se filter karein
+  const visible = products.filter(p => {
+    if (p.visible === false) return false;
+    const isDiscovery = String(p.id || '').toLowerCase().includes('discovery') ||
+                        String(p.name || '').toLowerCase().includes('discovery');
+    return !isDiscovery;
+  });
+
   if (!visible.length) {
     grid.append(element('p', 'sub', 'No fragrances are currently available. Please check back soon.'));
     return;
@@ -2441,7 +2544,7 @@ try {
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
 
-  // Live Products & Inventory Sync
+  // Live Products, Discovery Box & Inventory Sync
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
       window.liveProductInventory = {};
@@ -2451,10 +2554,18 @@ try {
 
     const invMap = {};
     const productList = [];
+    let discoveryDocData = null;
 
     snapshot.docs.forEach(docSnap => {
-      const data = docSnap.data();
+      const data = { id: docSnap.id, ...docSnap.data() };
       productList.push(data);
+
+      const isDiscovery = docSnap.id.toLowerCase().includes('discovery') ||
+                          String(data.name || '').toLowerCase().includes('discovery');
+      if (isDiscovery) {
+        discoveryDocData = data;
+      }
+
       if (data.name) {
         const hasStockField = data.stock !== undefined && data.stock !== null && data.stock !== '';
         invMap[String(data.name).trim().toLowerCase()] = {
@@ -2468,6 +2579,9 @@ try {
 
     window.liveProductInventory = invMap;
     drawProducts(productList);
+    if (discoveryDocData) {
+      updateDiscoverySection(discoveryDocData);
+    }
   }, error => {
     console.error('NOXNECTAR product sync failed:', error);
   });
