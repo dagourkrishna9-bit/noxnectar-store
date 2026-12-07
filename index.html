@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -459,6 +459,7 @@ h2 {
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:16px;
+  min-height: 220px;
 }
 
 /* Product Card Layout */
@@ -1334,113 +1335,9 @@ footer a:hover { color:var(--gold); }
     </div>
   </div>
 
+  <!-- Live Firestore Products Container (No static dummy cards flash on refresh) -->
   <div class="products" id="productsGrid">
-
-    <div class="product" data-price="999" data-index="0" data-search="oud majesty oud sandalwood royal saffron bergamot rose amber">
-      <div class="product-clickable" onclick="openProductDetail({name:'OUD MAJESTY', price:999, size:'100 ml', description:'A regal blend of aged Agarwood (Oud), warm Mysore Sandalwood, and amber spice crafted for commanding evening presence.', notes:'Top: Saffron, Bergamot • Heart: Pure Oud, Rose • Base: Sandalwood, Amber', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
-        <div class="visual">
-          <div class="mini">NOXNECTAR<br>OUD</div>
-        </div>
-        <div class="product-info-block">
-          <h3>OUD MAJESTY</h3>
-          <p>Oud • Sandalwood • Royal</p>
-          <div class="product-meta-row">
-            <span class="size">100 ml</span>
-            <span class="price">₹999</span>
-          </div>
-          <span class="view-details-hint">Tap for details & disclaimer →</span>
-        </div>
-      </div>
-      <div class="card-actions">
-        <button class="btn" onclick="buyNow('OUD MAJESTY', 999, '100 ml')">Buy Now</button>
-        <button class="btn-outline" onclick="addToCart('OUD MAJESTY', 999, '100 ml')">+ Add to Bag</button>
-      </div>
-    </div>
-
-    <div class="product" data-price="999" data-index="1" data-search="night out fresh spicy party wear blood orange cardamom lavender cinnamon tonka bean cedar">
-      <div class="product-clickable" onclick="openProductDetail({name:'NIGHT OUT', price:999, size:'100 ml', description:'An electrifying mix of crisp citrus, aromatic cardamom, and smoky tonka bean designed for late-night celebrations.', notes:'Top: Blood Orange, Cardamom • Heart: Lavender, Cinnamon • Base: Tonka Bean, Cedar', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
-        <div class="visual" style="background:radial-gradient(circle,#17354c,#10090c 70%)">
-          <div class="mini">NOXNECTAR<br>NIGHT</div>
-        </div>
-        <div class="product-info-block">
-          <h3>NIGHT OUT</h3>
-          <p>Fresh • Spicy • Party Wear</p>
-          <div class="product-meta-row">
-            <span class="size">100 ml</span>
-            <span class="price">₹999</span>
-          </div>
-          <span class="view-details-hint">Tap for details & disclaimer →</span>
-        </div>
-      </div>
-      <div class="card-actions">
-        <button class="btn" onclick="buyNow('NIGHT OUT', 999, '100 ml')">Buy Now</button>
-        <button class="btn-outline" onclick="addToCart('NIGHT OUT', 999, '100 ml')">+ Add to Bag</button>
-      </div>
-    </div>
-
-    <div class="product" data-price="999" data-index="2" data-search="soulmate romantic floral seductive pink pepper pear damask rose jasmine vanilla white musk">
-      <div class="product-clickable" onclick="openProductDetail({name:'SOULMATE', price:999, size:'100 ml', description:'An intimate, velvety composition of Damask rose, jasmine petals, and warm vanilla musk that leaves a lasting trail.', notes:'Top: Pink Pepper, Pear • Heart: Damask Rose, Jasmine • Base: Vanilla, White Musk', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
-        <div class="visual" style="background:radial-gradient(circle,#70203b,#10090c 70%)">
-          <div class="mini">NOXNECTAR<br>LOVE</div>
-        </div>
-        <div class="product-info-block">
-          <h3>SOULMATE</h3>
-          <p>Romantic • Floral • Seductive</p>
-          <div class="product-meta-row">
-            <span class="size">100 ml</span>
-            <span class="price">₹999</span>
-          </div>
-          <span class="view-details-hint">Tap for details & disclaimer →</span>
-        </div>
-      </div>
-      <div class="card-actions">
-        <button class="btn" onclick="buyNow('SOULMATE', 999, '100 ml')">Buy Now</button>
-        <button class="btn-outline" onclick="addToCart('SOULMATE', 999, '100 ml')">+ Add to Bag</button>
-      </div>
-    </div>
-
-    <div class="product" data-price="999" data-index="3" data-search="dictator bold woody confident black pepper grapefruit patchouli geranium vetiver leather">
-      <div class="product-clickable" onclick="openProductDetail({name:'DICTATOR', price:999, size:'100 ml', description:'A bold, authoritative fragrance built on smoked vetiver, black pepper, and rich leather accords.', notes:'Top: Black Pepper, Grapefruit • Heart: Patchouli, Geranium • Base: Vetiver, Leather', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
-        <div class="visual" style="background:radial-gradient(circle,#34404a,#10090c 70%)">
-          <div class="mini">NOXNECTAR<br>NOIR</div>
-        </div>
-        <div class="product-info-block">
-          <h3>DICTATOR</h3>
-          <p>Bold • Woody • Confident</p>
-          <div class="product-meta-row">
-            <span class="size">100 ml</span>
-            <span class="price">₹999</span>
-          </div>
-          <span class="view-details-hint">Tap for details & disclaimer →</span>
-        </div>
-      </div>
-      <div class="card-actions">
-        <button class="btn" onclick="buyNow('DICTATOR', 999, '100 ml')">Buy Now</button>
-        <button class="btn-outline" onclick="addToCart('DICTATOR', 999, '100 ml')">+ Add to Bag</button>
-      </div>
-    </div>
-
-    <div class="product" data-price="999" data-index="4" data-search="aura fresh clean everyday mandarin sea notes white tea neroli cedarwood clean musk">
-      <div class="product-clickable" onclick="openProductDetail({name:'AURA', price:999, size:'100 ml', description:'Crisp sea breeze, white tea, and clean cedarwood balanced for effortless all-day freshness.', notes:'Top: Mandarin, Sea Notes • Heart: White Tea, Neroli • Base: Cedarwood, Clean Musk', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Avoid spraying directly into eyes. Store in a cool, dry place.'})">
-        <div class="visual" style="background:radial-gradient(circle,#27482c,#10090c 70%)">
-          <div class="mini">NOXNECTAR<br>AURA</div>
-        </div>
-        <div class="product-info-block">
-          <h3>AURA</h3>
-          <p>Fresh • Clean • Everyday</p>
-          <div class="product-meta-row">
-            <span class="size">100 ml</span>
-            <span class="price">₹999</span>
-          </div>
-          <span class="view-details-hint">Tap for details & disclaimer →</span>
-        </div>
-      </div>
-      <div class="card-actions">
-        <button class="btn" onclick="buyNow('AURA', 999, '100 ml')">Buy Now</button>
-        <button class="btn-outline" onclick="addToCart('AURA', 999, '100 ml')">+ Add to Bag</button>
-      </div>
-    </div>
-
+    <p class="sub" style="grid-column: 1 / -1; padding: 35px 10px;">Loading fragrances...</p>
   </div>
 </section>
 
@@ -2603,7 +2500,6 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { firebaseConfig } from './firebase-config.js';
 
 const grid = document.getElementById('productsGrid');
-const initialCatalogue = grid.innerHTML;
 
 function element(tag, className, value) {
   const el = document.createElement(tag);
@@ -2709,7 +2605,9 @@ function drawProducts(products) {
   });
 
   if (!visible.length) {
-    grid.append(element('p', 'sub', 'No fragrances are currently available. Please check back soon.'));
+    const emptyMsg = element('p', 'sub', 'No fragrances are currently available. Please check back soon.');
+    emptyMsg.style.gridColumn = '1 / -1';
+    grid.append(emptyMsg);
     return;
   }
 
@@ -2818,7 +2716,7 @@ try {
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
       window.liveProductInventory = {};
-      grid.innerHTML = initialCatalogue;
+      grid.innerHTML = '<p class="sub" style="grid-column: 1 / -1; padding: 30px 10px;">No fragrances are currently available. Please check back soon.</p>';
       return;
     }
 
@@ -2858,6 +2756,7 @@ try {
     }
   }, error => {
     console.error('NOXNECTAR product sync failed:', error);
+    grid.innerHTML = '<p class="sub" style="grid-column: 1 / -1; padding: 30px 10px;">Could not load fragrances. Please refresh the page.</p>';
   });
 
   // Save Back-in-Stock WhatsApp Alert to Firestore
