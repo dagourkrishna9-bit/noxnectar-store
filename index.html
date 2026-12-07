@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1497,7 +1497,7 @@ footer a:hover { color:var(--gold); }
 
   <div>
     <h3>Contact</h3>
-    <a href="https://wa.me/918817861887">WhatsApp: +91 88178 61887</a>
+    <a href="https://wa.me/919424922807">WhatsApp: +91 88178 61887</a>
     <a href="mailto:noxnectar.official@gmail.com">noxnectar.official@gmail.com</a>
   </div>
 </footer>
@@ -2085,9 +2085,11 @@ function openProductDetail(product) {
     : `<div class="mini" style="width:110px; height:170px; font-size:13px;">NOXNECTAR<br>${pName}</div>`;
 
   const stockInfoLine = Number.isFinite(liveStock)
-    ? (liveStock > 0
-        ? `<div style="font:bold 12px Arial; color:#8ce99a; margin-bottom:10px;">In Stock (${liveStock} unit${liveStock > 1 ? 's' : ''} left)</div>`
-        : `<div style="font:bold 12px Arial; color:#ff8b8b; margin-bottom:10px;">Out of Stock</div>`)
+    ? (liveStock > 5
+        ? `<div style="font:bold 12px Arial; color:#8ce99a; margin-bottom:10px;">In Stock</div>`
+        : liveStock > 0
+          ? `<div style="font:bold 12px Arial; color:#ffb86c; margin-bottom:10px;">Only ${liveStock} left</div>`
+          : `<div style="font:bold 12px Arial; color:#ff8b8b; margin-bottom:10px;">Out of Stock</div>`)
     : '';
 
   const actionButtonsHtml = available
@@ -2280,7 +2282,7 @@ function renderCheckoutItems() {
     subtotal += itemTotal;
 
     const inv = getLiveStockInfo(item.name);
-    const stockNote = inv && Number.isFinite(inv.stock) ? ` · ${inv.stock} left` : '';
+    const stockNote = (inv && Number.isFinite(inv.stock) && inv.stock <= 5) ? ` · Only ${inv.stock} left` : '';
 
     const div = document.createElement('div');
     div.className = 'cart-item';
@@ -2650,7 +2652,7 @@ function updateDiscoverySection(d) {
   if (stockTag) {
     if (available && Number.isFinite(stock) && stock <= 5) {
       stockTag.style.display = 'block';
-      stockTag.textContent = `Only ${stock} box${stock > 1 ? 'es' : ''} left in stock!`;
+      stockTag.textContent = `Only ${stock} left`;
     } else {
       stockTag.style.display = 'none';
     }
@@ -2749,7 +2751,7 @@ function drawProducts(products) {
     infoBlock.append(metaRow);
 
     if (available && Number.isFinite(stock) && stock <= 5) {
-      infoBlock.append(element('span', 'stock-tag stock-low', `Only ${stock} left in stock!`));
+      infoBlock.append(element('span', 'stock-tag stock-low', `Only ${stock} left`));
     }
 
     infoBlock.append(element('span', 'view-details-hint', 'Tap for details & disclaimer →'));
@@ -2957,7 +2959,7 @@ try {
 
         const trackActionHtml = ord.awb
           ? `<a href="https://shiprocket.co/tracking/${encodeURIComponent(ord.awb)}" target="_blank" class="btn" style="padding:7px 14px; font-size:11px;">Track Shipment (${ord.awb}) →</a>`
-          : `<a href="https://wa.me/918817861887?text=Hi%20NOXNECTAR,%20please%20share%20tracking%20status%20for%20${encodeURIComponent(ord.orderId)}" target="_blank" class="btn-outline" style="padding:6px 12px; font-size:11px;">Ask Status on WhatsApp</a>`;
+          : `<a href="https://wa.me/919424922807?text=Hi%20NOXNECTAR,%20please%20share%20tracking%20status%20for%20${encodeURIComponent(ord.orderId)}" target="_blank" class="btn-outline" style="padding:6px 12px; font-size:11px;">Ask Status on WhatsApp</a>`;
 
         const card = document.createElement('div');
         card.className = 'order-history-card';
