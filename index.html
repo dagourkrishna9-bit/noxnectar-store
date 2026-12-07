@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1008,9 +1008,9 @@ footer a:hover { color:var(--gold); }
 }
 
 .cart-items-list {
-  max-height:260px;
+  max-height:220px;
   overflow-y:auto;
-  margin-bottom:15px;
+  margin-bottom:14px;
 }
 
 .cart-item {
@@ -1053,6 +1053,70 @@ footer a:hover { color:var(--gold); }
   font-weight:bold;
 }
 
+/* ==================== COUPON & SAVINGS SUMMARY STYLES ==================== */
+.coupon-box {
+  background: #0d0609;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.coupon-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.coupon-row input {
+  flex: 1;
+  background: #090507;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--cream);
+  font: bold 12px Arial;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  outline: none;
+}
+
+.coupon-row input:focus {
+  border-color: var(--gold);
+}
+
+.coupon-apply-btn {
+  background: linear-gradient(100deg, #bd8a4b, #f3d7a4);
+  color: #1b0c0d;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font: bold 12px Arial;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.coupon-apply-btn:hover {
+  opacity: 0.9;
+}
+
+.coupon-remove-btn {
+  background: transparent;
+  border: 1px solid #7a2d36;
+  color: #ff8b8b;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font: bold 11px Arial;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.coupon-status-msg {
+  font: 11px/1.4 Arial;
+  margin-top: 7px;
+  min-height: 14px;
+}
+
 .summary-box {
   background:#0d0609;
   border:1px solid var(--line);
@@ -1066,6 +1130,16 @@ footer a:hover { color:var(--gold); }
   justify-content:space-between;
   margin-bottom:8px;
   color:var(--muted);
+}
+
+.summary-row.savings-highlight {
+  background: rgba(140, 233, 154, 0.1);
+  border: 1px solid rgba(140, 233, 154, 0.35);
+  color: #8ce99a;
+  font-weight: bold;
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin: 10px 0;
 }
 
 .summary-row.total {
@@ -1413,13 +1487,13 @@ footer a:hover { color:var(--gold); }
     </p>
     <div id="discoveryStockTag" style="font:bold 12px Arial; color:#ffb86c; margin-top:6px; display:none;"></div>
     <div id="discoveryActions" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
-      <button class="btn" id="discoveryBuyBtn" onclick="buyNow('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
+      <button class="btn" id="discoveryBuyBtn" onclick="buyNow('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml', 999)">
         Buy Discovery Box — ₹499 →
       </button>
-      <button class="btn-outline" id="discoveryBagBtn" onclick="addToCart('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
+      <button class="btn-outline" id="discoveryBagBtn" onclick="addToCart('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml', 999)">
         + Add to Bag
       </button>
-      <button class="btn-outline" id="discoveryDetailBtn" onclick="openProductDetail({name:'NOXNECTAR Discovery Box (5 x 8ml)', price:499, mrp:999, size:'5 × 8 ml (40 ml)', description:'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and AURA.', notes:'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Store in a cool, dry place.'})">
+      <button class="btn-outline" id="discoveryDetailBtn" onclick="openProductDetail({name:'NOXNECTAR Discovery Box (5 x 8ml)', price:499, mrp:999, size:'5 × 8 ml (40 ml)', description:'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and VIBE.', notes:'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Store in a cool, dry place.'})">
         View Details & Disclaimer
       </button>
     </div>
@@ -1590,15 +1664,37 @@ footer a:hover { color:var(--gold); }
         </div>
       </div>
 
-      <!-- Right: Order Summary -->
+      <!-- Right: Order Summary + Coupon + Savings Breakdown -->
       <div class="checkout-section">
         <h3>3. Order Summary</h3>
         <div class="cart-items-list" id="checkoutItemsList"></div>
 
+        <!-- Coupon Code Box -->
+        <div class="coupon-box">
+          <div class="coupon-row">
+            <input type="text" id="couponCodeInput" placeholder="Enter coupon code" autocomplete="off">
+            <button type="button" class="coupon-apply-btn" id="applyCouponBtn" onclick="applyCouponCode()">Apply</button>
+            <button type="button" class="coupon-remove-btn" id="removeCouponBtn" onclick="removeCouponCode()" style="display:none;">Remove</button>
+          </div>
+          <div id="couponStatusMsg" class="coupon-status-msg"></div>
+        </div>
+
         <div class="summary-box">
+          <div class="summary-row" id="totalMrpRow" style="display:none;">
+            <span>Total MRP</span>
+            <span id="totalMrpAmount" style="text-decoration:line-through;">₹0</span>
+          </div>
+          <div class="summary-row" id="offerSavingsRow" style="display:none;">
+            <span>Offer Discount</span>
+            <span id="offerSavingsAmount" style="color:#8ce99a;">−₹0</span>
+          </div>
           <div class="summary-row">
-            <span>Subtotal</span>
-            <span id="subtotalAmount">₹0</span>
+            <span>Offer Price / Subtotal</span>
+            <span id="subtotalAmount" style="color:var(--cream);">₹0</span>
+          </div>
+          <div class="summary-row" id="couponDiscountRow" style="display:none;">
+            <span>Coupon (<span id="appliedCouponCodeLabel"></span>)</span>
+            <span id="couponDiscountAmount" style="color:#8ce99a;">−₹0</span>
           </div>
           <div class="summary-row">
             <span>Shipping</span>
@@ -1608,6 +1704,12 @@ footer a:hover { color:var(--gold); }
             <span>COD Charge</span>
             <span id="codChargeAmount" style="color:var(--gold);">+₹50</span>
           </div>
+
+          <div class="summary-row savings-highlight" id="youSaveHighlightRow" style="display:none;">
+            <span>You Save</span>
+            <span id="youSaveTotalAmount">₹0</span>
+          </div>
+
           <div class="summary-row total">
             <span>Total Payable</span>
             <span id="totalAmount">₹0</span>
@@ -1698,19 +1800,33 @@ footer a:hover { color:var(--gold); }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>emailjs.init("hwEcvEJNbI8nN_FH6");</script>
 
-<!-- ==================== CART, SEARCH, SORT BY PRICE, NOTIFY ME & MODALS ==================== -->
+<!-- ==================== CART, COUPON, SAVINGS BREAKDOWN, SEARCH, SORT & MODALS ==================== -->
 <script>
 const RAZORPAY_KEY_ID = "rzp_live_U6OruXDgSCXUFP";
 const EMAILJS_SERVICE_ID = "service_5h79a3y";
 const EMAILJS_ORDER_TEMPLATE_ID = "template_b88zumc";
 const COD_CHARGE_FEE = 50;
 
+// Coupon Codes Config: type 'flat' (₹ off) or 'percent' (% off), minOrder (optional)
+const PROMO_COUPONS = {
+  "NOX10": { type: "percent", value: 10, minOrder: 0, label: "10% OFF" },
+  "SAVE100": { type: "flat", value: 100, minOrder: 499, label: "₹100 OFF" },
+  "FIRST50": { type: "flat", value: 50, minOrder: 0, label: "₹50 OFF" }
+};
+
 const DEFAULT_DISCLAIMER = "For external use only. Flammable: Keep away from heat, sparks, and open flame. Avoid spraying near eyes or irritated skin. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.";
 
 window.liveProductInventory = window.liveProductInventory || {};
 let selectedNotifyProduct = { name: '', size: '' };
+let appliedCoupon = null;
 
-let cart = JSON.parse(localStorage.getItem('noxnectar_cart') || '[]');
+let cart = JSON.parse(localStorage.getItem('noxnectar_cart') || '[]').map(item => ({
+  name: item.name,
+  price: Number(item.price),
+  mrp: Number(item.mrp || 0),
+  size: item.size || '100 ml',
+  qty: Number(item.qty || 1)
+}));
 
 function saveCart() {
   localStorage.setItem('noxnectar_cart', JSON.stringify(cart));
@@ -1730,6 +1846,122 @@ function showToast(text) {
   window._toastTimer = setTimeout(() => {
     toast.style.display = 'none';
   }, 3000);
+}
+
+/* ==================== COUPON CODE HANDLERS ==================== */
+function setCouponStatus(msg, isSuccess) {
+  const el = document.getElementById('couponStatusMsg');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.style.color = isSuccess ? '#8ce99a' : '#ff8b8b';
+}
+
+function applyCouponCode() {
+  const input = document.getElementById('couponCodeInput');
+  const applyBtn = document.getElementById('applyCouponBtn');
+  const removeBtn = document.getElementById('removeCouponBtn');
+  if (!input) return;
+
+  const code = String(input.value || '').trim().toUpperCase();
+  if (!code) {
+    setCouponStatus('Please enter a coupon code.', false);
+    return;
+  }
+
+  const rule = PROMO_COUPONS[code];
+  if (!rule) {
+    appliedCoupon = null;
+    setCouponStatus('Invalid coupon code.', false);
+    if (removeBtn) removeBtn.style.display = 'none';
+    updatePaymentSelection();
+    return;
+  }
+
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  if (rule.minOrder && subtotal < rule.minOrder) {
+    setCouponStatus(`Minimum order of ₹${rule.minOrder.toLocaleString('en-IN')} required for ${code}.`, false);
+    return;
+  }
+
+  appliedCoupon = { code, ...rule };
+  input.value = code;
+  input.readOnly = true;
+  if (applyBtn) applyBtn.style.display = 'none';
+  if (removeBtn) removeBtn.style.display = 'inline-block';
+  setCouponStatus(`✓ Coupon ${code} (${rule.label}) applied!`, true);
+  updatePaymentSelection();
+}
+
+function removeCouponCode() {
+  appliedCoupon = null;
+  const input = document.getElementById('couponCodeInput');
+  const applyBtn = document.getElementById('applyCouponBtn');
+  const removeBtn = document.getElementById('removeCouponBtn');
+
+  if (input) {
+    input.readOnly = false;
+    input.value = '';
+  }
+  if (applyBtn) applyBtn.style.display = 'inline-block';
+  if (removeBtn) removeBtn.style.display = 'none';
+  setCouponStatus('', true);
+  updatePaymentSelection();
+}
+
+function calculateCheckoutBreakdown() {
+  let totalMrp = 0;
+  let subtotal = 0;
+
+  cart.forEach(item => {
+    const unitPrice = Number(item.price) || 0;
+    const inv = getLiveStockInfo(item.name);
+    const liveMrp = inv && Number.isFinite(inv.mrp) ? inv.mrp : 0;
+    const itemMrp = liveMrp > 0 ? liveMrp : (Number(item.mrp) || 0);
+    const qty = Number(item.qty) || 1;
+
+    subtotal += unitPrice * qty;
+    const effectiveMrp = itemMrp > unitPrice ? itemMrp : unitPrice;
+    totalMrp += effectiveMrp * qty;
+  });
+
+  const offerSavings = Math.max(0, totalMrp - subtotal);
+
+  let couponDiscount = 0;
+  if (appliedCoupon) {
+    if (appliedCoupon.minOrder && subtotal < appliedCoupon.minOrder) {
+      appliedCoupon = null;
+      const input = document.getElementById('couponCodeInput');
+      const applyBtn = document.getElementById('applyCouponBtn');
+      const removeBtn = document.getElementById('removeCouponBtn');
+      if (input) {
+        input.readOnly = false;
+        input.value = '';
+      }
+      if (applyBtn) applyBtn.style.display = 'inline-block';
+      if (removeBtn) removeBtn.style.display = 'none';
+      setCouponStatus('Coupon removed as bag subtotal changed.', false);
+    } else if (appliedCoupon.type === 'percent') {
+      couponDiscount = Math.round((subtotal * appliedCoupon.value) / 100);
+    } else if (appliedCoupon.type === 'flat') {
+      couponDiscount = Math.min(subtotal, Number(appliedCoupon.value) || 0);
+    }
+  }
+
+  const afterCouponSubtotal = Math.max(0, subtotal - couponDiscount);
+  const codFee = isCodSelected() ? COD_CHARGE_FEE : 0;
+  const finalTotal = afterCouponSubtotal + codFee;
+  const totalSaved = offerSavings + couponDiscount;
+
+  return {
+    totalMrp,
+    offerSavings,
+    subtotal,
+    couponDiscount,
+    afterCouponSubtotal,
+    codFee,
+    finalTotal,
+    totalSaved
+  };
 }
 
 /* ==================== LIVE PRODUCT SEARCH & SORT BY PRICE ==================== */
@@ -1793,7 +2025,6 @@ function filterProducts(rawQuery) {
     if (isMatch) matchCount++;
   });
 
-  // Discovery Box banner ko bhi search filter ke saath sync karein
   const discoverySection = document.getElementById('discovery');
   if (discoverySection && discoverySection.dataset.hiddenByAdmin !== 'true') {
     const discText = (discoverySection.innerText + ' discovery box sample trial kit all 5 fragrances').toLowerCase();
@@ -1911,7 +2142,7 @@ function getLiveStockInfo(name) {
   return null;
 }
 
-function addToCart(name, price, size = '100 ml') {
+function addToCart(name, price, size = '100 ml', mrp = 0) {
   const inv = getLiveStockInfo(name);
   const existing = cart.find(item => item.name === name);
   const currentQty = existing ? existing.qty : 0;
@@ -1927,17 +2158,20 @@ function addToCart(name, price, size = '100 ml') {
     }
   }
 
+  const resolvedMrp = (inv && Number.isFinite(inv.mrp) && inv.mrp > 0) ? inv.mrp : (Number(mrp) || 0);
+
   if (existing) {
     existing.qty += 1;
+    if (resolvedMrp > existing.price) existing.mrp = resolvedMrp;
   } else {
-    cart.push({ name, price: Number(price), size, qty: 1 });
+    cart.push({ name, price: Number(price), mrp: resolvedMrp, size, qty: 1 });
   }
   saveCart();
   showToast(`✓ ${name} added to your bag`);
   return true;
 }
 
-function buyNow(name, price, size = '100 ml') {
+function buyNow(name, price, size = '100 ml', mrp = 0) {
   const inv = getLiveStockInfo(name);
   if (inv && (inv.inStock === false || (Number.isFinite(inv.stock) && inv.stock <= 0))) {
     showToast(`✕ ${name} is currently Out of Stock.`);
@@ -1946,7 +2180,7 @@ function buyNow(name, price, size = '100 ml') {
 
   const existing = cart.find(item => item.name === name);
   if (!existing) {
-    const added = addToCart(name, price, size);
+    const added = addToCart(name, price, size, mrp);
     if (!added) return;
   }
   openCheckout();
@@ -1961,11 +2195,51 @@ function updatePaymentSelection() {
   const btn = document.getElementById('place-order-btn');
   const codRow = document.getElementById('codChargeRow');
   const codAmtEl = document.getElementById('codChargeAmount');
+  const totalMrpRow = document.getElementById('totalMrpRow');
+  const totalMrpEl = document.getElementById('totalMrpAmount');
+  const offerSavingsRow = document.getElementById('offerSavingsRow');
+  const offerSavingsEl = document.getElementById('offerSavingsAmount');
+  const subtotalEl = document.getElementById('subtotalAmount');
+  const couponRow = document.getElementById('couponDiscountRow');
+  const couponCodeLabel = document.getElementById('appliedCouponCodeLabel');
+  const couponAmtEl = document.getElementById('couponDiscountAmount');
+  const youSaveRow = document.getElementById('youSaveHighlightRow');
+  const youSaveAmtEl = document.getElementById('youSaveTotalAmount');
   const totalEl = document.getElementById('totalAmount');
 
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  const codFee = isCodSelected() ? COD_CHARGE_FEE : 0;
-  const finalTotal = subtotal + codFee;
+  const b = calculateCheckoutBreakdown();
+
+  if (totalMrpRow && totalMrpEl) {
+    if (b.offerSavings > 0) {
+      totalMrpRow.style.display = 'flex';
+      totalMrpEl.textContent = '₹' + b.totalMrp.toLocaleString('en-IN');
+    } else {
+      totalMrpRow.style.display = 'none';
+    }
+  }
+
+  if (offerSavingsRow && offerSavingsEl) {
+    if (b.offerSavings > 0) {
+      offerSavingsRow.style.display = 'flex';
+      offerSavingsEl.textContent = '−₹' + b.offerSavings.toLocaleString('en-IN');
+    } else {
+      offerSavingsRow.style.display = 'none';
+    }
+  }
+
+  if (subtotalEl) {
+    subtotalEl.textContent = '₹' + b.subtotal.toLocaleString('en-IN');
+  }
+
+  if (couponRow && couponAmtEl) {
+    if (appliedCoupon && b.couponDiscount > 0) {
+      couponRow.style.display = 'flex';
+      if (couponCodeLabel) couponCodeLabel.textContent = appliedCoupon.code;
+      couponAmtEl.textContent = '−₹' + b.couponDiscount.toLocaleString('en-IN');
+    } else {
+      couponRow.style.display = 'none';
+    }
+  }
 
   if (isCodSelected()) {
     if (btn) btn.textContent = 'Place COD Order →';
@@ -1976,8 +2250,17 @@ function updatePaymentSelection() {
     if (codRow) codRow.style.display = 'none';
   }
 
+  if (youSaveRow && youSaveAmtEl) {
+    if (b.totalSaved > 0) {
+      youSaveRow.style.display = 'flex';
+      youSaveAmtEl.textContent = '₹' + b.totalSaved.toLocaleString('en-IN');
+    } else {
+      youSaveRow.style.display = 'none';
+    }
+  }
+
   if (totalEl) {
-    totalEl.textContent = '₹' + finalTotal.toLocaleString('en-IN');
+    totalEl.textContent = '₹' + b.finalTotal.toLocaleString('en-IN');
   }
 }
 
@@ -2030,14 +2313,14 @@ function openProductDetail(product) {
   const pName = product.name || 'NOXNECTAR Fragrance';
   const pSize = product.size || '100 ml';
   const pPrice = Number(product.price);
-  const pMrp = Number(product.mrp || 0);
-  const hasDiscount = Number.isFinite(pPrice) && Number.isFinite(pMrp) && pMrp > pPrice;
-  const discountPct = hasDiscount ? Math.round(((pMrp - pPrice) / pMrp) * 100) : 0;
+  const inv = getLiveStockInfo(pName);
+  const resolvedMrp = (inv && Number.isFinite(inv.mrp) && inv.mrp > 0) ? inv.mrp : Number(product.mrp || 0);
+  const hasDiscount = Number.isFinite(pPrice) && Number.isFinite(resolvedMrp) && resolvedMrp > pPrice;
+  const discountPct = hasDiscount ? Math.round(((resolvedMrp - pPrice) / resolvedMrp) * 100) : 0;
 
   const pDesc = product.description || 'Signature luxury Eau De Parfum crafted for long-lasting impression.';
   const pNotes = product.notes || '';
   const pDisclaimer = product.disclaimer || DEFAULT_DISCLAIMER;
-  const inv = getLiveStockInfo(pName);
   const liveStock = inv && Number.isFinite(inv.stock) ? inv.stock : Number(product.stock);
   const available = product.available !== false && (!inv || inv.inStock !== false) && (!Number.isFinite(liveStock) || liveStock > 0);
 
@@ -2047,7 +2330,7 @@ function openProductDetail(product) {
 
   const priceBlockHtml = Number.isFinite(pPrice)
     ? `<span class="detail-price">₹${pPrice.toLocaleString('en-IN')}</span>` +
-      (hasDiscount ? `<span style="font:16px Arial; color:#8f7b74; text-decoration:line-through;">₹${pMrp.toLocaleString('en-IN')}</span><span class="discount-pill" style="font-size:12px; padding:4px 10px;">${discountPct}% OFF</span>` : '')
+      (hasDiscount ? `<span style="font:16px Arial; color:#8f7b74; text-decoration:line-through;">₹${resolvedMrp.toLocaleString('en-IN')}</span><span class="discount-pill" style="font-size:12px; padding:4px 10px;">${discountPct}% OFF</span>` : '')
     : `<span class="detail-price">Price on request</span>`;
 
   const stockInfoLine = Number.isFinite(liveStock)
@@ -2091,10 +2374,10 @@ function openProductDetail(product) {
   if (available) {
     document.getElementById('detailBuyBtn').onclick = () => {
       closeProductDetail();
-      buyNow(pName, pPrice, pSize);
+      buyNow(pName, pPrice, pSize, resolvedMrp);
     };
     document.getElementById('detailAddBtn').onclick = () => {
-      addToCart(pName, pPrice, pSize);
+      addToCart(pName, pPrice, pSize, resolvedMrp);
     };
   } else {
     const notifyBtn = document.getElementById('detailNotifyBtn');
@@ -2217,6 +2500,9 @@ function renderCheckoutItems() {
   for (let i = cart.length - 1; i >= 0; i--) {
     const inv = getLiveStockInfo(cart[i].name);
     if (inv) {
+      if (Number.isFinite(inv.mrp) && inv.mrp > 0) {
+        cart[i].mrp = inv.mrp;
+      }
       if (inv.inStock === false || (Number.isFinite(inv.stock) && inv.stock <= 0)) {
         cart.splice(i, 1);
         adjusted = true;
@@ -2241,21 +2527,22 @@ function renderCheckoutItems() {
   emptyMsg.style.display = 'none';
   list.innerHTML = '';
 
-  let subtotal = 0;
-
   cart.forEach((item, idx) => {
-    const itemTotal = item.price * item.qty;
-    subtotal += itemTotal;
-
     const inv = getLiveStockInfo(item.name);
+    const liveMrp = inv && Number.isFinite(inv.mrp) && inv.mrp > 0 ? inv.mrp : (Number(item.mrp) || 0);
+    const hasItemMrp = liveMrp > item.price;
     const stockNote = (inv && Number.isFinite(inv.stock) && inv.stock <= 5) ? ` · Only ${inv.stock} left` : '';
+
+    const itemPriceHtml = hasItemMrp
+      ? `₹${item.price.toLocaleString('en-IN')} <span style="text-decoration:line-through; color:#8f7b74;">₹${liveMrp.toLocaleString('en-IN')}</span> each`
+      : `₹${item.price.toLocaleString('en-IN')} each`;
 
     const div = document.createElement('div');
     div.className = 'cart-item';
     div.innerHTML = `
       <div class="cart-item-info">
         <strong>${item.name}</strong>
-        <span>${item.size} · ₹${item.price.toLocaleString('en-IN')} each${stockNote}</span>
+        <span>${item.size} · ${itemPriceHtml}${stockNote}</span>
       </div>
       <div class="qty-controls">
         <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
@@ -2266,7 +2553,6 @@ function renderCheckoutItems() {
     list.appendChild(div);
   });
 
-  document.getElementById('subtotalAmount').textContent = '₹' + subtotal.toLocaleString('en-IN');
   updatePaymentSelection();
 }
 
@@ -2312,28 +2598,34 @@ async function handlePlaceOrder(e) {
   const rand5 = Math.floor(10000 + Math.random() * 90000);
   const orderId = `${yyyy}${mm}${rand5}`;
 
-  let subtotal = 0;
+  const b = calculateCheckoutBreakdown();
 
-  const orderedItemsCopy = cart.map(item => {
-    subtotal += item.price * item.qty;
-    return {
-      name: item.name,
-      size: item.size,
-      price: item.price,
-      qty: item.qty
-    };
-  });
+  const orderedItemsCopy = cart.map(item => ({
+    name: item.name,
+    size: item.size,
+    price: item.price,
+    mrp: item.mrp || 0,
+    qty: item.qty
+  }));
 
-  const appliedCodFee = codOrder ? COD_CHARGE_FEE : 0;
-  const grandTotal = subtotal + appliedCodFee;
+  const appliedCodFee = b.codFee;
+  const grandTotal = b.finalTotal;
 
   let itemsText = orderedItemsCopy.map((item, i) => {
     const lineTotal = item.price * item.qty;
     return `${i + 1}. ${item.name} (${item.size}) x ${item.qty} = ₹${lineTotal.toLocaleString('en-IN')}`;
   }).join('\n');
 
+  if (appliedCoupon && b.couponDiscount > 0) {
+    itemsText += `\nCoupon (${appliedCoupon.code}) = −₹${b.couponDiscount.toLocaleString('en-IN')}`;
+  }
+
   if (appliedCodFee > 0) {
     itemsText += `\n+ COD Handling Charge = ₹${appliedCodFee}`;
+  }
+
+  if (b.totalSaved > 0) {
+    itemsText += `\nTotal Saved = ₹${b.totalSaved.toLocaleString('en-IN')}`;
   }
 
   const fullAddress = `${address}, ${city}, ${state} - ${pincode}`;
@@ -2383,6 +2675,10 @@ async function handlePlaceOrder(e) {
         paymentId: paymentId || 'COD',
         items: orderedItemsCopy,
         itemsSummary: itemsText,
+        couponCode: appliedCoupon ? appliedCoupon.code : '',
+        couponDiscount: b.couponDiscount,
+        totalMrp: b.totalMrp,
+        totalSaved: b.totalSaved,
         codCharge: appliedCodFee,
         total: grandTotal,
         status: 'Confirmed',
@@ -2447,6 +2743,7 @@ async function handlePlaceOrder(e) {
 
     const paidTotal = grandTotal;
     cart = [];
+    removeCouponCode();
     saveCart();
 
     if (submitBtn) {
@@ -2466,7 +2763,7 @@ async function handlePlaceOrder(e) {
 
     const rzpOptions = {
       key: RAZORPAY_KEY_ID,
-      amount: subtotal * 100,
+      amount: b.afterCouponSubtotal * 100,
       currency: "INR",
       name: "NOXNECTAR",
       description: "Order " + orderId,
@@ -2654,10 +2951,10 @@ function updateDiscoverySection(d) {
 
     if (available && Number.isFinite(price)) {
       const buyBtn = element('button', 'btn', `Buy Discovery Box — ${priceStr} →`);
-      buyBtn.onclick = () => window.buyNow(dName, price, dSize);
+      buyBtn.onclick = () => window.buyNow(dName, price, dSize, mrp);
 
       const bagBtn = element('button', 'btn-outline', '+ Add to Bag');
-      bagBtn.onclick = () => window.addToCart(dName, price, dSize);
+      bagBtn.onclick = () => window.addToCart(dName, price, dSize, mrp);
 
       actionsEl.append(buyBtn, bagBtn);
     } else {
@@ -2681,7 +2978,7 @@ function updateDiscoverySection(d) {
       size: dSize,
       stock: stock,
       imageUrl: d.imageUrl || '',
-      description: d.description || 'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and AURA.',
+      description: d.description || 'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and VIBE.',
       notes: d.notes || 'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays',
       disclaimer: d.disclaimer || '',
       available: available
@@ -2784,10 +3081,10 @@ function drawProducts(products) {
       const actions = element('div', 'card-actions');
 
       const buyBtn = element('button', 'btn', 'Buy Now');
-      buyBtn.onclick = () => window.buyNow(pName, price, pSize);
+      buyBtn.onclick = () => window.buyNow(pName, price, pSize, mrp);
 
       const addBtn = element('button', 'btn-outline', '+ Add to Bag');
-      addBtn.onclick = () => window.addToCart(pName, price, pSize);
+      addBtn.onclick = () => window.addToCart(pName, price, pSize, mrp);
 
       actions.append(buyBtn, addBtn);
       card.append(actions);
@@ -2823,7 +3120,7 @@ try {
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
 
-  // Live Products, Discovery Box & Inventory Sync
+  // Live Products, Discovery Box, MRP & Inventory Sync
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
       window.liveProductInventory = {};
@@ -2850,6 +3147,7 @@ try {
         invMap[String(data.name).trim().toLowerCase()] = {
           id: docSnap.id,
           stock: hasStockField ? Number(data.stock) : NaN,
+          mrp: Number(data.mrp || 0),
           inStock: data.inStock !== false,
           visible: data.visible !== false
         };
@@ -2860,10 +3158,11 @@ try {
     drawProducts(productList);
     if (discoveryDocData) {
       updateDiscoverySection(discoveryDocData);
-      const currentSearch = document.getElementById('productSearchInput');
-      if (currentSearch && currentSearch.value.trim()) {
-        window.filterProducts(currentSearch.value);
-      }
+    }
+
+    const checkoutOverlay = document.getElementById('checkoutOverlay');
+    if (checkoutOverlay && checkoutOverlay.classList.contains('open') && window.currentNoxUser) {
+      window.renderCheckoutItems();
     }
   }, error => {
     console.error('NOXNECTAR product sync failed:', error);
