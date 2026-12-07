@@ -580,7 +580,7 @@ h2 {
 .product-meta-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   margin: 8px 0 4px;
   border-top: 1px solid #29151c;
   padding-top: 8px;
@@ -589,13 +589,43 @@ h2 {
 .size {
   font:12px Arial;
   color: var(--muted);
-  margin:0;
+  margin: 4px 0 0;
+}
+
+/* ==================== STRIKETHROUGH MRP & % OFF BADGE ==================== */
+.price-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
 }
 
 .price {
   font:bold 20px Arial;
   color: var(--gold);
   margin:0;
+}
+
+.mrp-cut {
+  font: 13px Arial;
+  color: #8f7b74;
+  text-decoration: line-through;
+}
+
+.discount-pill {
+  background: rgba(140, 233, 154, 0.14);
+  border: 1px solid rgba(140, 233, 154, 0.45);
+  color: #8ce99a;
+  font: bold 10px Arial;
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.4px;
 }
 
 .stock-tag {
@@ -870,7 +900,8 @@ footer a:hover { color:var(--gold); }
 .detail-price-row {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin: 12px 0 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid #29151c;
@@ -1203,6 +1234,7 @@ footer a:hover { color:var(--gold); }
   .visual { height:170px; }
   .product h3 { font-size: 15px; }
   .price { font-size: 17px; }
+  .mrp-cut { font-size: 11px; }
   .discovery {
     flex-direction:column;
     text-align:center;
@@ -1387,7 +1419,7 @@ footer a:hover { color:var(--gold); }
       <button class="btn-outline" id="discoveryBagBtn" onclick="addToCart('NOXNECTAR Discovery Box (5 x 8ml)', 499, '40 ml')">
         + Add to Bag
       </button>
-      <button class="btn-outline" id="discoveryDetailBtn" onclick="openProductDetail({name:'NOXNECTAR Discovery Box (5 x 8ml)', price:499, size:'5 × 8 ml (40 ml)', description:'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and AURA.', notes:'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Store in a cool, dry place.'})">
+      <button class="btn-outline" id="discoveryDetailBtn" onclick="openProductDetail({name:'NOXNECTAR Discovery Box (5 x 8ml)', price:499, mrp:999, size:'5 × 8 ml (40 ml)', description:'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and AURA.', notes:'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays', disclaimer:'For external use only. Flammable: Keep away from heat and open flame. Store in a cool, dry place.'})">
         View Details & Disclaimer
       </button>
     </div>
@@ -1998,6 +2030,10 @@ function openProductDetail(product) {
   const pName = product.name || 'NOXNECTAR Fragrance';
   const pSize = product.size || '100 ml';
   const pPrice = Number(product.price);
+  const pMrp = Number(product.mrp || 0);
+  const hasDiscount = Number.isFinite(pPrice) && Number.isFinite(pMrp) && pMrp > pPrice;
+  const discountPct = hasDiscount ? Math.round(((pMrp - pPrice) / pMrp) * 100) : 0;
+
   const pDesc = product.description || 'Signature luxury Eau De Parfum crafted for long-lasting impression.';
   const pNotes = product.notes || '';
   const pDisclaimer = product.disclaimer || DEFAULT_DISCLAIMER;
@@ -2008,6 +2044,11 @@ function openProductDetail(product) {
   const imgHtml = (typeof product.imageUrl === 'string' && /^https:\/\//i.test(product.imageUrl))
     ? `<img src="${product.imageUrl}" alt="${pName}">`
     : `<div class="mini" style="width:110px; height:170px; font-size:13px;">NOXNECTAR<br>${pName}</div>`;
+
+  const priceBlockHtml = Number.isFinite(pPrice)
+    ? `<span class="detail-price">₹${pPrice.toLocaleString('en-IN')}</span>` +
+      (hasDiscount ? `<span style="font:16px Arial; color:#8f7b74; text-decoration:line-through;">₹${pMrp.toLocaleString('en-IN')}</span><span class="discount-pill" style="font-size:12px; padding:4px 10px;">${discountPct}% OFF</span>` : '')
+    : `<span class="detail-price">Price on request</span>`;
 
   const stockInfoLine = Number.isFinite(liveStock)
     ? (liveStock > 5
@@ -2033,7 +2074,7 @@ function openProductDetail(product) {
       <div class="eyebrow" style="letter-spacing:4px;">NOXNECTAR PERFUMES</div>
       <h3 class="detail-title">${pName}</h3>
       <div class="detail-price-row">
-        <span class="detail-price">${Number.isFinite(pPrice) ? '₹' + pPrice.toLocaleString('en-IN') : 'Price on request'}</span>
+        ${priceBlockHtml}
         <span class="detail-size-badge">${pSize} · Eau De Parfum</span>
       </div>
       ${stockInfoLine}
@@ -2512,11 +2553,11 @@ const POLICIES = {
       <h4>3. Damaged, Leaking, or Wrong Product</h4>
       <p>A replacement or refund is eligible <strong>only</strong> if you receive a physically damaged, leaking, or wrong product. To claim this:</p>
       <p>• You must report the issue within <strong>48 hours of delivery</strong> via WhatsApp (+91 94249 22807) or email (noxnectar.official@gmail.com).<br>
-      • A <strong>clear, uncut 360-degree unboxing video</strong> starting from showing the intact shipping label before opening the package is mandatory. Claims without a proper unboxing video will not be accepted.</p>
+• A <strong>clear, uncut 360-degree unboxing video</strong> starting from showing the intact shipping label before opening the package is mandatory. Claims without a proper unboxing video will not be accepted.</p>
       <h4>4. Refund Processing</h4>
       <p>Once your claim is verified and approved (within 24 to 48 hours):</p>
       <p>• <strong>Prepaid Orders:</strong> Approved refunds are credited back to the original payment method within <strong>5 to 7 business days</strong>.<br>
-      • <strong>Cash on Delivery (COD) Orders:</strong> Approved refunds are transferred via UPI or bank transfer within <strong>5 to 7 business days</strong> after verifying your account details. Please note that the ₹50 COD handling fee is non-refundable unless the wrong or damaged item was shipped by us.</p>
+• <strong>Cash on Delivery (COD) Orders:</strong> Approved refunds are transferred via UPI or bank transfer within <strong>5 to 7 business days</strong> after verifying your account details. Please note that the ₹50 COD handling fee is non-refundable unless the wrong or damaged item was shipped by us.</p>
     `
   }
 };
@@ -2570,6 +2611,10 @@ function updateDiscoverySection(d) {
   const dName = d.name || 'NOXNECTAR Discovery Box (5 x 8ml)';
   const dSize = d.size || '5 × 8 ml';
   const price = Number(d.price);
+  const mrp = Number(d.mrp || 0);
+  const hasDiscount = Number.isFinite(price) && Number.isFinite(mrp) && mrp > price;
+  const discountPct = hasDiscount ? Math.round(((mrp - price) / mrp) * 100) : 0;
+
   const priceStr = Number.isFinite(price) ? '₹' + price.toLocaleString('en-IN') : '₹499';
   const hasStockField = d.stock !== undefined && d.stock !== null && d.stock !== '';
   const stock = hasStockField ? Number(d.stock) : NaN;
@@ -2587,7 +2632,10 @@ function updateDiscoverySection(d) {
   const textEl = document.getElementById('discoveryText');
   if (textEl) {
     const descLine = d.description || 'Experience all five signature scents before choosing your full bottle.';
-    textEl.innerHTML = `${dName} · ${dSize} · <strong style="color:var(--gold);">${priceStr}</strong><br>${descLine}`;
+    const mrpMarkup = hasDiscount
+      ? ` <span style="color:#8f7b74; text-decoration:line-through; font-size:13px;">₹${mrp.toLocaleString('en-IN')}</span> <span class="discount-pill" style="margin-left:4px;">${discountPct}% OFF</span>`
+      : '';
+    textEl.innerHTML = `${dName} · ${dSize} · <strong style="color:var(--gold); font-size:16px;">${priceStr}</strong>${mrpMarkup}<br>${descLine}`;
   }
 
   const stockTag = document.getElementById('discoveryStockTag');
@@ -2629,6 +2677,7 @@ function updateDiscoverySection(d) {
     detailBtn.onclick = () => window.openProductDetail({
       name: dName,
       price: price,
+      mrp: mrp,
       size: dSize,
       stock: stock,
       imageUrl: d.imageUrl || '',
@@ -2662,6 +2711,9 @@ function drawProducts(products) {
     const pName = p.name || 'NOXNECTAR Fragrance';
     const pSize = p.size || '100 ml';
     const price = Number(p.price);
+    const mrp = Number(p.mrp || 0);
+    const hasDiscount = Number.isFinite(price) && Number.isFinite(mrp) && mrp > price;
+    const discountPct = hasDiscount ? Math.round(((mrp - price) / mrp) * 100) : 0;
 
     card.dataset.price = Number.isFinite(price) ? String(price) : '';
     card.dataset.index = String(idx);
@@ -2690,8 +2742,20 @@ function drawProducts(products) {
 
     const metaRow = element('div', 'product-meta-row');
     metaRow.append(element('span', 'size', pSize));
-    metaRow.append(element('span', 'price', Number.isFinite(price) ? '₹' + price.toLocaleString('en-IN') : 'Price on request'));
 
+    const priceStack = element('div', 'price-stack');
+    const priceLine = element('div', 'price-line');
+    priceLine.append(element('span', 'price', Number.isFinite(price) ? '₹' + price.toLocaleString('en-IN') : 'Price on request'));
+
+    if (hasDiscount) {
+      priceLine.append(element('span', 'mrp-cut', '₹' + mrp.toLocaleString('en-IN')));
+      priceStack.append(priceLine);
+      priceStack.append(element('span', 'discount-pill', `${discountPct}% OFF`));
+    } else {
+      priceStack.append(priceLine);
+    }
+
+    metaRow.append(priceStack);
     infoBlock.append(metaRow);
 
     if (available && Number.isFinite(stock) && stock <= 5) {
@@ -2704,6 +2768,7 @@ function drawProducts(products) {
     clickableArea.onclick = () => window.openProductDetail({
       name: pName,
       price: price,
+      mrp: mrp,
       size: pSize,
       stock: stock,
       imageUrl: p.imageUrl || '',
