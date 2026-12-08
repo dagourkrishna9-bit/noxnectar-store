@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1096,8 +1096,13 @@ footer a:hover { color:var(--gold); }
   white-space: nowrap;
 }
 
-.coupon-apply-btn:hover {
+.coupon-apply-btn:hover:not(:disabled) {
   opacity: 0.9;
+}
+
+.coupon-apply-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .coupon-remove-btn {
@@ -1672,7 +1677,7 @@ footer a:hover { color:var(--gold); }
         <!-- Coupon Code Box -->
         <div class="coupon-box">
           <div class="coupon-row">
-            <input type="text" id="couponCodeInput" placeholder="Enter coupon code" autocomplete="off">
+            <input type="text" id="couponCodeInput" placeholder="Enter promo code (e.g. NOX50)" autocomplete="off">
             <button type="button" class="coupon-apply-btn" id="applyCouponBtn" onclick="applyCouponCode()">Apply</button>
             <button type="button" class="coupon-remove-btn" id="removeCouponBtn" onclick="removeCouponCode()" style="display:none;">Remove</button>
           </div>
@@ -1807,13 +1812,6 @@ const EMAILJS_SERVICE_ID = "service_5h79a3y";
 const EMAILJS_ORDER_TEMPLATE_ID = "template_b88zumc";
 const COD_CHARGE_FEE = 50;
 
-// Coupon Codes Config: type 'flat' (₹ off) or 'percent' (% off), minOrder (optional)
-const PROMO_COUPONS = {
-  "NOX10": { type: "percent", value: 10, minOrder: 0, label: "10% OFF" },
-  "SAVE100": { type: "flat", value: 100, minOrder: 499, label: "₹100 OFF" },
-  "FIRST50": { type: "flat", value: 50, minOrder: 0, label: "₹50 OFF" }
-};
-
 const DEFAULT_DISCLAIMER = "For external use only. Flammable: Keep away from heat, sparks, and open flame. Avoid spraying near eyes or irritated skin. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.";
 
 window.liveProductInventory = window.liveProductInventory || {};
@@ -1848,7 +1846,7 @@ function showToast(text) {
   }, 3000);
 }
 
-/* ==================== COUPON CODE HANDLERS ==================== */
+/* ==================== FIRESTORE COUPON CODE HANDLERS ==================== */
 function setCouponStatus(msg, isSuccess) {
   const el = document.getElementById('couponStatusMsg');
   if (!el) return;
@@ -1856,40 +1854,89 @@ function setCouponStatus(msg, isSuccess) {
   el.style.color = isSuccess ? '#8ce99a' : '#ff8b8b';
 }
 
-function applyCouponCode() {
+function formatCouponBadgeLabel(rule) {
+  if (!rule) return '';
+  if (rule.type === 'percent') {
+    return `${rule.value}% OFF` + (rule.maxDiscount ? ` (max ₹${rule.maxDiscount})` : '');
+  }
+  return `₹${rule.value} OFF`;
+}
+
+async function applyCouponCode() {
   const input = document.getElementById('couponCodeInput');
   const applyBtn = document.getElementById('applyCouponBtn');
   const removeBtn = document.getElementById('removeCouponBtn');
   if (!input) return;
 
-  const code = String(input.value || '').trim().toUpperCase();
+  const code = String(input.value || '').trim().toUpperCase().replace(/\s+/g, '');
   if (!code) {
-    setCouponStatus('Please enter a coupon code.', false);
+    setCouponStatus('Please enter a promo code (e.g. NOX50).', false);
     return;
   }
 
-  const rule = PROMO_COUPONS[code];
-  if (!rule) {
-    appliedCoupon = null;
-    setCouponStatus('Invalid coupon code.', false);
-    if (removeBtn) removeBtn.style.display = 'none';
+  if (typeof window.fetchCouponFromFirestore !== 'function') {
+    setCouponStatus('Coupon service is still loading. Please try again.', false);
+    return;
+  }
+
+  if (applyBtn) {
+    applyBtn.disabled = true;
+    applyBtn.textContent = 'Checking...';
+  }
+
+  try {
+    const rule = await window.fetchCouponFromFirestore(code);
+    if (!rule) {
+      appliedCoupon = null;
+      setCouponStatus('Invalid promo code.', false);
+      if (removeBtn) removeBtn.style.display = 'none';
+      updatePaymentSelection();
+      return;
+    }
+
+    if (rule.active === false) {
+      appliedCoupon = null;
+      setCouponStatus('This promo code is currently inactive.', false);
+      if (removeBtn) removeBtn.style.display = 'none';
+      updatePaymentSelection();
+      return;
+    }
+
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const minOrder = Number(rule.minOrder) || 0;
+    if (minOrder > 0 && subtotal < minOrder) {
+      appliedCoupon = null;
+      setCouponStatus(`Minimum order of ₹${minOrder.toLocaleString('en-IN')} required for ${code}.`, false);
+      if (removeBtn) removeBtn.style.display = 'none';
+      updatePaymentSelection();
+      return;
+    }
+
+    appliedCoupon = {
+      code: rule.code || code,
+      creator: rule.creator || '',
+      type: rule.type || 'flat',
+      value: Number(rule.value) || 0,
+      minOrder,
+      maxDiscount: Number(rule.maxDiscount) || 0,
+      label: formatCouponBadgeLabel(rule)
+    };
+
+    input.value = appliedCoupon.code;
+    input.readOnly = true;
+    if (applyBtn) applyBtn.style.display = 'none';
+    if (removeBtn) removeBtn.style.display = 'inline-block';
+    setCouponStatus(`✓ Promo code ${appliedCoupon.code} (${appliedCoupon.label}) applied!`, true);
     updatePaymentSelection();
-    return;
+  } catch (err) {
+    console.error('Coupon lookup error:', err);
+    setCouponStatus('Could not verify promo code right now.', false);
+  } finally {
+    if (applyBtn) {
+      applyBtn.disabled = false;
+      applyBtn.textContent = 'Apply';
+    }
   }
-
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  if (rule.minOrder && subtotal < rule.minOrder) {
-    setCouponStatus(`Minimum order of ₹${rule.minOrder.toLocaleString('en-IN')} required for ${code}.`, false);
-    return;
-  }
-
-  appliedCoupon = { code, ...rule };
-  input.value = code;
-  input.readOnly = true;
-  if (applyBtn) applyBtn.style.display = 'none';
-  if (removeBtn) removeBtn.style.display = 'inline-block';
-  setCouponStatus(`✓ Coupon ${code} (${rule.label}) applied!`, true);
-  updatePaymentSelection();
 }
 
 function removeCouponCode() {
@@ -1902,7 +1949,11 @@ function removeCouponCode() {
     input.readOnly = false;
     input.value = '';
   }
-  if (applyBtn) applyBtn.style.display = 'inline-block';
+  if (applyBtn) {
+    applyBtn.style.display = 'inline-block';
+    applyBtn.disabled = false;
+    applyBtn.textContent = 'Apply';
+  }
   if (removeBtn) removeBtn.style.display = 'none';
   setCouponStatus('', true);
   updatePaymentSelection();
@@ -1928,7 +1979,8 @@ function calculateCheckoutBreakdown() {
 
   let couponDiscount = 0;
   if (appliedCoupon) {
-    if (appliedCoupon.minOrder && subtotal < appliedCoupon.minOrder) {
+    const minOrder = Number(appliedCoupon.minOrder) || 0;
+    if (minOrder > 0 && subtotal < minOrder) {
       appliedCoupon = null;
       const input = document.getElementById('couponCodeInput');
       const applyBtn = document.getElementById('applyCouponBtn');
@@ -1937,13 +1989,20 @@ function calculateCheckoutBreakdown() {
         input.readOnly = false;
         input.value = '';
       }
-      if (applyBtn) applyBtn.style.display = 'inline-block';
+      if (applyBtn) {
+        applyBtn.style.display = 'inline-block';
+        applyBtn.disabled = false;
+        applyBtn.textContent = 'Apply';
+      }
       if (removeBtn) removeBtn.style.display = 'none';
-      setCouponStatus('Coupon removed as bag subtotal changed.', false);
+      setCouponStatus('Promo code removed as bag subtotal fell below minimum order.', false);
     } else if (appliedCoupon.type === 'percent') {
-      couponDiscount = Math.round((subtotal * appliedCoupon.value) / 100);
-    } else if (appliedCoupon.type === 'flat') {
-      couponDiscount = Math.min(subtotal, Number(appliedCoupon.value) || 0);
+      let raw = (subtotal * (Number(appliedCoupon.value) || 0)) / 100;
+      const cap = Number(appliedCoupon.maxDiscount) || 0;
+      if (cap > 0 && raw > cap) raw = cap;
+      couponDiscount = Math.min(subtotal, Math.max(0, Math.round(raw)));
+    } else {
+      couponDiscount = Math.min(subtotal, Math.max(0, Number(appliedCoupon.value) || 0));
     }
   }
 
@@ -2599,6 +2658,7 @@ async function handlePlaceOrder(e) {
   const orderId = `${yyyy}${mm}${rand5}`;
 
   const b = calculateCheckoutBreakdown();
+  const activeCouponSnapshot = appliedCoupon ? { ...appliedCoupon } : null;
 
   const orderedItemsCopy = cart.map(item => ({
     name: item.name,
@@ -2616,8 +2676,9 @@ async function handlePlaceOrder(e) {
     return `${i + 1}. ${item.name} (${item.size}) x ${item.qty} = ₹${lineTotal.toLocaleString('en-IN')}`;
   }).join('\n');
 
-  if (appliedCoupon && b.couponDiscount > 0) {
-    itemsText += `\nCoupon (${appliedCoupon.code}) = −₹${b.couponDiscount.toLocaleString('en-IN')}`;
+  if (activeCouponSnapshot && b.couponDiscount > 0) {
+    const creatorTag = activeCouponSnapshot.creator ? ` [${activeCouponSnapshot.creator}]` : '';
+    itemsText += `\nCoupon (${activeCouponSnapshot.code}${creatorTag}) = −₹${b.couponDiscount.toLocaleString('en-IN')}`;
   }
 
   if (appliedCodFee > 0) {
@@ -2662,7 +2723,7 @@ async function handlePlaceOrder(e) {
     });
 
     if (typeof window.saveOrderToFirestore === 'function') {
-      window.saveOrderToFirestore({
+      await window.saveOrderToFirestore({
         orderId: orderId,
         orderDate: orderDate,
         createdAtMs: Date.now(),
@@ -2675,7 +2736,8 @@ async function handlePlaceOrder(e) {
         paymentId: paymentId || 'COD',
         items: orderedItemsCopy,
         itemsSummary: itemsText,
-        couponCode: appliedCoupon ? appliedCoupon.code : '',
+        couponCode: activeCouponSnapshot ? activeCouponSnapshot.code : '',
+        couponCreator: activeCouponSnapshot ? (activeCouponSnapshot.creator || '') : '',
         couponDiscount: b.couponDiscount,
         totalMrp: b.totalMrp,
         totalSaved: b.totalSaved,
@@ -2684,6 +2746,10 @@ async function handlePlaceOrder(e) {
         status: 'Confirmed',
         awb: ''
       });
+    }
+
+    if (activeCouponSnapshot && typeof window.recordCouponUsageInFirestore === 'function') {
+      await window.recordCouponUsageInFirestore(activeCouponSnapshot.code, grandTotal);
     }
 
     const emailData = {
@@ -2850,11 +2916,11 @@ const POLICIES = {
       <h4>3. Damaged, Leaking, or Wrong Product</h4>
       <p>A replacement or refund is eligible <strong>only</strong> if you receive a physically damaged, leaking, or wrong product. To claim this:</p>
       <p>• You must report the issue within <strong>48 hours of delivery</strong> via WhatsApp (+91 94249 22807) or email (noxnectar.official@gmail.com).<br>
-• A <strong>clear, uncut 360-degree unboxing video</strong> starting from showing the intact shipping label before opening the package is mandatory. Claims without a proper unboxing video will not be accepted.</p>
+- A <strong>clear, uncut 360-degree unboxing video</strong> starting from showing the intact shipping label before opening the package is mandatory. Claims without a proper unboxing video will not be accepted.</p>
       <h4>4. Refund Processing</h4>
       <p>Once your claim is verified and approved (within 24 to 48 hours):</p>
       <p>• <strong>Prepaid Orders:</strong> Approved refunds are credited back to the original payment method within <strong>5 to 7 business days</strong>.<br>
-• <strong>Cash on Delivery (COD) Orders:</strong> Approved refunds are transferred via UPI or bank transfer within <strong>5 to 7 business days</strong> after verifying your account details. Please note that the ₹50 COD handling fee is non-refundable unless the wrong or damaged item was shipped by us.</p>
+- <strong>Cash on Delivery (COD) Orders:</strong> Approved refunds are transferred via UPI or bank transfer within <strong>5 to 7 business days</strong> after verifying your account details. Please note that the ₹50 COD handling fee is non-refundable unless the wrong or damaged item was shipped by us.</p>
     `
   }
 };
@@ -2876,10 +2942,10 @@ function closePolicyModal() {
 updateCartBadge();
 </script>
 
-<!-- ==================== FIREBASE PRODUCTS, DISCOVERY BOX SYNC, STOCK ALERTS & GOOGLE AUTH ==================== -->
+<!-- ==================== FIREBASE PRODUCTS, COUPONS, DISCOVERY BOX SYNC, STOCK ALERTS & GOOGLE AUTH ==================== -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getFirestore, collection, doc, setDoc, addDoc, query, where, getDocs, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, increment, serverTimestamp, query, where, getDocs, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { firebaseConfig } from './firebase-config.js';
 
@@ -3120,6 +3186,30 @@ try {
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
 
+  // Fetch Coupon Document from Firestore coupons/{CODE}
+  window.fetchCouponFromFirestore = async function(code) {
+    const cleanCode = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (!cleanCode) return null;
+    const snap = await getDoc(doc(db, 'coupons', cleanCode));
+    if (!snap.exists()) return null;
+    return { id: snap.id, ...snap.data() };
+  };
+
+  // Increment usageCount & totalRevenue on Firestore coupons/{CODE}
+  window.recordCouponUsageInFirestore = async function(code, orderTotal) {
+    const cleanCode = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (!cleanCode) return;
+    try {
+      await updateDoc(doc(db, 'coupons', cleanCode), {
+        usageCount: increment(1),
+        totalRevenue: increment(Number(orderTotal) || 0),
+        updatedAt: serverTimestamp()
+      });
+    } catch (err) {
+      console.error('Failed to update coupon usage stats:', err);
+    }
+  };
+
   // Live Products, Discovery Box, MRP & Inventory Sync
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
@@ -3266,6 +3356,10 @@ try {
           ? ord.items.map(it => `• ${it.name} (${it.size}) × ${it.qty} — ₹${(it.price * it.qty).toLocaleString('en-IN')}`).join('<br>')
           : (ord.itemsSummary || '').replace(/\n/g, '<br>');
 
+        const couponLineHtml = ord.couponCode
+          ? `<br><strong>Promo Code:</strong> ${ord.couponCode}${ord.couponDiscount ? ` (−₹${Number(ord.couponDiscount).toLocaleString('en-IN')})` : ''}`
+          : '';
+
         const trackActionHtml = ord.awb
           ? `<a href="https://shiprocket.co/tracking/${encodeURIComponent(ord.awb)}" target="_blank" class="btn" style="padding:7px 14px; font-size:11px;">Track Shipment (${ord.awb}) →</a>`
           : `<a href="https://wa.me/919424922807?text=Hi%20NOXNECTAR,%20please%20share%20tracking%20status%20for%20${encodeURIComponent(ord.orderId)}" target="_blank" class="btn-outline" style="padding:6px 12px; font-size:11px;">Ask Status on WhatsApp</a>`;
@@ -3285,7 +3379,7 @@ try {
           </div>
           <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
             <strong>Delivery Address:</strong> ${ord.address || ''}<br>
-            <strong>Payment:</strong> ${ord.paymentMode || ''}
+            <strong>Payment:</strong> ${ord.paymentMode || ''}${couponLineHtml}
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #29151c; padding-top:10px;">
             <strong style="color:var(--gold); font-size:15px;">Total: ₹${Number(ord.total || 0).toLocaleString('en-IN')}</strong>
