@@ -1,22 +1,483 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOXNECTAR | Product Admin</title><style>
-:root{--bg:#0c0709;--panel:#1b1015;--gold:#e7c18a;--cream:#f7e9d5;--muted:#bba99e;--line:#55303a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px Arial,sans-serif}header{padding:22px max(20px,5vw);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1,h2{font-family:Georgia,serif;color:var(--gold);font-weight:normal}h1{margin:0;font-size:27px}a{color:var(--gold)}main{max-width:1150px;margin:30px auto;padding:0 20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #694b49;border-radius:6px;background:#100a0d;color:white;font:inherit}input[type=checkbox]{width:auto}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}button{cursor:pointer;background:var(--gold);color:#1b0c0d;border:0;padding:12px 18px;border-radius:6px;font-weight:bold;margin:12px 8px 0 0}button.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}button.danger{background:#5b1d29;color:white}button:disabled{opacity:.5;cursor:not-allowed}.product{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-bottom:1px solid var(--line)}.product img{height:60px;width:60px;object-fit:cover;border-radius:5px}.product .info{flex:1;min-width:0}.muted{color:var(--muted);font-size:13px}.message{min-height:20px;color:var(--gold);margin:12px 0}.hidden{display:none!important}@media(max-width:650px){.cols{grid-template-columns:1fr}.product{flex-wrap:wrap}header{flex-wrap:wrap}}
-</style></head><body><header><h1>NOXNECTAR <span style="font-size:14px">/ ADMIN</span></h1><a href="./index.html">View store</a></header><main><p id="message" class="message" role="status"></p><section id="loginPanel" class="panel"><h2>Administrator access</h2><p class="muted">This login is for store management only. Customers never need to sign in.</p><form id="loginForm"><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button type="submit">Unlock dashboard</button></form></section><section id="dashboard" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Manage products</h2><button id="logout" class="secondary">Sign out</button></div><div class="panel"><h2 id="formHeading">Add product</h2><form id="productForm"><div class="cols"><label>Product name<input id="name" required maxlength="100" placeholder="OUD MAJESTY"></label><label>Price (₹)<input id="price" type="number" min="0" step="0.01" required></label><label>Bottle size<input id="size" value="100 ml" maxlength="40"></label><label>Stock quantity<input id="stock" type="number" min="0" step="1" value="10" required></label></div><label>Description<textarea id="description" rows="3" maxlength="500"></textarea></label><label>Product image HTTPS URL<input id="imageUrl" type="url" placeholder="https://example.com/perfume.jpg"></label><label><input id="visible" type="checkbox" checked> Visible on storefront</label><label><input id="inStock" type="checkbox" checked> Available for enquiry</label><button id="save" type="submit">Save product</button><button id="reset" type="button" class="secondary">Clear / Add new</button></form></div><div class="panel"><h2>Products in Firestore</h2><p class="muted">Changes appear on the storefront automatically. Add products here to replace the static starter catalogue.</p><div id="productsList"></div></div></section></main><script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getFirestore,doc,collection,addDoc,updateDoc,deleteDoc,getDoc,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import {firebaseConfig,isConfigured} from './firebase-config.js';
-const ADMIN_EMAIL = "admin@noxnectar.in"; // Firebase Authentication account; change if needed
-const $=id=>document.getElementById(id);let auth,db,unsubscribe=null,editingId=null,admin=false,products=[];
-const notify=msg=>$('message').textContent=msg;
-if(!isConfigured()){notify('Setup required: enter your Firebase web app configuration in firebase-config.js');$('loginForm').querySelector('button').disabled=true;}
-else{
- const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
- $('loginForm').addEventListener('submit',async e=>{e.preventDefault();notify('Signing in…');try{await signInWithEmailAndPassword(auth,ADMIN_EMAIL,$('password').value);$('password').value='';}catch(err){notify('Sign-in failed: '+err.message)}});
- onAuthStateChanged(auth,async user=>{if(unsubscribe){unsubscribe();unsubscribe=null}admin=false;$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');if(!user){notify('');return}try{const record=await getDoc(doc(db,'admins',user.uid));if(!record.exists()||record.data().role!=='admin'){notify('Access denied: this account is not an approved administrator.');await signOut(auth);return}admin=true;$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');notify('Signed in as administrator.');unsubscribe=onSnapshot(collection(db,'products'),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||''));render()},err=>notify('Cannot read products: '+err.message));}catch(err){notify('Admin verification failed: '+err.message)}});
- $('logout').addEventListener('click',()=>signOut(auth));
- $('reset').addEventListener('click',resetForm);
- $('productForm').addEventListener('submit',async e=>{e.preventDefault();if(!admin)return;const url=$('imageUrl').value.trim();if(url&&!url.startsWith('https://')){notify('Use an HTTPS image URL.');return}const data={name:$('name').value.trim(),price:Number($('price').value),size:$('size').value.trim(),stock:Number($('stock').value),description:$('description').value.trim(),imageUrl:url,visible:$('visible').checked,inStock:$('inStock').checked,updatedAt:serverTimestamp()};$('save').disabled=true;try{if(editingId){await updateDoc(doc(db,'products',editingId),data)}else{await addDoc(collection(db,'products'),data)}notify('Product saved successfully.');resetForm()}catch(err){notify('Save failed: '+err.message)}finally{$('save').disabled=false}});
-}
-function resetForm(){$('productForm').reset();$('size').value='100 ml';$('stock').value='10';$('visible').checked=true;$('inStock').checked=true;editingId=null;$('formHeading').textContent='Add product';$('save').textContent='Save product'}
-function render(){const root=$('productsList');root.replaceChildren();if(!products.length){root.textContent='No products yet. Add your first perfume above.';return}products.forEach(p=>{const row=document.createElement('div');row.className='product';if(p.imageUrl&&p.imageUrl.startsWith('https://')){const img=document.createElement('img');img.src=p.imageUrl;img.alt='';row.append(img)}const info=document.createElement('div');info.className='info';const title=document.createElement('strong');title.textContent=p.name||'Unnamed product';info.append(title);const details=document.createElement('div');details.className='muted';details.textContent=`₹${p.price} · ${p.stock} in stock · ${p.visible===false?'Hidden':'Visible'}`;info.append(details);row.append(info);const edit=document.createElement('button');edit.textContent='Edit';edit.className='secondary';edit.addEventListener('click',()=>{editingId=p.id;['name','price','size','stock','description','imageUrl'].forEach(k=>$(k).value=p[k]??'');$('visible').checked=p.visible!==false;$('inStock').checked=p.inStock!==false;$('formHeading').textContent='Edit product';$('save').textContent='Update product';window.scrollTo({top:0,behavior:'smooth'})});row.append(edit);const del=document.createElement('button');del.textContent='Delete';del.className='danger';del.addEventListener('click',async()=>{if(!confirm('Permanently delete '+(p.name||'this product')+'?'))return;try{await deleteDoc(doc(db,'products',p.id));notify('Product deleted.')}catch(err){notify('Delete failed: '+err.message)}});row.append(del);root.append(row)})}
-</script></body></html>
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NOXNECTAR | Product & Promo Admin</title>
+  <style>
+    :root{--bg:#0c0709;--panel:#1b1015;--gold:#e7c18a;--cream:#f7e9d5;--muted:#bba99e;--line:#55303a}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--cream);font:15px Arial,sans-serif}
+    header{padding:22px max(20px,5vw);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+    h1,h2{font-family:Georgia,serif;color:var(--gold);font-weight:normal}
+    h1{margin:0;font-size:27px}
+    a{color:var(--gold)}
+    main{max-width:1150px;margin:30px auto;padding:0 20px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px}
+    label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+    input,textarea,select{width:100%;padding:12px;border:1px solid #694b49;border-radius:6px;background:#100a0d;color:white;font:inherit}
+    input[type=checkbox]{width:auto}
+    .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+    .cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+    button{cursor:pointer;background:var(--gold);color:#1b0c0d;border:0;padding:12px 18px;border-radius:6px;font-weight:bold;margin:12px 8px 0 0}
+    button.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+    button.danger{background:#5b1d29;color:white}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .product{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
+    .product img{height:60px;width:60px;object-fit:cover;border-radius:5px}
+    .product .info{flex:1;min-width:0}
+    .muted{color:var(--muted);font-size:13px}
+    .message{min-height:20px;color:var(--gold);margin:12px 0}
+    .hidden{display:none!important}
+    table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--gold)}
+    .status-on{color:#6ee7b7;font-weight:bold}
+    .status-off{color:#fda4af;font-weight:bold}
+    .actions-inline{display:flex;gap:6px;flex-wrap:wrap}
+    .actions-inline button{margin:0;padding:7px 11px;font-size:12px}
+    @media(max-width:750px){.cols,.cols-3{grid-template-columns:1fr}}
+    @media(max-width:650px){.product{flex-wrap:wrap}header{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NOXNECTAR <span style="font-size:14px">/ ADMIN</span></h1>
+    <a href="./index.html">View store</a>
+  </header>
+
+  <main>
+    <p id="message" class="message" role="status"></p>
+
+    <section id="loginPanel" class="panel">
+      <h2>Administrator access</h2>
+      <p class="muted">This login is for store management only. Customers never need to sign in.</p>
+      <form id="loginForm">
+        <div class="cols">
+          <label>Admin email
+            <input id="email" type="email" value="noxnectar.official@gmail.com" required autocomplete="username">
+          </label>
+          <label>Password
+            <input id="password" type="password" required autocomplete="current-password">
+          </label>
+        </div>
+        <button type="submit">Unlock dashboard</button>
+      </form>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2>Manage products</h2>
+        <button id="logout" type="button" class="secondary">Sign out</button>
+      </div>
+
+      <div class="panel">
+        <h2 id="formHeading">Add product</h2>
+        <form id="productForm">
+          <div class="cols">
+            <label>Product name<input id="name" required maxlength="100" placeholder="OUD MAJESTY"></label>
+            <label>Price (₹)<input id="price" type="number" min="0" step="0.01" required></label>
+            <label>Bottle size<input id="size" value="50 ml" maxlength="40"></label>
+            <label>Stock quantity<input id="stock" type="number" min="0" step="1" value="25" required></label>
+          </div>
+          <label>Description<textarea id="description" rows="3" maxlength="500"></textarea></label>
+          <label>Product image HTTPS URL<input id="imageUrl" type="url" placeholder="https://example.com/perfume.jpg"></label>
+          <label><input id="visible" type="checkbox" checked> Visible on storefront</label>
+          <label><input id="inStock" type="checkbox" checked> Available for order</label>
+          <button id="save" type="submit">Save product</button>
+          <button id="reset" type="button" class="secondary">Clear / Add new</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Products in Firestore</h2>
+        <p class="muted">Changes appear on the storefront automatically.</p>
+        <div id="productsList"></div>
+      </div>
+
+      <!-- PROMO & CREATOR CODES SECTION -->
+      <div class="panel">
+        <h2>Promo & creator codes</h2>
+        <p class="muted">Create creator codes, toggle ON/OFF anytime, and track orders and sales from Firestore.</p>
+
+        <form id="couponForm">
+          <div class="cols-3">
+            <label>Promo code
+              <input id="cpCode" required maxlength="30" placeholder="NOX50" style="text-transform:uppercase">
+            </label>
+            <label>Creator / Offer name
+              <input id="cpCreator" required maxlength="80" placeholder="Launch Offer / Creator Name">
+            </label>
+            <label>Discount type
+              <select id="cpType">
+                <option value="flat">Flat off (₹)</option>
+                <option value="percent">Percentage (%)</option>
+              </select>
+            </label>
+            <label>Discount value
+              <input id="cpValue" type="number" min="1" step="1" required placeholder="50 or 10">
+            </label>
+            <label>Minimum order (₹)
+              <input id="cpMinOrder" type="number" min="0" step="1" value="499">
+            </label>
+            <label>Max discount cap (₹, 0 = none)
+              <input id="cpMaxDiscount" type="number" min="0" step="1" value="0">
+            </label>
+          </div>
+          <button id="saveCoupon" type="submit">Save promo code</button>
+          <button id="resetCoupon" type="button" class="secondary">Clear form</button>
+        </form>
+
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Creator / Offer</th>
+                <th>Discount</th>
+                <th>Min order</th>
+                <th>Orders</th>
+                <th>Sales (₹)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="couponsList">
+              <tr><td colspan="8" class="muted">No promo codes loaded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import {
+      getFirestore, doc, setDoc, collection, addDoc, updateDoc, deleteDoc,
+      getDoc, onSnapshot, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { firebaseConfig, isConfigured } from './firebase-config.js';
+
+    const $ = id => document.getElementById(id);
+    let auth, db, unsubProducts = null, unsubCoupons = null;
+    let editingId = null, admin = false, products = [], coupons = [];
+
+    const notify = msg => { $('message').textContent = msg; };
+
+    if (!isConfigured()) {
+      notify('Setup required: enter your Firebase web app configuration in firebase-config.js');
+      $('loginForm').querySelector('button').disabled = true;
+    } else {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      $('loginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        notify('Signing in…');
+        try {
+          const emailVal = $('email').value.trim();
+          await signInWithEmailAndPassword(auth, emailVal, $('password').value);
+          $('password').value = '';
+        } catch (err) {
+          notify('Sign-in failed: ' + err.message);
+        }
+      });
+
+      onAuthStateChanged(auth, async user => {
+        if (unsubProducts) { unsubProducts(); unsubProducts = null; }
+        if (unsubCoupons) { unsubCoupons(); unsubCoupons = null; }
+        admin = false;
+        $('dashboard').classList.add('hidden');
+        $('loginPanel').classList.remove('hidden');
+        if (!user) { notify(''); return; }
+
+        try {
+          const record = await getDoc(doc(db, 'admins', user.uid));
+          if (!record.exists() || record.data().role !== 'admin') {
+            notify('Access denied: this account is not an approved administrator.');
+            await signOut(auth);
+            return;
+          }
+          admin = true;
+          $('loginPanel').classList.add('hidden');
+          $('dashboard').classList.remove('hidden');
+          notify('Signed in as administrator.');
+
+          unsubProducts = onSnapshot(
+            collection(db, 'products'),
+            snap => {
+              products = snap.docs
+                .map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+              renderProducts();
+            },
+            err => notify('Cannot read products: ' + err.message)
+          );
+
+          unsubCoupons = onSnapshot(
+            collection(db, 'coupons'),
+            snap => {
+              coupons = snap.docs
+                .map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (a.id || '').localeCompare(b.id || ''));
+              renderCoupons();
+            },
+            err => notify('Cannot read coupons: ' + err.message)
+          );
+        } catch (err) {
+          notify('Admin verification failed: ' + err.message);
+        }
+      });
+
+      $('logout').addEventListener('click', () => signOut(auth));
+      $('reset').addEventListener('click', resetProductForm);
+      $('resetCoupon').addEventListener('click', resetCouponForm);
+
+      $('productForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!admin) return;
+        const url = $('imageUrl').value.trim();
+        if (url && !url.startsWith('https://')) {
+          notify('Use an HTTPS image URL.');
+          return;
+        }
+        const data = {
+          name: $('name').value.trim(),
+          price: Number($('price').value),
+          size: $('size').value.trim(),
+          stock: Number($('stock').value),
+          description: $('description').value.trim(),
+          imageUrl: url,
+          visible: $('visible').checked,
+          inStock: $('inStock').checked,
+          updatedAt: serverTimestamp()
+        };
+        $('save').disabled = true;
+        try {
+          if (editingId) {
+            await updateDoc(doc(db, 'products', editingId), data);
+          } else {
+            await addDoc(collection(db, 'products'), data);
+          }
+          notify('Product saved successfully.');
+          resetProductForm();
+        } catch (err) {
+          notify('Save failed: ' + err.message);
+        } finally {
+          $('save').disabled = false;
+        }
+      });
+
+      $('couponForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!admin) return;
+        const code = $('cpCode').value.trim().toUpperCase().replace(/\s+/g, '');
+        const creator = $('cpCreator').value.trim();
+        const type = $('cpType').value;
+        const value = Number($('cpValue').value);
+        const minOrder = Number($('cpMinOrder').value || 0);
+        const maxDiscount = Number($('cpMaxDiscount').value || 0);
+
+        if (!code || !value || value <= 0) {
+          notify('Enter a valid promo code and discount value.');
+          return;
+        }
+
+        $('saveCoupon').disabled = true;
+        try {
+          const ref = doc(db, 'coupons', code);
+          const existing = await getDoc(ref);
+          await setDoc(ref, {
+            code,
+            creator,
+            type,
+            value,
+            minOrder,
+            maxDiscount,
+            active: existing.exists() ? (existing.data().active !== false) : true,
+            usageCount: existing.exists() ? (Number(existing.data().usageCount) || 0) : 0,
+            totalRevenue: existing.exists() ? (Number(existing.data().totalRevenue) || 0) : 0,
+            updatedAt: serverTimestamp(),
+            createdAt: existing.exists() && existing.data().createdAt
+              ? existing.data().createdAt
+              : serverTimestamp()
+          }, { merge: true });
+
+          notify(`Promo code ${code} saved.`);
+          resetCouponForm();
+        } catch (err) {
+          notify('Coupon save failed: ' + err.message);
+        } finally {
+          $('saveCoupon').disabled = false;
+        }
+      });
+    }
+
+    function resetProductForm() {
+      $('productForm').reset();
+      $('size').value = '50 ml';
+      $('stock').value = '25';
+      $('visible').checked = true;
+      $('inStock').checked = true;
+      editingId = null;
+      $('formHeading').textContent = 'Add product';
+      $('save').textContent = 'Save product';
+    }
+
+    function resetCouponForm() {
+      $('couponForm').reset();
+      $('cpMinOrder').value = '499';
+      $('cpMaxDiscount').value = '0';
+    }
+
+    function renderProducts() {
+      const root = $('productsList');
+      root.replaceChildren();
+      if (!products.length) {
+        root.textContent = 'No products yet. Add your first perfume above.';
+        return;
+      }
+      products.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'product';
+        if (p.imageUrl && p.imageUrl.startsWith('https://')) {
+          const img = document.createElement('img');
+          img.src = p.imageUrl;
+          img.alt = '';
+          row.append(img);
+        }
+        const info = document.createElement('div');
+        info.className = 'info';
+        const title = document.createElement('strong');
+        title.textContent = p.name || 'Unnamed product';
+        info.append(title);
+        const details = document.createElement('div');
+        details.className = 'muted';
+        details.textContent = `₹${p.price} · ${p.stock} in stock · ${p.visible === false ? 'Hidden' : 'Visible'}`;
+        info.append(details);
+        row.append(info);
+
+        const edit = document.createElement('button');
+        edit.textContent = 'Edit';
+        edit.className = 'secondary';
+        edit.addEventListener('click', () => {
+          editingId = p.id;
+          ['name', 'price', 'size', 'stock', 'description', 'imageUrl'].forEach(k => {
+            $(k).value = p[k] ?? '';
+          });
+          $('visible').checked = p.visible !== false;
+          $('inStock').checked = p.inStock !== false;
+          $('formHeading').textContent = 'Edit product';
+          $('save').textContent = 'Update product';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        row.append(edit);
+
+        const del = document.createElement('button');
+        del.textContent = 'Delete';
+        del.className = 'danger';
+        del.addEventListener('click', async () => {
+          if (!confirm('Permanently delete ' + (p.name || 'this product') + '?')) return;
+          try {
+            await deleteDoc(doc(db, 'products', p.id));
+            notify('Product deleted.');
+          } catch (err) {
+            notify('Delete failed: ' + err.message);
+          }
+        });
+        row.append(del);
+        root.append(row);
+      });
+    }
+
+    function renderCoupons() {
+      const tbody = $('couponsList');
+      tbody.replaceChildren();
+      if (!coupons.length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 8;
+        td.className = 'muted';
+        td.textContent = 'No promo codes yet. Add NOX50 or a creator code above.';
+        tr.append(td);
+        tbody.append(tr);
+        return;
+      }
+
+      coupons.forEach(c => {
+        const tr = document.createElement('tr');
+
+        const tdCode = document.createElement('td');
+        const strong = document.createElement('strong');
+        strong.textContent = c.id;
+        tdCode.append(strong);
+
+        const tdCreator = document.createElement('td');
+        tdCreator.textContent = c.creator || '-';
+
+        const tdDisc = document.createElement('td');
+        tdDisc.textContent = c.type === 'percent'
+          ? `${c.value}%${c.maxDiscount ? ` (max ₹${c.maxDiscount})` : ''}`
+          : `₹${c.value} OFF`;
+
+        const tdMin = document.createElement('td');
+        tdMin.textContent = `₹${c.minOrder || 0}`;
+
+        const tdOrders = document.createElement('td');
+        tdOrders.textContent = String(c.usageCount || 0);
+
+        const tdSales = document.createElement('td');
+        tdSales.textContent = `₹${c.totalRevenue || 0}`;
+
+        const tdStatus = document.createElement('td');
+        const isActive = c.active !== false;
+        tdStatus.textContent = isActive ? 'ACTIVE' : 'OFF';
+        tdStatus.className = isActive ? 'status-on' : 'status-off';
+
+        const tdActions = document.createElement('td');
+        const wrap = document.createElement('div');
+        wrap.className = 'actions-inline';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'secondary';
+        toggleBtn.textContent = isActive ? 'Turn OFF' : 'Turn ON';
+        toggleBtn.addEventListener('click', async () => {
+          try {
+            await updateDoc(doc(db, 'coupons', c.id), {
+              active: !isActive,
+              updatedAt: serverTimestamp()
+            });
+            notify(`${c.id} turned ${!isActive ? 'ON' : 'OFF'}.`);
+          } catch (err) {
+            notify('Toggle failed: ' + err.message);
+          }
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'danger';
+        delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', async () => {
+          if (!confirm(`Permanently delete coupon ${c.id}?`)) return;
+          try {
+            await deleteDoc(doc(db, 'coupons', c.id));
+            notify(`Coupon ${c.id} deleted.`);
+          } catch (err) {
+            notify('Delete failed: ' + err.message);
+          }
+        });
+
+        wrap.append(toggleBtn, delBtn);
+        tdActions.append(wrap);
+
+        tr.append(tdCode, tdCreator, tdDisc, tdMin, tdOrders, tdSales, tdStatus, tdActions);
+        tbody.append(tr);
+      });
+    }
+  </script>
+</body>
+</html>
