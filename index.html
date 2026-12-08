@@ -2689,6 +2689,32 @@ async function handlePlaceOrder(e) {
     itemsText += `\nTotal Saved = ₹${b.totalSaved.toLocaleString('en-IN')}`;
   }
 
+  // Matches EmailJS template {{#orders}} ({{name}}, {{units}}, {{unit_price}}, {{price}})
+  const emailOrders = orderedItemsCopy.map(item => ({
+    name: `${item.name} (${item.size})`,
+    units: item.qty,
+    unit_price: Number(item.price).toLocaleString('en-IN'),
+    price: (Number(item.price) * Number(item.qty)).toLocaleString('en-IN')
+  }));
+
+  if (activeCouponSnapshot && b.couponDiscount > 0) {
+    emailOrders.push({
+      name: `Promo Discount (${activeCouponSnapshot.code})`,
+      units: 1,
+      unit_price: `-${b.couponDiscount.toLocaleString('en-IN')}`,
+      price: `-${b.couponDiscount.toLocaleString('en-IN')}`
+    });
+  }
+
+  if (appliedCodFee > 0) {
+    emailOrders.push({
+      name: 'COD Handling Charge',
+      units: 1,
+      unit_price: appliedCodFee.toLocaleString('en-IN'),
+      price: appliedCodFee.toLocaleString('en-IN')
+    });
+  }
+
   const fullAddress = `${address}, ${city}, ${state} - ${pincode}`;
 
   async function finalizeOrder(paymentId) {
@@ -2760,18 +2786,19 @@ async function handlePlaceOrder(e) {
       customer_email: email,
       address: fullAddress,
       payment_mode: paymentStatus,
+      orders: emailOrders,
       items: itemsText,
       total: grandTotal.toLocaleString('en-IN')
     };
 
     if (typeof emailjs !== "undefined") {
-      emailjs.send(EMAILJS_SERVICE_ID, "template_b88zumc", {
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_ORDER_TEMPLATE_ID, {
         ...emailData,
         to_email: "noxnectar.official@gmail.com"
       }).catch((err) => console.error("Admin EmailJS Error:", err));
 
       if (email) {
-        emailjs.send(EMAILJS_SERVICE_ID, "template_b88zumc", {
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_ORDER_TEMPLATE_ID, {
           ...emailData,
           to_email: email
         }).catch((err) => console.error("Customer EmailJS Error:", err));
