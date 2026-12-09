@@ -758,6 +758,26 @@ footer a { display:block; }
 
 footer a:hover { color:var(--gold); }
 
+.insta-icon-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: #160a0f;
+  color: var(--gold);
+  transition: 0.25s ease;
+}
+
+.insta-icon-link:hover {
+  background: linear-gradient(100deg, #bd8a4b, #f3d7a4);
+  color: #1b0c0d;
+  transform: translateY(-2px);
+}
+
 .legal {
   text-align:center;
   padding:18px 14px;
@@ -1408,8 +1428,6 @@ footer a:hover { color:var(--gold); }
     <li><a href="javascript:void(0)" onclick="closeMobileMenu(); openMyOrdersModal();">My Order History</a></li>
     <li><a href="#about" onclick="closeMobileMenu()">About Us</a></li>
     <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
-    <li><a href="https://www.instagram.com/noxnectar.official/" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">Instagram (@noxnectar.official)</a></li>
-    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()">Facebook</a></li>
   </ul>
 </div>
 
@@ -1537,8 +1555,13 @@ footer a:hover { color:var(--gold); }
     <h3>Contact</h3>
     <a href="https://wa.me/919424922807">WhatsApp: +91 94249 22807</a>
     <a href="mailto:noxnectar.official@gmail.com">noxnectar.official@gmail.com</a>
-    <a href="https://www.instagram.com/noxnectar.official/" target="_blank" rel="noopener noreferrer">Instagram: @noxnectar.official</a>
-    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://www.instagram.com/noxnectar.official/" target="_blank" rel="noopener noreferrer" class="insta-icon-link" aria-label="Instagram (@noxnectar.official)" title="Instagram (@noxnectar.official)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
   </div>
 </footer>
 
