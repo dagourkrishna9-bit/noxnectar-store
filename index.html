@@ -403,7 +403,7 @@ nav {
   color: var(--brand-orange);
 }
 
-/* ==================== HERO SECTION: GUCCI MONOCHROME EDITORIAL + ORANGE ACCENT ==================== */
+/* ==================== HERO SECTION: FULL LIGHT WHITE EDITORIAL ==================== */
 .hero {
   min-height: 510px;
   display: grid;
@@ -413,6 +413,7 @@ nav {
   padding: 64px 8%;
   background: var(--gucci-white);
   color: var(--gucci-black);
+  border-bottom: 1px solid var(--gucci-border);
 }
 
 .eyebrow {
@@ -430,13 +431,13 @@ nav {
   font-size: clamp(40px, 4.8vw, 64px);
   line-height: 1.08;
   font-weight: 400;
-  color: var(--gucci-white);
+  color: var(--gucci-black);
   margin: 18px 0;
 }
 
 .hero p {
   font: 15px/1.7 'Helvetica Neue', Arial, sans-serif;
-  color: #cccccc;
+  color: var(--gucci-gray);
   margin-bottom: 30px;
   max-width: 470px;
 }
@@ -458,19 +459,6 @@ nav {
 }
 
 .btn:hover {
-  background: var(--gucci-charcoal);
-  border-color: var(--gucci-charcoal);
-}
-
-.hero .btn,
-.discovery .btn {
-  background: var(--gucci-white);
-  color: var(--gucci-black);
-  border-color: var(--gucci-white);
-}
-
-.hero .btn:hover,
-.discovery .btn:hover {
   background: var(--brand-orange);
   border-color: var(--brand-orange);
   color: var(--gucci-white);
@@ -524,7 +512,7 @@ nav {
   flex-wrap: wrap;
   gap: 15px;
   padding: 18px 20px;
-  background: var(--gucci-white);
+  background: var(--gucci-surface);
   border-bottom: 1px solid var(--gucci-border);
   font: 600 11px 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: 1.5px;
@@ -872,14 +860,14 @@ h2 {
   width: 100%;
 }
 
-/* ==================== DISCOVERY BOX: PURE BLACK EDITORIAL BLOCK ==================== */
+/* ==================== DISCOVERY BOX: CLEAN GALLERY SURFACE BLOCK ==================== */
 .discovery {
   margin: 15px 4% 64px;
-  border: 1px solid var(--gucci-black);
+  border: 1px solid var(--gucci-border);
   border-radius: 2px;
   padding: 44px;
-  background: var(--gucci-black);
-  color: var(--gucci-white);
+  background: var(--gucci-surface);
+  color: var(--gucci-black);
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -895,80 +883,73 @@ h2 {
 }
 
 .discovery h2 {
-  color: var(--gucci-white);
+  color: var(--gucci-black);
 }
 
 .discovery p {
   font: 14px/1.8 'Helvetica Neue', Arial, sans-serif;
-  color: #cccccc;
+  color: var(--gucci-gray);
 }
 
-.discovery .btn-outline {
-  color: var(--gucci-white);
-  border-color: #555555;
-}
-
-.discovery .btn-outline:hover {
-  border-color: var(--gucci-white);
-  background: var(--gucci-white);
-  color: var(--gucci-black);
-}
-
-/* ==================== BRAND STORY (ABOUT): GUCCI BLACK + WHITE TYPOGRAPHY ==================== */
+/* ==================== BRAND STORY (ABOUT): CLEAN WHITE & BLACK TYPOGRAPHY ==================== */
 .about {
   text-align: center;
-  background: var(--gucci-black);
-  color: var(--gucci-white);
+  background: var(--gucci-white);
+  color: var(--gucci-black);
   padding: 74px 8%;
-  border-top: 1px solid #1f1f1f;
+  border-top: 1px solid var(--gucci-border);
 }
 
 .about h2 {
-  color: var(--gucci-white);
+  color: var(--gucci-black);
   font-size: 36px;
 }
 
 .about p {
   font: 15px/1.85 'Helvetica Neue', Arial, sans-serif;
-  color: #cccccc;
+  color: var(--gucci-gray);
   max-width: 720px;
   margin: 16px auto 0;
 }
 
-/* ==================== FOOTER: FULL BLACK WITH MINIMAL DETAILS ==================== */
+/* ==================== FOOTER: CLEAN WHITE WITH MINIMAL DETAILS ==================== */
 footer {
   padding: 48px 6% 36px;
   background: var(--gucci-white);
-  border-top: 1px solid #1f1f1f;
+  border-top: 1px solid var(--gucci-border);
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 28px;
   font: 13px/2 'Helvetica Neue', Arial, sans-serif;
-  color: var(--gucci-black)
+  color: var(--gucci-black);
 }
 
 footer h3 {
-  font: 500 13px 'Helvetica Neue', Arial, sans-serif;
+  font: 600 13px 'Helvetica Neue', Arial, sans-serif;
   color: var(--gucci-black);
   letter-spacing: 2.5px;
   text-transform: uppercase;
   margin-top: 0;
 }
 
-footer a { display: block; transition: color 0.2s; }
-footer a:hover { color: var(--brand-orange); }
+footer p {
+  color: var(--gucci-gray);
+}
+
+footer a { display: block; color: var(--gucci-gray); transition: color 0.2s; }
+footer a:hover { color: var(--gucci-black); }
 
 .legal {
   text-align: center;
   padding: 20px 14px;
-  background: var(--gucci-black);
+  background: var(--gucci-surface);
   font: 12px/1.7 'Helvetica Neue', Arial, sans-serif;
-  color: #777777;
-  border-top: 1px solid #1a1a1a;
+  color: var(--gucci-gray);
+  border-top: 1px solid var(--gucci-border);
 }
 
 .legal a {
-  color: #b5b5b5;
+  color: var(--gucci-black);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -1635,7 +1616,7 @@ footer a:hover { color: var(--brand-orange); }
   </ul>
 </div>
 
-<!-- Hero Section: Gucci Jet Black Editorial Showcase -->
+<!-- Hero Section: Full Crisp White Editorial -->
 <header class="hero">
   <div>
     <div class="eyebrow">U N T I T L E D</div>
@@ -1654,7 +1635,7 @@ footer a:hover { color: var(--brand-orange); }
       loop 
       playsinline 
       preload="auto"
-      style="width: 100%; max-width: 440px; border-radius: 2px; object-fit: cover; border: 1px solid #2b2b2b; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);">
+      style="width: 100%; max-width: 440px; border-radius: 2px; object-fit: cover; border: 1px solid var(--gucci-border); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);">
     </video>
   </div>
 </header>
@@ -1706,7 +1687,7 @@ footer a:hover { color: var(--brand-orange); }
   </div>
 </section>
 
-<!-- Discovery Box: Gucci Jet Black Contrast Showcase -->
+<!-- Discovery Box: Light Surface Editorial Block -->
 <section class="discovery" id="discovery">
   <div class="symbol" id="discoveryVisualBox">✦ ✦ ✦</div>
   <div>
@@ -1731,9 +1712,9 @@ footer a:hover { color: var(--brand-orange); }
   </div>
 </section>
 
-<!-- Brand Story: Pure Black Background with White Typography -->
+<!-- Brand Story: Clean White Background with Black Typography -->
 <section class="about" id="about">
-  <div class="eyebrow" style="color:#888888; margin-bottom:10px;">BRAND STORY</div>
+  <div class="eyebrow" style="color:var(--gucci-gray); margin-bottom:10px;">BRAND STORY</div>
   <h2>About UNTITLED</h2>
   <p>
     UNTITLED is a fragrance brand built around expressive scents,
@@ -1742,7 +1723,7 @@ footer a:hover { color: var(--brand-orange); }
   </p>
 </section>
 
-<!-- Footer: Full Black with Minimal Details -->
+<!-- Footer: Crisp White with Minimal Black Details -->
 <footer id="contact">
   <div>
     <h3>UNTITLED PERFUMES</h3>
@@ -3252,9 +3233,9 @@ function updateDiscoverySection(d) {
   if (textEl) {
     const descLine = d.description || 'Experience all five signature scents before choosing your full bottle.';
     const mrpMarkup = hasDiscount
-      ? ` <span style="color:#888888; text-decoration:line-through; font-size:13px;">₹${mrp.toLocaleString('en-IN')}</span> <span class="discount-pill" style="margin-left:4px; background:#222222; color:#ffffff; border-color:#444444;">${discountPct}% OFF</span>`
+      ? ` <span style="color:#9a9a9a; text-decoration:line-through; font-size:13px;">₹${mrp.toLocaleString('en-IN')}</span> <span class="discount-pill" style="margin-left:4px;">${discountPct}% OFF</span>`
       : '';
-    textEl.innerHTML = `${dName} · ${dSize} · <strong style="color:var(--gucci-white); font-size:16px;">${priceStr}</strong>${mrpMarkup}<br>${descLine}`;
+    textEl.innerHTML = `${dName} · ${dSize} · <strong style="color:var(--gucci-black); font-size:16px;">${priceStr}</strong>${mrpMarkup}<br>${descLine}`;
   }
 
   const stockTag = document.getElementById('discoveryStockTag');
