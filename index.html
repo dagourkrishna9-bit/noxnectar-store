@@ -61,6 +61,100 @@ body {
 
 a { color:inherit; text-decoration:none; }
 
+/* ==================== UNTITLED INTRO PRELOADER ==================== */
+#untitled-intro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0c0709;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+#untitled-intro-overlay.hide-intro {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.untitled-logo-wrapper {
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.untitled-bar {
+  width: 4px;
+  height: 3.2rem;
+  background-color: #e59824;
+  border-radius: 3px;
+  transform: scaleY(0);
+  animation: untitledBarGrow 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.untitled-text-mask {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+}
+
+.untitled-brand-word {
+  color: #f7e9d5;
+  font-size: 2.8rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  white-space: nowrap;
+  transform: translateX(-105%);
+  opacity: 0;
+  animation: untitledSlideRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+
+@keyframes untitledBarGrow {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes untitledSlideRight {
+  0% {
+    transform: translateX(-105%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .untitled-bar {
+    height: 2.2rem;
+    width: 3px;
+  }
+  .untitled-brand-word {
+    font-size: 1.8rem;
+    letter-spacing: 0.2em;
+  }
+  .untitled-text-mask {
+    padding-left: 10px;
+  }
+}
+/* ==================== END INTRO PRELOADER ==================== */
+
 .top {
   text-align:center;
   background:#310b1c;
@@ -1326,6 +1420,28 @@ footer a:hover { color:var(--gold); }
 
 <body>
 
+<!-- ==================== UNTITLED INTRO PRELOADER OVERLAY ==================== -->
+<div id="untitled-intro-overlay">
+  <div class="untitled-logo-wrapper">
+    <div class="untitled-bar"></div>
+    <div class="untitled-text-mask">
+      <span class="untitled-brand-word">UNTITLED</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('load', function () {
+    const introOverlay = document.getElementById('untitled-intro-overlay');
+    if (introOverlay) {
+      setTimeout(function () {
+        introOverlay.classList.add('hide-intro');
+      }, 1800);
+    }
+  });
+</script>
+<!-- ==================== END INTRO PRELOADER OVERLAY ==================== -->
+
 <div class="top">
 ✦ SIGNATURE FRAGRANCES | PREMIUM PRESENTATION | FREE SHIPPING ON PREPAID ORDERS ✦
 </div>
@@ -1819,7 +1935,7 @@ window.liveProductInventory = window.liveProductInventory || {};
 let selectedNotifyProduct = { name: '', size: '' };
 let appliedCoupon = null;
 
-let cart = JSON.parse(localStorage.getItem('untitled_cart') || '[]').map(item => ({
+let cart = JSON.parse(localStorage.getItem('untitled_cart') || localStorage.getItem('noxnectar_cart') || '[]').map(item => ({
   name: item.name,
   price: Number(item.price),
   mrp: Number(item.mrp || 0),
@@ -2129,8 +2245,8 @@ function openNotifyModal(productName, productSize = '') {
   }
 
   const nameInput = document.getElementById('notifyCustName');
-  if (nameInput && !nameInput.value && window.currentUntitledUser && window.currentUntitledUser.displayName) {
-    nameInput.value = window.currentUntitledUser.displayName;
+  if (nameInput && !nameInput.value && window.currentNoxUser && window.currentNoxUser.displayName) {
+    nameInput.value = window.currentNoxUser.displayName;
   }
 
   document.getElementById('notifyStockOverlay').classList.add('open');
@@ -2155,7 +2271,7 @@ async function submitNotifyStock(e) {
   }
 
   const custName = (nameInput.value || '').trim() || 'Customer';
-  const custEmail = (window.currentUntitledUser && window.currentUntitledUser.email) ? window.currentUntitledUser.email : 'Guest';
+  const custEmail = (window.currentNoxUser && window.currentNoxUser.email) ? window.currentNoxUser.email : 'Guest';
 
   if (btn) {
     btn.disabled = true;
@@ -2489,7 +2605,7 @@ function openCheckout() {
   const form = document.getElementById('checkoutForm');
   const emptyMsg = document.getElementById('emptyCartMsg');
 
-  if (!window.currentUntitledUser) {
+  if (!window.currentNoxUser) {
     if (loginGate) loginGate.style.display = 'block';
     if (form) form.style.display = 'none';
     if (emptyMsg) emptyMsg.style.display = 'none';
@@ -2500,8 +2616,8 @@ function openCheckout() {
 
   const emailInput = document.getElementById('custEmail');
   const nameInput = document.getElementById('custName');
-  if (emailInput) emailInput.value = (window.currentUntitledUser.email || '').toLowerCase();
-  if (nameInput && !nameInput.value) nameInput.value = window.currentUntitledUser.displayName || '';
+  if (emailInput) emailInput.value = (window.currentNoxUser.email || '').toLowerCase();
+  if (nameInput && !nameInput.value) nameInput.value = window.currentNoxUser.displayName || '';
 
   renderCheckoutItems();
 }
@@ -2514,8 +2630,8 @@ function closeCheckout() {
 function openMyOrdersModal() {
   document.getElementById('myOrdersOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-  if (window.currentUntitledUser && typeof window.loadUserOrders === 'function') {
-    window.loadUserOrders(window.currentUntitledUser.email);
+  if (window.currentNoxUser && typeof window.loadUserOrders === 'function') {
+    window.loadUserOrders(window.currentNoxUser.email);
   }
 }
 
@@ -2547,7 +2663,7 @@ function renderCheckoutItems() {
   const emptyMsg = document.getElementById('emptyCartMsg');
   const loginGate = document.getElementById('checkoutLoginGate');
 
-  if (!window.currentUntitledUser) {
+  if (!window.currentNoxUser) {
     if (loginGate) loginGate.style.display = 'block';
     if (form) form.style.display = 'none';
     if (emptyMsg) emptyMsg.style.display = 'none';
@@ -2620,7 +2736,7 @@ async function handlePlaceOrder(e) {
   e.preventDefault();
   if (cart.length === 0) return;
 
-  if (!window.currentUntitledUser || !window.currentUntitledUser.email) {
+  if (!window.currentNoxUser || !window.currentNoxUser.email) {
     showToast('Please sign in with Google first to place your order.');
     openCheckout();
     return;
@@ -2645,7 +2761,7 @@ async function handlePlaceOrder(e) {
   const submitBtn = document.getElementById('place-order-btn');
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
-  const email = window.currentUntitledUser.email.trim().toLowerCase();
+  const email = window.currentNoxUser.email.trim().toLowerCase();
   const address = document.getElementById('custAddress').value.trim();
   const city = document.getElementById('custCity').value.trim();
   const pincode = document.getElementById('custPincode').value.trim();
@@ -2753,7 +2869,7 @@ async function handlePlaceOrder(e) {
         orderId: orderId,
         orderDate: orderDate,
         createdAtMs: Date.now(),
-        uid: window.currentUntitledUser.uid || '',
+        uid: window.currentNoxUser.uid || '',
         name: name,
         phone: phone,
         email: email,
@@ -3278,7 +3394,7 @@ try {
     }
 
     const checkoutOverlay = document.getElementById('checkoutOverlay');
-    if (checkoutOverlay && checkoutOverlay.classList.contains('open') && window.currentUntitledUser) {
+    if (checkoutOverlay && checkoutOverlay.classList.contains('open') && window.currentNoxUser) {
       window.renderCheckoutItems();
     }
   }, error => {
@@ -3443,7 +3559,7 @@ try {
 
   // Auth State Observer
   onAuthStateChanged(auth, user => {
-    window.currentUntitledUser = user || null;
+    window.currentNoxUser = user || null;
 
     const navText = document.getElementById('navAccountText');
     const drawerLoggedOut = document.getElementById('drawerLoggedOut');
