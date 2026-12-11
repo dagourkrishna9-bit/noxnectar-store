@@ -286,9 +286,9 @@ nav {
   letter-spacing: 1.2px;
   text-transform: uppercase;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   white-space: nowrap;
   transition: 0.25s;
 }
@@ -405,12 +405,12 @@ nav {
 
 /* ==================== HERO SECTION: FULL LIGHT WHITE EDITORIAL ==================== */
 .hero {
-  min-height: 510px;
+  min-height: 540px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.15fr;
   align-items: center;
-  gap: 36px;
-  padding: 64px 8%;
+  gap: 42px;
+  padding: 64px 7%;
   background: var(--gucci-white);
   color: var(--gucci-black);
   border-bottom: 1px solid var(--gucci-border);
@@ -440,6 +440,24 @@ nav {
   color: var(--gucci-gray);
   margin-bottom: 30px;
   max-width: 470px;
+}
+
+.hero-video-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-video-box {
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 1px solid var(--gucci-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.10);
+  display: block;
 }
 
 /* Gucci Sharp Architectural Buttons */
@@ -1475,6 +1493,7 @@ footer a:hover { color: var(--gucci-black); }
   .products { grid-template-columns: repeat(2, 1fr); }
   .hero { grid-template-columns: 1fr; text-align: center; }
   .hero p { margin-inline: auto; }
+  .hero-video-box { aspect-ratio: auto; max-width: 440px; }
   footer { grid-template-columns: 1fr 1fr; }
   .checkout-grid { grid-template-columns: 1fr; }
   .product-detail-grid { grid-template-columns: 1fr; }
@@ -1486,12 +1505,14 @@ footer a:hover { color: var(--gucci-black); }
     padding: 14px 4%;
     grid-template-columns: 1fr auto 1fr;
   }
+  .nav-left { gap: 10px; }
   .nav-brand-logo { gap: 7px; }
   .nav-brand-bar { width: 3px; height: 20px; }
   .nav-brand-text { font-size: 16px; letter-spacing: 0.22em; }
-  .nav-search-btn { padding: 6px 10px; font-size: 10px; }
+  .nav-search-btn { padding: 7px 9px; }
+  .nav-search-btn span { display: none; }
   .account-nav-btn { display: none; }
-  .cart-trigger { padding: 8px 12px; font-size: 10px; }
+  .cart-trigger { padding: 8px 11px; font-size: 10px; gap: 5px; }
   .shop-controls-bar { flex-direction: column; align-items: stretch; }
   .products { grid-template-columns: 1fr 1fr; gap: 12px; }
   .product { padding: 10px; }
@@ -1559,13 +1580,22 @@ footer a:hover { color: var(--gucci-black); }
     </a>
   </div>
 
-  <!-- 3. Right: My Orders / Account + Bag Button -->
+  <!-- 3. Right: My Orders / Account + Sleek Monochromatic Bag Button -->
   <div class="nav-right">
     <button class="account-nav-btn" id="navAccountBtn" onclick="openMyOrdersModal()">
-      👤 <span id="navAccountText">My Orders</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span id="navAccountText">My Orders</span>
     </button>
     <button class="cart-trigger" onclick="openCheckout()">
-      🛍 Bag (<span id="cartCount">0</span>)
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <span>Bag (<span id="cartCount">0</span>)</span>
     </button>
   </div>
 </nav>
@@ -1627,15 +1657,15 @@ footer a:hover { color: var(--gucci-black); }
     </p>
     <a class="btn" href="#shop">Explore Collection →</a>
   </div>
-  <div class="hero-video-wrapper" style="display: flex; justify-content: center; align-items: center; width: 100%;">
+  <div class="hero-video-wrapper">
     <video 
+      class="hero-video-box"
       src="https://res.cloudinary.com/hloaxsvc/video/upload/v1796233921/WhatsApp_Video_2026-12-02_at_11.14.37_PM.mp4" 
       autoplay 
       muted 
       loop 
       playsinline 
-      preload="auto"
-      style="width: 100%; max-width: 440px; border-radius: 2px; object-fit: cover; border: 1px solid var(--gucci-border); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);">
+      preload="auto">
     </video>
   </div>
 </header>
