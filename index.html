@@ -41,14 +41,18 @@
 
 <style>
 :root {
-  --bg: #0c0806;
-  --bg-elevated: #120c09;
-  --gold: #e59824;
-  --gold-soft: #f2be6b;
-  --cream: #f7ead8;
-  --muted: #c2b2a3;
-  --line: #3a261c;
-  --card: #170f0b;
+  --obsidian: #111111;
+  --obsidian-deep: #0a0a0a;
+  --ivory: #F5F1E9;
+  --ivory-card: #FFFFFF;
+  --amber: #E88A16;
+  --amber-hover: #d1790e;
+  --taupe: #B8A58A;
+  --taupe-border: #e3dcd0;
+  --text-dark: #111111;
+  --text-muted-dark: #5c554c;
+  --text-light: #F5F1E9;
+  --text-muted-light: #b8b0a4;
 }
 
 * { box-sizing: border-box; }
@@ -56,8 +60,8 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background-color: var(--bg);
-  color: var(--cream);
+  background-color: var(--ivory);
+  color: var(--text-dark);
   font-family: Georgia, serif;
 }
 
@@ -70,7 +74,7 @@ a { color: inherit; text-decoration: none; }
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #090605;
+  background-color: var(--obsidian);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -93,7 +97,7 @@ a { color: inherit; text-decoration: none; }
 .untitled-bar {
   width: 4px;
   height: 3.2rem;
-  background-color: var(--gold);
+  background-color: var(--amber);
   border-radius: 3px;
   transform: scaleY(0);
   animation: untitledBarGrow 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -107,7 +111,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .untitled-brand-word {
-  color: var(--cream);
+  color: var(--ivory);
   font-size: 2.8rem;
   font-weight: 400;
   letter-spacing: 0.25em;
@@ -135,24 +139,25 @@ a { color: inherit; text-decoration: none; }
 }
 /* ==================== END INTRO PRELOADER ==================== */
 
+/* Top Announcement Bar: Obsidian */
 .top {
   text-align: center;
-  background: #1a110c;
-  border-bottom: 1px solid var(--line);
+  background: var(--obsidian);
+  border-bottom: 1px solid #242424;
   padding: 10px;
-  font: 12px Arial, sans-serif;
-  color: var(--gold-soft);
-  letter-spacing: 1.2px;
+  font: 11px Arial, sans-serif;
+  color: var(--ivory);
+  letter-spacing: 1.5px;
 }
 
-/* Navbar Layout: Left Hamburger & Search Pill, Center Logo, Right Account & Cart */
+/* Header & Navbar: Ivory Background + Black UNTITLED Logo */
 nav {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 16px 6%;
-  background: #0a0705;
-  border-bottom: 1px solid var(--line);
+  background: var(--ivory);
+  border-bottom: 1px solid var(--taupe-border);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -175,10 +180,10 @@ nav {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
 }
 
-/* ==================== CENTER NAVBAR UNTITLED LOGO ==================== */
+/* Center Navbar UNTITLED Logo (Black Text + Amber Bar on Ivory) */
 .nav-brand-logo {
   display: inline-flex;
   align-items: center;
@@ -189,22 +194,22 @@ nav {
 }
 
 .nav-brand-logo:hover {
-  opacity: 0.88;
+  opacity: 0.8;
 }
 
 .nav-brand-bar {
   width: 3.5px;
   height: 26px;
-  background-color: var(--gold);
+  background-color: var(--amber);
   border-radius: 3px;
   display: inline-block;
   flex-shrink: 0;
 }
 
 .nav-brand-text {
-  color: var(--cream);
+  color: var(--obsidian);
   font-size: 22px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.24em;
   line-height: 1;
 }
@@ -213,8 +218,8 @@ nav {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 28px;
-  height: 20px;
+  width: 26px;
+  height: 18px;
   background: none;
   border: none;
   cursor: pointer;
@@ -225,15 +230,15 @@ nav {
 .hamburger span {
   display: block;
   width: 100%;
-  height: 3px;
-  background-color: var(--cream);
+  height: 2.5px;
+  background-color: var(--obsidian);
   transition: 0.3s;
 }
 
 .nav-search-btn {
   background: transparent;
-  border: 1px solid var(--line);
-  color: var(--gold-soft);
+  border: 1px solid var(--taupe);
+  color: var(--obsidian);
   border-radius: 25px;
   padding: 7px 14px;
   font: bold 12px Arial, sans-serif;
@@ -246,14 +251,14 @@ nav {
 }
 
 .nav-search-btn:hover {
-  border-color: var(--gold);
-  background: rgba(229, 152, 36, 0.12);
+  border-color: var(--obsidian);
+  background: rgba(17, 17, 17, 0.05);
 }
 
 .account-nav-btn {
   background: transparent;
-  border: 1px solid var(--line);
-  color: var(--gold-soft);
+  border: 1px solid var(--taupe);
+  color: var(--obsidian);
   border-radius: 25px;
   padding: 8px 14px;
   font: bold 12px Arial, sans-serif;
@@ -266,15 +271,36 @@ nav {
 }
 
 .account-nav-btn:hover {
-  border-color: var(--gold);
-  background: rgba(229, 152, 36, 0.12);
+  border-color: var(--obsidian);
+  background: rgba(17, 17, 17, 0.05);
+}
+
+.cart-trigger {
+  background: var(--obsidian);
+  color: var(--ivory);
+  border: 1px solid var(--obsidian);
+  border-radius: 25px;
+  padding: 9px 16px;
+  font: bold 12px Arial, sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: 0.25s;
+}
+
+.cart-trigger:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #ffffff;
 }
 
 /* Menu Backdrop & Left Slide Drawer */
 .menu-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(17, 17, 17, 0.55);
   backdrop-filter: blur(4px);
   z-index: 199;
   display: none;
@@ -290,13 +316,14 @@ nav {
   left: -290px;
   width: 275px;
   height: 100%;
-  background-color: #0b0706;
-  border-right: 1px solid var(--line);
+  background-color: var(--ivory);
+  border-right: 1px solid var(--taupe-border);
   transition: 0.3s ease;
   padding: 24px 24px 28px;
   z-index: 205;
-  box-shadow: 10px 0 30px rgba(0,0,0,0.88);
+  box-shadow: 10px 0 30px rgba(0,0,0,0.2);
   overflow-y: auto;
+  color: var(--obsidian);
 }
 
 .menu-wrapper.active {
@@ -307,21 +334,21 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--taupe-border);
   padding-bottom: 16px;
   margin-bottom: 18px;
 }
 
 .menu-drawer-header span {
-  font: 12px Arial, sans-serif;
+  font: bold 12px Arial, sans-serif;
   letter-spacing: 3px;
-  color: var(--gold);
+  color: var(--obsidian);
 }
 
 .close-drawer-btn {
   background: none;
-  border: 1px solid var(--line);
-  color: var(--cream);
+  border: 1px solid var(--taupe);
+  color: var(--obsidian);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -333,13 +360,14 @@ nav {
 }
 
 .close-drawer-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--obsidian);
+  background: var(--obsidian);
+  color: var(--ivory);
 }
 
 .drawer-auth-card {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 12px;
   padding: 12px;
   margin-bottom: 20px;
@@ -347,14 +375,14 @@ nav {
 }
 
 .drawer-user-info {
-  color: var(--cream);
+  color: var(--obsidian);
   margin-bottom: 10px;
   word-break: break-all;
 }
 
 .drawer-user-info small {
   display: block;
-  color: var(--muted);
+  color: var(--text-muted-dark);
   font-size: 11px;
   margin-top: 2px;
 }
@@ -366,75 +394,68 @@ nav {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  font: 16px Arial, sans-serif;
+  font: 16px Georgia, serif;
 }
 
 .menu-wrapper .nav-links a:hover {
-  color: var(--gold);
+  color: var(--amber);
 }
 
-.cart-trigger {
-  background: linear-gradient(110deg, #c97e18, #f2be6b);
-  color: #140b05;
-  border: none;
-  border-radius: 25px;
-  padding: 9px 16px;
-  font: bold 13px Arial, sans-serif;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-
-.cart-trigger:hover { opacity: 0.92; }
-
-/* ==================== HERO SECTION ==================== */
+/* ==================== HERO SECTION: DARK LUXURY ==================== */
 .hero {
-  min-height: 460px;
+  min-height: 490px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 28px;
-  padding: 55px 8%;
-  background: radial-gradient(ellipse at 75% 50%, #2d1b11 0%, #150d09 48%, #0c0806 82%);
+  gap: 32px;
+  padding: 60px 8%;
+  background: radial-gradient(ellipse at 75% 50%, #261b14 0%, #161210 48%, #111111 85%);
+  color: var(--ivory);
 }
 
 .eyebrow {
   letter-spacing: 6px;
-  color: var(--gold);
-  font: bold 12px Arial, sans-serif;
+  color: var(--taupe);
+  font: bold 11px Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  color: var(--amber);
 }
 
 .hero h1 {
   font-size: clamp(42px, 5vw, 66px);
-  line-height: 1.05;
+  line-height: 1.06;
   font-weight: 400;
-  color: var(--cream);
+  color: var(--ivory);
   margin: 18px 0;
 }
 
 .hero p {
-  font: 17px/1.6 Arial, sans-serif;
-  color: #dfd0c0;
-  margin-bottom: 24px;
+  font: 16px/1.65 Arial, sans-serif;
+  color: #d6cfc5;
+  margin-bottom: 28px;
+  max-width: 480px;
 }
 
+/* Buttons: Amber Orange Primary & Clean Outlines */
 .btn {
   display: inline-block;
   border-radius: 30px;
-  background: linear-gradient(110deg, #c97e18, #f2be6b);
-  color: #140b05;
-  padding: 13px 24px;
-  font: bold 13px Arial, sans-serif;
+  background: var(--amber);
+  color: #ffffff;
+  padding: 13px 26px;
+  font: bold 12px Arial, sans-serif;
+  letter-spacing: 0.6px;
   border: none;
   cursor: pointer;
   text-align: center;
-  transition: opacity 0.25s, transform 0.2s;
+  transition: background 0.25s, transform 0.2s;
 }
 
 .btn:hover {
-  opacity: 0.9;
+  background: var(--amber-hover);
   transform: translateY(-1px);
 }
 
@@ -442,72 +463,83 @@ nav {
   display: inline-block;
   border-radius: 30px;
   background: transparent;
-  color: var(--gold-soft);
-  border: 1px solid var(--gold);
-  padding: 9px 14px;
+  color: var(--obsidian);
+  border: 1px solid var(--taupe);
+  padding: 10px 14px;
   font: bold 11px Arial, sans-serif;
   cursor: pointer;
-  transition: background 0.25s;
+  transition: all 0.25s;
 }
 
 .btn-outline:hover {
-  background: rgba(229, 152, 36, 0.14);
+  border-color: var(--obsidian);
+  background: rgba(17, 17, 17, 0.05);
 }
 
 .google-btn {
   width: 100%;
-  background: var(--cream);
-  color: #140b05;
+  background: var(--obsidian);
+  color: var(--ivory);
   border: none;
   border-radius: 25px;
-  padding: 10px 14px;
+  padding: 11px 14px;
   font: bold 13px Arial, sans-serif;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  transition: background 0.25s;
 }
 
 .google-btn:hover {
-  background: #ead8c0;
+  background: #2b2b2b;
 }
 
+/* Features Strip */
 .features {
   display: flex;
   justify-content: space-around;
   flex-wrap: wrap;
   gap: 15px;
-  padding: 20px;
-  background: var(--bg-elevated);
-  border-block: 1px solid var(--line);
-  font: 13px Arial, sans-serif;
-  color: var(--gold-soft);
+  padding: 18px 20px;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--taupe-border);
+  font: bold 12px Arial, sans-serif;
+  letter-spacing: 0.8px;
+  color: var(--obsidian);
 }
 
+.features span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==================== SHOP PERFUMES: IVORY SECTION + WHITE CARDS ==================== */
 .products-wrap {
-  padding: 55px 4%;
+  padding: 60px 4% 45px;
   text-align: center;
-  background: var(--bg);
+  background: var(--ivory);
 }
 
 h2 {
-  font-size: 34px;
+  font-size: 36px;
   font-weight: 400;
-  color: var(--cream);
-  margin: 0 0 12px;
+  color: var(--obsidian);
+  margin: 0 0 10px;
 }
 
 .sub {
   font: 14px Arial, sans-serif;
-  color: var(--muted);
-  margin-bottom: 22px;
+  color: var(--text-muted-dark);
+  margin-bottom: 24px;
 }
 
-/* ==================== SEARCH & SORT FILTER BAR ==================== */
+/* Live Search & Sort Filter Bar */
 .shop-controls-bar {
   max-width: 760px;
-  margin: 0 auto 30px;
+  margin: 0 auto 32px;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -523,23 +555,23 @@ h2 {
 
 .search-bar-wrap input {
   width: 100%;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 30px;
   padding: 13px 44px;
-  color: var(--cream);
+  color: var(--obsidian);
   font: 14px Arial, sans-serif;
   outline: none;
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .search-bar-wrap input::placeholder {
-  color: #8f7e70;
+  color: #8f877d;
 }
 
 .search-bar-wrap input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 18px rgba(229, 152, 36, 0.18);
+  border-color: var(--obsidian);
+  box-shadow: 0 4px 16px rgba(17, 17, 17, 0.06);
 }
 
 .search-bar-wrap .search-icon {
@@ -547,7 +579,7 @@ h2 {
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--gold);
+  color: var(--obsidian);
   display: flex;
   align-items: center;
   pointer-events: none;
@@ -558,9 +590,9 @@ h2 {
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  background: #2b1c14;
+  background: #ece6dc;
   border: none;
-  color: var(--cream);
+  color: var(--obsidian);
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -572,8 +604,8 @@ h2 {
 }
 
 .search-bar-wrap .clear-search-btn:hover {
-  background: var(--gold);
-  color: #140b05;
+  background: var(--obsidian);
+  color: var(--ivory);
 }
 
 .sort-select-wrap {
@@ -582,11 +614,11 @@ h2 {
 
 .sort-select-wrap select {
   width: 100%;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 30px;
   padding: 13px 18px;
-  color: var(--gold-soft);
+  color: var(--obsidian);
   font: bold 13px Arial, sans-serif;
   outline: none;
   cursor: pointer;
@@ -595,32 +627,33 @@ h2 {
 
 .sort-select-wrap select:focus,
 .sort-select-wrap select:hover {
-  border-color: var(--gold);
+  border-color: var(--obsidian);
 }
 
 .products {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
+  gap: 18px;
   min-height: 220px;
 }
 
-/* Product Card Layout */
+/* Crisp White / Ivory Product Cards */
 .product {
-  border: 1px solid var(--line);
+  border: 1px solid var(--taupe-border);
   border-radius: 16px;
-  background: linear-gradient(165deg, #1b120d, #110b08);
+  background: var(--ivory-card);
   padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-shadow: 0 4px 18px rgba(17, 17, 17, 0.04);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .product:hover {
   transform: translateY(-4px);
-  border-color: var(--gold);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+  border-color: var(--taupe);
+  box-shadow: 0 14px 30px rgba(17, 17, 17, 0.09);
 }
 
 .product-clickable {
@@ -630,14 +663,15 @@ h2 {
 
 .visual {
   width: 100%;
-  height: 215px;
+  height: 220px;
   border-radius: 12px;
   margin-bottom: 14px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, #2a1a12, #0d0806 85%);
+  background: #FAF8F4;
+  border: 1px solid #f0ebe1;
   position: relative;
 }
 
@@ -657,14 +691,14 @@ h2 {
 .mini {
   width: 72px;
   height: 112px;
-  border: 2px solid var(--gold);
-  border-radius: 12px;
-  background: linear-gradient(90deg, #0b0705, #2f1d13, #0b0705);
-  box-shadow: 0 0 24px rgba(229, 152, 36, 0.22);
+  border: 1.5px solid var(--obsidian);
+  border-radius: 10px;
+  background: var(--ivory);
   display: grid;
   place-items: center;
-  color: var(--gold-soft);
+  color: var(--obsidian);
   font-size: 10px;
+  font-weight: bold;
   text-align: center;
   white-space: pre-line;
   padding: 4px;
@@ -677,14 +711,14 @@ h2 {
 
 .product h3 {
   font-size: 18px;
-  color: var(--gold-soft);
+  color: var(--obsidian);
   margin: 0 0 5px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
 }
 
 .product p {
   font: 12px/1.45 Arial, sans-serif;
-  color: var(--muted);
+  color: var(--text-muted-dark);
   margin: 0 0 8px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -697,17 +731,17 @@ h2 {
   justify-content: space-between;
   align-items: flex-start;
   margin: 8px 0 4px;
-  border-top: 1px solid #2b1c14;
+  border-top: 1px solid #efeae0;
   padding-top: 8px;
 }
 
 .size {
   font: 12px Arial, sans-serif;
-  color: var(--muted);
+  color: var(--text-muted-dark);
   margin: 4px 0 0;
 }
 
-/* ==================== STRIKETHROUGH MRP & % OFF BADGE ==================== */
+/* Strikethrough MRP & % Off Badge */
 .price-stack {
   display: flex;
   flex-direction: column;
@@ -722,21 +756,21 @@ h2 {
 }
 
 .price {
-  font: bold 20px Arial, sans-serif;
-  color: var(--gold);
+  font: bold 19px Arial, sans-serif;
+  color: var(--obsidian);
   margin: 0;
 }
 
 .mrp-cut {
-  font: 13px Arial, sans-serif;
-  color: #8c7b6d;
+  font: 12px Arial, sans-serif;
+  color: #968e83;
   text-decoration: line-through;
 }
 
 .discount-pill {
-  background: rgba(140, 233, 154, 0.14);
-  border: 1px solid rgba(140, 233, 154, 0.45);
-  color: #8ce99a;
+  background: #edf7ed;
+  border: 1px solid #b7dfb9;
+  color: #1f6e27;
   font: bold 10px Arial, sans-serif;
   padding: 2px 7px;
   border-radius: 6px;
@@ -750,7 +784,7 @@ h2 {
 }
 
 .stock-low {
-  color: #f2be6b;
+  color: #c96f08;
 }
 
 .stock-out-wrap {
@@ -764,9 +798,9 @@ h2 {
   display: block;
   width: 100%;
   text-align: center;
-  background: rgba(255, 107, 107, 0.12);
-  border: 1px solid #7a2d2d;
-  color: #ff9494;
+  background: #fdf0f0;
+  border: 1px solid #e6b8b8;
+  color: #b42318;
   padding: 8px;
   border-radius: 25px;
   font: bold 11px Arial, sans-serif;
@@ -776,9 +810,9 @@ h2 {
   display: block;
   width: 100%;
   text-align: center;
-  background: rgba(37, 211, 102, 0.12);
+  background: #eefbf3;
   border: 1px solid #25d366;
-  color: #7ef2a6;
+  color: #157f3d;
   padding: 9px 10px;
   border-radius: 25px;
   font: bold 11px Arial, sans-serif;
@@ -787,12 +821,12 @@ h2 {
 }
 
 .notify-stock-btn:hover {
-  background: rgba(37, 211, 102, 0.22);
+  background: #dcf7e6;
 }
 
 .view-details-hint {
   font: 11px Arial, sans-serif;
-  color: #b89468;
+  color: #8c7b65;
   margin-top: 4px;
   display: inline-block;
 }
@@ -810,93 +844,115 @@ h2 {
   width: 100%;
 }
 
-.muted {
-  font: 12px Arial, sans-serif;
-  color: var(--muted);
-  padding: 8px;
-  text-align: left;
-}
-
+/* ==================== DISCOVERY BOX: OBSIDIAN DARK SHOWCASE ==================== */
 .discovery {
-  margin: 0 4% 55px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 35px;
-  background: linear-gradient(115deg, #24160e, #100a07);
+  margin: 15px 4% 60px;
+  border: 1px solid #262626;
+  border-radius: 20px;
+  padding: 40px;
+  background: var(--obsidian);
+  color: var(--ivory);
   display: flex;
   align-items: center;
   justify-content: space-around;
-  gap: 25px;
+  gap: 28px;
 }
 
 .discovery .symbol {
-  font-size: 55px;
-  color: var(--gold);
+  font-size: 52px;
+  color: var(--amber);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.discovery p, .about p {
-  font: 14px/1.8 Arial, sans-serif;
-  color: var(--muted);
+.discovery h2 {
+  color: var(--ivory);
 }
 
+.discovery p {
+  font: 14px/1.8 Arial, sans-serif;
+  color: var(--text-muted-light);
+}
+
+.discovery .btn-outline {
+  color: var(--ivory);
+  border-color: var(--taupe);
+}
+
+.discovery .btn-outline:hover {
+  border-color: var(--ivory);
+  background: rgba(245, 241, 233, 0.08);
+}
+
+/* ==================== BRAND STORY (ABOUT): BLACK BACKGROUND + WHITE TYPOGRAPHY ==================== */
 .about {
   text-align: center;
-  background: var(--bg-elevated);
-  padding: 55px 8%;
-  border-block: 1px solid var(--line);
+  background: var(--obsidian);
+  color: var(--ivory);
+  padding: 70px 8%;
+  border-top: 1px solid #222222;
+}
+
+.about h2 {
+  color: var(--ivory);
+  font-size: 36px;
 }
 
 .about p {
-  max-width: 760px;
-  margin: 15px auto;
+  font: 15px/1.85 Arial, sans-serif;
+  color: var(--text-muted-light);
+  max-width: 720px;
+  margin: 16px auto 0;
 }
 
+/* ==================== FOOTER: FULL BLACK WITH MINIMAL DETAILS ==================== */
 footer {
-  padding: 35px 6%;
-  background: #080504;
+  padding: 45px 6% 35px;
+  background: var(--obsidian-deep);
+  border-top: 1px solid #1f1f1f;
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 25px;
-  font: 13px/1.9 Arial, sans-serif;
-  color: var(--muted);
+  gap: 28px;
+  font: 13px/2 Arial, sans-serif;
+  color: var(--text-muted-light);
 }
 
 footer h3 {
-  font: 20px Georgia, serif;
-  color: var(--gold-soft);
+  font: 18px Georgia, serif;
+  color: var(--ivory);
+  letter-spacing: 1px;
+  margin-top: 0;
 }
 
-footer a { display: block; }
-footer a:hover { color: var(--gold); }
+footer a { display: block; transition: color 0.2s; }
+footer a:hover { color: var(--amber); }
 
 .legal {
   text-align: center;
   padding: 18px 14px;
-  background: #080504;
+  background: var(--obsidian-deep);
   font: 12px/1.7 Arial, sans-serif;
-  color: #8f7e70;
-  border-top: 1px solid #221610;
+  color: #7a746c;
+  border-top: 1px solid #1a1a1a;
 }
 
 .legal a {
-  color: var(--muted);
+  color: var(--text-muted-light);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .legal a:hover {
-  color: var(--gold);
+  color: var(--amber);
 }
 
-/* ==================== CHECKOUT & CUSTOM MODALS ==================== */
+/* ==================== CHECKOUT & CUSTOM MODALS (CLEAN IVORY & OBSIDIAN) ==================== */
 .checkout-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.86);
+  background: rgba(17, 17, 17, 0.78);
   backdrop-filter: blur(5px);
   z-index: 999;
   display: none;
@@ -911,21 +967,22 @@ footer a:hover { color: var(--gold); }
 }
 
 .checkout-container {
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
+  background: var(--ivory);
+  color: var(--obsidian);
+  border: 1px solid var(--taupe-border);
   border-radius: 18px;
   width: 100%;
   max-width: 920px;
   padding: 28px;
   position: relative;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
 .checkout-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--taupe-border);
   padding-bottom: 15px;
   margin-bottom: 22px;
 }
@@ -933,14 +990,14 @@ footer a:hover { color: var(--gold); }
 .checkout-header h2 {
   font-size: 24px;
   margin: 0;
-  color: var(--gold);
+  color: var(--obsidian);
 }
 
 .close-checkout {
-  background: none;
-  border: 1px solid var(--line);
-  color: var(--cream);
-  font-size: 18px;
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
+  color: var(--obsidian);
+  font-size: 16px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -948,16 +1005,17 @@ footer a:hover { color: var(--gold); }
 }
 
 .close-checkout:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--obsidian);
+  color: var(--ivory);
+  border-color: var(--obsidian);
 }
 
 /* Checkout Login Gate */
 .checkout-login-gate {
   text-align: center;
   padding: 36px 20px;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 14px;
   max-width: 480px;
   margin: 10px auto;
@@ -965,13 +1023,13 @@ footer a:hover { color: var(--gold); }
 
 .checkout-login-gate h3 {
   font: 22px Georgia, serif;
-  color: var(--gold);
+  color: var(--obsidian);
   margin: 0 0 10px;
 }
 
 .checkout-login-gate p {
   font: 14px/1.6 Arial, sans-serif;
-  color: var(--muted);
+  color: var(--text-muted-dark);
   margin: 0 0 22px;
 }
 
@@ -987,9 +1045,9 @@ footer a:hover { color: var(--gold); }
   width: 100%;
   height: 380px;
   border-radius: 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--taupe-border);
   overflow: hidden;
-  background: radial-gradient(circle, #2a1a12, #0b0705 85%);
+  background: var(--ivory-card);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1008,7 +1066,7 @@ footer a:hover { color: var(--gold); }
 
 .detail-title {
   font-size: 28px;
-  color: var(--gold);
+  color: var(--obsidian);
   margin: 4px 0 8px;
 }
 
@@ -1019,18 +1077,18 @@ footer a:hover { color: var(--gold); }
   gap: 12px;
   margin: 12px 0 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #2b1c14;
+  border-bottom: 1px solid var(--taupe-border);
 }
 
 .detail-price {
   font: bold 26px Arial, sans-serif;
-  color: var(--cream);
+  color: var(--obsidian);
 }
 
 .detail-size-badge {
-  background: rgba(229, 152, 36, 0.14);
-  border: 1px solid var(--gold);
-  color: var(--gold-soft);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe);
+  color: var(--obsidian);
   padding: 4px 12px;
   border-radius: 20px;
   font: bold 12px Arial, sans-serif;
@@ -1038,22 +1096,22 @@ footer a:hover { color: var(--gold); }
 
 .detail-desc {
   font: 14px/1.7 Arial, sans-serif;
-  color: var(--cream);
+  color: var(--obsidian);
   margin-bottom: 16px;
 }
 
 .detail-disclaimer-box {
-  background: #0d0806;
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 10px;
   padding: 12px 14px;
   font: 12px/1.6 Arial, sans-serif;
-  color: var(--muted);
+  color: var(--text-muted-dark);
   margin-bottom: 18px;
 }
 
 .detail-disclaimer-box strong {
-  color: var(--gold);
+  color: var(--obsidian);
   display: block;
   margin-bottom: 4px;
   font-size: 12px;
@@ -1067,9 +1125,9 @@ footer a:hover { color: var(--gold); }
 
 .checkout-section h3 {
   font: 16px Georgia, serif;
-  color: var(--gold);
+  color: var(--obsidian);
   margin: 0 0 14px;
-  border-bottom: 1px solid #2b1c14;
+  border-bottom: 1px solid var(--taupe-border);
   padding-bottom: 8px;
 }
 
@@ -1080,8 +1138,8 @@ footer a:hover { color: var(--gold); }
 
 .form-group label {
   display: block;
-  font: 12px Arial, sans-serif;
-  color: var(--muted);
+  font: bold 12px Arial, sans-serif;
+  color: var(--text-muted-dark);
   margin-bottom: 5px;
 }
 
@@ -1089,25 +1147,24 @@ footer a:hover { color: var(--gold); }
 .form-group textarea,
 .form-group select {
   width: 100%;
-  background: #0b0705;
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 8px;
   padding: 10px 12px;
-  color: var(--cream);
+  color: var(--obsidian);
   font: 13px Arial, sans-serif;
   outline: none;
 }
 
 .form-group input[readonly] {
-  background: #1a110c;
-  color: #d9c2a3;
-  border-color: #3a261c;
+  background: #ece6dc;
+  color: #5c554c;
   cursor: not-allowed;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: var(--gold);
+  border-color: var(--obsidian);
 }
 
 .form-row {
@@ -1132,8 +1189,8 @@ footer a:hover { color: var(--gold); }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--card);
-  border: 1px solid #2b1c14;
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 10px;
   padding: 10px 12px;
   margin-bottom: 10px;
@@ -1142,12 +1199,12 @@ footer a:hover { color: var(--gold); }
 
 .cart-item-info strong {
   display: block;
-  color: var(--gold-soft);
+  color: var(--obsidian);
   font-size: 14px;
 }
 
 .cart-item-info span {
-  color: var(--muted);
+  color: var(--text-muted-dark);
   font-size: 12px;
 }
 
@@ -1158,9 +1215,9 @@ footer a:hover { color: var(--gold); }
 }
 
 .qty-btn {
-  background: #261811;
-  border: 1px solid var(--line);
-  color: var(--cream);
+  background: var(--ivory);
+  border: 1px solid var(--taupe-border);
+  color: var(--obsidian);
   width: 26px;
   height: 26px;
   border-radius: 6px;
@@ -1168,10 +1225,15 @@ footer a:hover { color: var(--gold); }
   font-weight: bold;
 }
 
-/* ==================== COUPON & SAVINGS SUMMARY STYLES ==================== */
+.qty-btn:hover {
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+
+/* Coupon & Savings Summary Styles */
 .coupon-box {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 12px;
   padding: 12px;
   margin-bottom: 14px;
@@ -1185,11 +1247,11 @@ footer a:hover { color: var(--gold); }
 
 .coupon-row input {
   flex: 1;
-  background: #0a0604;
-  border: 1px solid var(--line);
+  background: var(--ivory);
+  border: 1px solid var(--taupe-border);
   border-radius: 8px;
   padding: 9px 12px;
-  color: var(--cream);
+  color: var(--obsidian);
   font: bold 12px Arial, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.8px;
@@ -1197,12 +1259,12 @@ footer a:hover { color: var(--gold); }
 }
 
 .coupon-row input:focus {
-  border-color: var(--gold);
+  border-color: var(--obsidian);
 }
 
 .coupon-apply-btn {
-  background: linear-gradient(110deg, #c97e18, #f2be6b);
-  color: #140b05;
+  background: var(--obsidian);
+  color: var(--ivory);
   border: none;
   border-radius: 8px;
   padding: 9px 14px;
@@ -1212,7 +1274,7 @@ footer a:hover { color: var(--gold); }
 }
 
 .coupon-apply-btn:hover:not(:disabled) {
-  opacity: 0.9;
+  background: var(--amber);
 }
 
 .coupon-apply-btn:disabled {
@@ -1221,9 +1283,9 @@ footer a:hover { color: var(--gold); }
 }
 
 .coupon-remove-btn {
-  background: transparent;
-  border: 1px solid #7a2d2d;
-  color: #ff9494;
+  background: #fdf0f0;
+  border: 1px solid #e6b8b8;
+  color: #b42318;
   border-radius: 8px;
   padding: 9px 11px;
   font: bold 11px Arial, sans-serif;
@@ -1238,8 +1300,8 @@ footer a:hover { color: var(--gold); }
 }
 
 .summary-box {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 12px;
   padding: 15px;
   font: 13px Arial, sans-serif;
@@ -1249,13 +1311,13 @@ footer a:hover { color: var(--gold); }
   display: flex;
   justify-content: space-between;
   margin-bottom: 8px;
-  color: var(--muted);
+  color: var(--text-muted-dark);
 }
 
 .summary-row.savings-highlight {
-  background: rgba(140, 233, 154, 0.1);
-  border: 1px solid rgba(140, 233, 154, 0.35);
-  color: #8ce99a;
+  background: #edf7ed;
+  border: 1px solid #b7dfb9;
+  color: #1f6e27;
   font-weight: bold;
   padding: 7px 10px;
   border-radius: 8px;
@@ -1263,12 +1325,12 @@ footer a:hover { color: var(--gold); }
 }
 
 .summary-row.total {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--taupe-border);
   padding-top: 10px;
   margin-top: 10px;
   font-size: 17px;
   font-weight: bold;
-  color: var(--gold);
+  color: var(--obsidian);
 }
 
 .payment-options {
@@ -1283,8 +1345,8 @@ footer a:hover { color: var(--gold); }
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #0b0705;
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   padding: 10px;
   border-radius: 8px;
   cursor: pointer;
@@ -1292,24 +1354,25 @@ footer a:hover { color: var(--gold); }
 
 /* Custom Order Confirmation Modal */
 .confirm-modal-box {
-  background: linear-gradient(160deg, #1b120d, #0d0806);
-  border: 1px solid var(--gold);
+  background: var(--ivory);
+  color: var(--obsidian);
+  border: 1px solid var(--taupe);
   border-radius: 18px;
   width: 100%;
   max-width: 460px;
   padding: 32px 26px;
   text-align: center;
   margin: auto;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.92);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
 }
 
 .confirm-check-circle {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: rgba(140, 233, 154, 0.14);
-  border: 2px solid #8ce99a;
-  color: #8ce99a;
+  background: #edf7ed;
+  border: 2px solid #2e8b38;
+  color: #1f6e27;
   font-size: 32px;
   display: flex;
   align-items: center;
@@ -1318,19 +1381,19 @@ footer a:hover { color: var(--gold); }
 }
 
 .confirm-details-card {
-  background: #0a0604;
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 12px;
   padding: 14px 16px;
   margin: 18px 0;
   font: 13px/1.8 Arial, sans-serif;
-  color: var(--cream);
+  color: var(--obsidian);
 }
 
 /* My Orders History Cards */
 .order-history-card {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--ivory-card);
+  border: 1px solid var(--taupe-border);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 14px;
@@ -1344,15 +1407,15 @@ footer a:hover { color: var(--gold); }
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  border-bottom: 1px solid #2b1c14;
+  border-bottom: 1px solid var(--taupe-border);
   padding-bottom: 8px;
   margin-bottom: 10px;
 }
 
 .order-badge {
-  background: rgba(229, 152, 36, 0.16);
-  border: 1px solid var(--gold);
-  color: var(--gold-soft);
+  background: #fff4e5;
+  border: 1px solid var(--amber);
+  color: #b56507;
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 11px;
@@ -1362,7 +1425,7 @@ footer a:hover { color: var(--gold); }
 /* Policy Modal Content */
 .policy-body {
   font: 14px/1.75 Arial, sans-serif;
-  color: var(--muted);
+  color: var(--text-muted-dark);
   text-align: left;
   max-height: 65vh;
   overflow-y: auto;
@@ -1370,7 +1433,7 @@ footer a:hover { color: var(--gold); }
 }
 
 .policy-body h4 {
-  color: var(--gold);
+  color: var(--obsidian);
   margin: 16px 0 6px;
   font: 15px Georgia, serif;
 }
@@ -1379,20 +1442,21 @@ footer a:hover { color: var(--gold); }
   position: fixed;
   bottom: 22px;
   right: 22px;
-  background: #23160f;
-  border: 1px solid var(--gold);
-  color: var(--cream);
+  background: var(--obsidian);
+  border: 1px solid var(--amber);
+  color: var(--ivory);
   padding: 12px 18px;
   border-radius: 10px;
   font: 13px Arial, sans-serif;
   z-index: 1100;
   display: none;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
 
 @media(max-width: 850px) {
   .products { grid-template-columns: repeat(2, 1fr); }
   .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero p { margin-inline: auto; }
   footer { grid-template-columns: 1fr 1fr; }
   .checkout-grid { grid-template-columns: 1fr; }
   .product-detail-grid { grid-template-columns: 1fr; }
@@ -1449,7 +1513,7 @@ footer a:hover { color: var(--gold); }
 <!-- ==================== END INTRO PRELOADER OVERLAY ==================== -->
 
 <div class="top">
-✦ SIGNATURE FRAGRANCES | PREMIUM PRESENTATION | FREE SHIPPING ON PREPAID ORDERS ✦
+✦ SIGNATURE FRAGRANCES · PREMIUM PRESENTATION · FREE SHIPPING ON PREPAID ORDERS ✦
 </div>
 
 <nav>
@@ -1469,7 +1533,7 @@ footer a:hover { color: var(--gold); }
     </button>
   </div>
 
-  <!-- 2. Center: UNTITLED Bar Brand Logo -->
+  <!-- 2. Center: Black UNTITLED Logo on Ivory Header -->
   <div class="nav-center">
     <a href="#" class="nav-brand-logo" aria-label="UNTITLED Perfumes">
       <span class="nav-brand-bar"></span>
@@ -1500,7 +1564,7 @@ footer a:hover { color: var(--gold); }
 
   <div class="drawer-auth-card" id="drawerAuthCard">
     <div id="drawerLoggedOut">
-      <div style="color:var(--muted); font-size:12px; margin-bottom:10px;">
+      <div style="color:var(--text-muted-dark); font-size:12px; margin-bottom:10px;">
         Sign in to place orders and view your tracking history.
       </div>
       <button type="button" class="google-btn" onclick="signInWithGoogle()">
@@ -1529,11 +1593,12 @@ footer a:hover { color: var(--gold); }
     <li><a href="javascript:void(0)" onclick="closeMobileMenu(); focusProductSearch();">Search Fragrances</a></li>
     <li><a href="#discovery" onclick="closeMobileMenu()">Discovery Box</a></li>
     <li><a href="javascript:void(0)" onclick="closeMobileMenu(); openMyOrdersModal();">My Order History</a></li>
-    <li><a href="#about" onclick="closeMobileMenu()">About Us</a></li>
+    <li><a href="#about" onclick="closeMobileMenu()">Brand Story</a></li>
     <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
   </ul>
 </div>
 
+<!-- Hero Section: Dark Luxury Perfume Photography / Video -->
 <header class="hero">
   <div>
     <div class="eyebrow">U N T I T L E D</div>
@@ -1552,7 +1617,7 @@ footer a:hover { color: var(--gold); }
       loop 
       playsinline 
       preload="auto"
-      style="width: 100%; max-width: 440px; border-radius: 22px; object-fit: cover; border: 1px solid rgba(229, 152, 36, 0.35); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);">
+      style="width: 100%; max-width: 440px; border-radius: 20px; object-fit: cover; border: 1px solid rgba(184, 165, 138, 0.35); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);">
     </video>
   </div>
 </header>
@@ -1564,6 +1629,7 @@ footer a:hover { color: var(--gold); }
   <span>✧ India Based Brand</span>
 </div>
 
+<!-- Shop Perfumes: Ivory Background + White Product Cards -->
 <section class="products-wrap" id="shop">
   <h2>Our Signature Collection</h2>
   <div class="sub">
@@ -1603,18 +1669,18 @@ footer a:hover { color: var(--gold); }
   </div>
 </section>
 
-<!-- ==================== LIVE FIRESTORE CONTROLLED DISCOVERY BOX ==================== -->
+<!-- Discovery Box: Obsidian Dark Contrast Block -->
 <section class="discovery" id="discovery">
   <div class="symbol" id="discoveryVisualBox">✦ ✦ ✦</div>
   <div>
-    <div class="eyebrow">DISCOVERY BOX</div>
+    <div class="eyebrow" style="color:var(--amber);">DISCOVERY BOX</div>
     <h2 id="discoveryHeading">Try All 5 Fragrances</h2>
     <p id="discoveryText">
       UNTITLED Discovery Box · 5 × 8 ml · ₹499<br>
       Experience all five signature scents before choosing your full bottle.
     </p>
-    <div id="discoveryStockTag" style="font:bold 12px Arial; color:var(--gold-soft); margin-top:6px; display:none;"></div>
-    <div id="discoveryActions" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+    <div id="discoveryStockTag" style="font:bold 12px Arial; color:var(--amber); margin-top:6px; display:none;"></div>
+    <div id="discoveryActions" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
       <button class="btn" id="discoveryBuyBtn" onclick="buyNow('UNTITLED Discovery Box (5 x 8ml)', 499, '40 ml', 999)">
         Buy Discovery Box — ₹499 →
       </button>
@@ -1628,7 +1694,9 @@ footer a:hover { color: var(--gold); }
   </div>
 </section>
 
+<!-- Brand Story: Black Background with White Typography -->
 <section class="about" id="about">
+  <div class="eyebrow" style="color:var(--taupe); margin-bottom:10px;">BRAND STORY</div>
   <h2>About UNTITLED</h2>
   <p>
     UNTITLED is a fragrance brand built around expressive scents,
@@ -1637,6 +1705,7 @@ footer a:hover { color: var(--gold); }
   </p>
 </section>
 
+<!-- Footer: Full Black with Minimal Details -->
 <footer id="contact">
   <div>
     <h3>UNTITLED PERFUMES</h3>
@@ -1685,12 +1754,12 @@ footer a:hover { color: var(--gold); }
 <div class="checkout-overlay" id="notifyStockOverlay">
   <div class="confirm-modal-box" style="max-width: 430px; text-align: left;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <div class="eyebrow" style="letter-spacing:3px; color:#7ef2a6;">BACK IN STOCK ALERT</div>
+      <div class="eyebrow" style="letter-spacing:3px; color:#1f6e27;">BACK IN STOCK ALERT</div>
       <button class="close-checkout" onclick="closeNotifyModal()" title="Close">✕</button>
     </div>
-    <h2 style="color:var(--gold); font-size:22px; margin:0 0 8px;">Get WhatsApp Notification</h2>
-    <p style="font:13px/1.6 Arial; color:var(--muted); margin:0 0 16px;">
-      Enter your WhatsApp number below. We will message you as soon as <strong id="notifyProductTitle" style="color:var(--cream);">this fragrance</strong> is back in stock!
+    <h2 style="color:var(--obsidian); font-size:22px; margin:0 0 8px;">Get WhatsApp Notification</h2>
+    <p style="font:13px/1.6 Arial; color:var(--text-muted-dark); margin:0 0 16px;">
+      Enter your WhatsApp number below. We will message you as soon as <strong id="notifyProductTitle" style="color:var(--obsidian);">this fragrance</strong> is back in stock!
     </p>
     <form id="notifyStockForm" onsubmit="submitNotifyStock(event)">
       <div class="form-group">
@@ -1730,7 +1799,7 @@ footer a:hover { color: var(--gold); }
 
     <!-- Empty Bag Message -->
     <div id="emptyCartMsg" style="text-align:center; padding:40px 10px; display:none;">
-      <p style="font:16px Arial; color:var(--muted); margin-bottom:20px;">
+      <p style="font:16px Arial; color:var(--text-muted-dark); margin-bottom:20px;">
         Your shopping bag is currently empty.
       </p>
       <button class="btn" onclick="closeCheckout()">Continue Shopping</button>
@@ -1788,7 +1857,7 @@ footer a:hover { color: var(--gold); }
           </label>
           <label class="payment-option">
             <input type="radio" name="payMethod" value="Online Payment (Razorpay)" onchange="updatePaymentSelection()">
-            <span><strong>Online Payment</strong> (UPI / Cards / NetBanking — <span style="color:#8ce99a;">Save ₹50</span>)</span>
+            <span><strong>Online Payment</strong> (UPI / Cards / NetBanking — <span style="color:#1f6e27; font-weight:bold;">Save ₹50</span>)</span>
           </label>
         </div>
       </div>
@@ -1815,23 +1884,23 @@ footer a:hover { color: var(--gold); }
           </div>
           <div class="summary-row" id="offerSavingsRow" style="display:none;">
             <span>Offer Discount</span>
-            <span id="offerSavingsAmount" style="color:#8ce99a;">−₹0</span>
+            <span id="offerSavingsAmount" style="color:#1f6e27; font-weight:bold;">−₹0</span>
           </div>
           <div class="summary-row">
             <span>Offer Price / Subtotal</span>
-            <span id="subtotalAmount" style="color:var(--cream);">₹0</span>
+            <span id="subtotalAmount" style="color:var(--obsidian); font-weight:bold;">₹0</span>
           </div>
           <div class="summary-row" id="couponDiscountRow" style="display:none;">
             <span>Coupon (<span id="appliedCouponCodeLabel"></span>)</span>
-            <span id="couponDiscountAmount" style="color:#8ce99a;">−₹0</span>
+            <span id="couponDiscountAmount" style="color:#1f6e27; font-weight:bold;">−₹0</span>
           </div>
           <div class="summary-row">
             <span>Shipping</span>
-            <span style="color:#8ce99a;">FREE</span>
+            <span style="color:#1f6e27; font-weight:bold;">FREE</span>
           </div>
           <div class="summary-row" id="codChargeRow">
             <span>COD Charge</span>
-            <span id="codChargeAmount" style="color:var(--gold);">+₹50</span>
+            <span id="codChargeAmount" style="color:var(--amber); font-weight:bold;">+₹50</span>
           </div>
 
           <div class="summary-row savings-highlight" id="youSaveHighlightRow" style="display:none;">
@@ -1848,7 +1917,7 @@ footer a:hover { color: var(--gold); }
         <button id="place-order-btn" type="submit" class="btn" style="width:100%; margin-top:14px;">
           Place COD Order →
         </button>
-        <p style="font:11px Arial; color:var(--muted); text-align:center; margin-top:10px;">
+        <p style="font:11px Arial; color:var(--text-muted-dark); text-align:center; margin-top:10px;">
           Order confirmation and receipt will be sent directly to your verified Google Email.
         </p>
       </div>
@@ -1866,10 +1935,10 @@ footer a:hover { color: var(--gold); }
 
     <!-- State 1: Not Logged In -->
     <div id="ordersLoggedOutView" style="text-align:center; padding:30px 15px;">
-      <p style="font:15px/1.6 Arial; color:var(--cream); margin-bottom:8px;">
+      <p style="font:15px/1.6 Arial; color:var(--obsidian); margin-bottom:8px;">
         Sign in with the Google account you used during checkout to view your complete order history.
       </p>
-      <p style="font:12px Arial; color:var(--muted); margin-bottom:24px;">
+      <p style="font:12px Arial; color:var(--text-muted-dark); margin-bottom:24px;">
         Your orders are securely linked to your email address.
       </p>
       <button type="button" class="google-btn" style="max-width:280px; margin:0 auto; padding:12px 20px;" onclick="signInWithGoogle()">
@@ -1879,16 +1948,16 @@ footer a:hover { color: var(--gold); }
 
     <!-- State 2: Logged In -->
     <div id="ordersLoggedInView" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--card); border:1px solid var(--line); padding:12px 16px; border-radius:10px; margin-bottom:20px; font:13px Arial;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--ivory-card); border:1px solid var(--taupe-border); padding:12px 16px; border-radius:10px; margin-bottom:20px; font:13px Arial;">
         <div>
-          Signed in as <strong id="modalUserName" style="color:var(--gold);"></strong>
-          <div id="modalUserEmail" style="color:var(--muted); font-size:12px;"></div>
+          Signed in as <strong id="modalUserName" style="color:var(--obsidian);"></strong>
+          <div id="modalUserEmail" style="color:var(--text-muted-dark); font-size:12px;"></div>
         </div>
         <button type="button" class="btn-outline" onclick="signOutUser()">Sign Out</button>
       </div>
 
       <div id="ordersListContainer" style="max-height:55vh; overflow-y:auto; padding-right:4px;">
-        <p style="text-align:center; color:var(--muted); font:14px Arial;">Loading your orders...</p>
+        <p style="text-align:center; color:var(--text-muted-dark); font:14px Arial;">Loading your orders...</p>
       </div>
     </div>
   </div>
@@ -1898,9 +1967,9 @@ footer a:hover { color: var(--gold); }
 <div class="checkout-overlay" id="orderConfirmOverlay">
   <div class="confirm-modal-box">
     <div class="confirm-check-circle">✓</div>
-    <div class="eyebrow" style="margin-bottom:6px;">HAPPY SHOPPING</div>
-    <h2 style="color:var(--gold); font-size:26px; margin:0 0 10px;">Order Confirmed!</h2>
-    <p style="font:14px/1.6 Arial; color:var(--muted); margin:0;">
+    <div class="eyebrow" style="margin-bottom:6px; color:var(--amber);">HAPPY SHOPPING</div>
+    <h2 style="color:var(--obsidian); font-size:26px; margin:0 0 10px;">Order Confirmed!</h2>
+    <p style="font:14px/1.6 Arial; color:var(--text-muted-dark); margin:0;">
       Thank you for choosing UNTITLED. Your order confirmation has been sent to your email:
     </p>
     <div class="confirm-details-card" id="confirmModalDetails"></div>
@@ -1975,7 +2044,7 @@ function setCouponStatus(msg, isSuccess) {
   const el = document.getElementById('couponStatusMsg');
   if (!el) return;
   el.textContent = msg || '';
-  el.style.color = isSuccess ? '#8ce99a' : '#ff8b8b';
+  el.style.color = isSuccess ? '#1f6e27' : '#b42318';
 }
 
 function formatCouponBadgeLabel(rule) {
@@ -2227,7 +2296,7 @@ function filterProducts(rawQuery) {
       grid.appendChild(noResEl);
     }
     const safeQuery = rawQuery.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    noResEl.innerHTML = `No fragrance found matching "<strong style="color:var(--gold);">${safeQuery}</strong>". <a href="javascript:void(0)" onclick="clearProductSearch()" style="color:var(--gold); text-decoration:underline; margin-left:6px;">Show all</a>`;
+    noResEl.innerHTML = `No fragrance found matching "<strong style="color:var(--obsidian);">${safeQuery}</strong>". <a href="javascript:void(0)" onclick="clearProductSearch()" style="color:var(--amber); text-decoration:underline; margin-left:6px;">Show all</a>`;
     noResEl.style.display = 'block';
   } else if (noResEl) {
     noResEl.style.display = 'none';
@@ -2463,7 +2532,7 @@ async function checkPincodeDelivery(rawPin) {
   if (pin === lastCheckedPin) return;
   lastCheckedPin = pin;
 
-  statusEl.style.color = '#e59824';
+  statusEl.style.color = '#d1790e';
   statusEl.textContent = 'Checking delivery time...';
 
   try {
@@ -2474,7 +2543,7 @@ async function checkPincodeDelivery(rawPin) {
       const deliveryText = data.etd
         ? `Delivery by ${data.etd} (${data.days} days)`
         : `Estimated Delivery in ${data.days || '3-5'} days`;
-      statusEl.style.color = '#8ce99a';
+      statusEl.style.color = '#1f6e27';
       statusEl.textContent = `✓ ${deliveryText} · COD Available (+₹50)`;
 
       const cityInput = document.getElementById('custCity');
@@ -2482,7 +2551,7 @@ async function checkPincodeDelivery(rawPin) {
       if (cityInput && !cityInput.value && data.city) cityInput.value = data.city;
       if (stateInput && !stateInput.value && data.state) stateInput.value = data.state;
     } else {
-      statusEl.style.color = '#ff7b7b';
+      statusEl.style.color = '#b42318';
       statusEl.textContent = '✕ Delivery not available on this pincode.';
     }
   } catch (err) {
@@ -2513,15 +2582,15 @@ function openProductDetail(product) {
 
   const priceBlockHtml = Number.isFinite(pPrice)
     ? `<span class="detail-price">₹${pPrice.toLocaleString('en-IN')}</span>` +
-      (hasDiscount ? `<span style="font:16px Arial; color:#8c7b6d; text-decoration:line-through;">₹${resolvedMrp.toLocaleString('en-IN')}</span><span class="discount-pill" style="font-size:12px; padding:4px 10px;">${discountPct}% OFF</span>` : '')
+      (hasDiscount ? `<span style="font:16px Arial; color:#8c847a; text-decoration:line-through;">₹${resolvedMrp.toLocaleString('en-IN')}</span><span class="discount-pill" style="font-size:12px; padding:4px 10px;">${discountPct}% OFF</span>` : '')
     : `<span class="detail-price">Price on request</span>`;
 
   const stockInfoLine = Number.isFinite(liveStock)
     ? (liveStock > 5
-        ? `<div style="font:bold 12px Arial; color:#8ce99a; margin-bottom:10px;">In Stock</div>`
+        ? `<div style="font:bold 12px Arial; color:#1f6e27; margin-bottom:10px;">In Stock</div>`
         : liveStock > 0
-          ? `<div style="font:bold 12px Arial; color:#f2be6b; margin-bottom:10px;">Only ${liveStock} left</div>`
-          : `<div style="font:bold 12px Arial; color:#ff9494; margin-bottom:10px;">Out of Stock</div>`)
+          ? `<div style="font:bold 12px Arial; color:#c96f08; margin-bottom:10px;">Only ${liveStock} left</div>`
+          : `<div style="font:bold 12px Arial; color:#b42318; margin-bottom:10px;">Out of Stock</div>`)
     : '';
 
   const actionButtonsHtml = available
@@ -2545,7 +2614,7 @@ function openProductDetail(product) {
       </div>
       ${stockInfoLine}
       <p class="detail-desc">${pDesc}</p>
-      ${pNotes ? `<div style="font:13px/1.6 Arial; color:var(--gold-soft); margin-bottom:14px;"><strong>Fragrance Profile:</strong> ${pNotes}</div>` : ''}
+      ${pNotes ? `<div style="font:13px/1.6 Arial; color:var(--obsidian); margin-bottom:14px;"><strong>Fragrance Profile:</strong> ${pNotes}</div>` : ''}
       <div class="detail-disclaimer-box">
         <strong>✦ Product Disclaimer & Safety Information</strong>
         ${pDisclaimer}
@@ -2650,7 +2719,7 @@ function closeMyOrdersModal() {
 function openOrderConfirmModal(orderId, email, paymentId, totalAmount) {
   const detailsBox = document.getElementById('confirmModalDetails');
   detailsBox.innerHTML = `
-    <div><strong>Order ID:</strong> <span style="color:var(--gold);">${orderId}</span></div>
+    <div><strong>Order ID:</strong> <span style="color:var(--amber); font-weight:bold;">${orderId}</span></div>
     ${paymentId ? `<div><strong>Payment ID:</strong> ${paymentId}</div>` : `<div><strong>Payment Mode:</strong> Cash on Delivery (Includes ₹50 COD Charge)</div>`}
     <div><strong>Total Amount:</strong> ₹${totalAmount.toLocaleString('en-IN')}</div>
     <div><strong>Email Sent To:</strong> ${email}</div>
@@ -2717,7 +2786,7 @@ function renderCheckoutItems() {
     const stockNote = (inv && Number.isFinite(inv.stock) && inv.stock <= 5) ? ` · Only ${inv.stock} left` : '';
 
     const itemPriceHtml = hasItemMrp
-      ? `₹${item.price.toLocaleString('en-IN')} <span style="text-decoration:line-through; color:#8c7b6d;">₹${liveMrp.toLocaleString('en-IN')}</span> each`
+      ? `₹${item.price.toLocaleString('en-IN')} <span style="text-decoration:line-through; color:#8c847a;">₹${liveMrp.toLocaleString('en-IN')}</span> each`
       : `₹${item.price.toLocaleString('en-IN')} each`;
 
     const div = document.createElement('div');
@@ -2996,7 +3065,7 @@ async function handlePlaceOrder(e) {
         address: fullAddress
       },
       theme: {
-        color: "#e59824"
+        color: "#E88A16"
       }
     };
 
@@ -3146,9 +3215,9 @@ function updateDiscoverySection(d) {
   if (textEl) {
     const descLine = d.description || 'Experience all five signature scents before choosing your full bottle.';
     const mrpMarkup = hasDiscount
-      ? ` <span style="color:#8c7b6d; text-decoration:line-through; font-size:13px;">₹${mrp.toLocaleString('en-IN')}</span> <span class="discount-pill" style="margin-left:4px;">${discountPct}% OFF</span>`
+      ? ` <span style="color:#968e83; text-decoration:line-through; font-size:13px;">₹${mrp.toLocaleString('en-IN')}</span> <span class="discount-pill" style="margin-left:4px;">${discountPct}% OFF</span>`
       : '';
-    textEl.innerHTML = `${dName} · ${dSize} · <strong style="color:var(--gold); font-size:16px;">${priceStr}</strong>${mrpMarkup}<br>${descLine}`;
+    textEl.innerHTML = `${dName} · ${dSize} · <strong style="color:var(--amber); font-size:16px;">${priceStr}</strong>${mrpMarkup}<br>${descLine}`;
   }
 
   const stockTag = document.getElementById('discoveryStockTag');
@@ -3481,7 +3550,7 @@ try {
     const container = document.getElementById('ordersListContainer');
     if (!container || !userEmail) return;
 
-    container.innerHTML = '<p style="text-align:center; color:var(--muted); font:14px Arial; padding:20px;">Fetching your orders...</p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--text-muted-dark); font:14px Arial; padding:20px;">Fetching your orders...</p>';
 
     try {
       const q = query(collection(db, 'orders'), where('email', '==', userEmail.toLowerCase()));
@@ -3489,9 +3558,9 @@ try {
 
       if (snap.empty) {
         container.innerHTML = `
-          <div style="text-align:center; padding:30px 15px; background:var(--card); border:1px solid var(--line); border-radius:12px;">
-            <p style="font:15px Arial; color:var(--cream); margin:0 0 8px;">No orders found for <strong>${userEmail}</strong></p>
-            <p style="font:12px Arial; color:var(--muted); margin:0 0 18px;">Orders placed using this email address will automatically appear here.</p>
+          <div style="text-align:center; padding:30px 15px; background:var(--ivory-card); border:1px solid var(--taupe-border); border-radius:12px;">
+            <p style="font:15px Arial; color:var(--obsidian); margin:0 0 8px;">No orders found for <strong>${userEmail}</strong></p>
+            <p style="font:12px Arial; color:var(--text-muted-dark); margin:0 0 18px;">Orders placed using this email address will automatically appear here.</p>
             <button class="btn" onclick="closeMyOrdersModal(); document.getElementById('shop').scrollIntoView();">Explore Fragrances →</button>
           </div>
         `;
@@ -3519,20 +3588,20 @@ try {
         card.innerHTML = `
           <div class="order-history-top">
             <div>
-              <strong style="color:var(--gold); font-size:15px;">${ord.orderId}</strong>
-              <span style="color:var(--muted); font-size:12px; margin-left:8px;">${ord.orderDate || ''}</span>
+              <strong style="color:var(--obsidian); font-size:15px;">${ord.orderId}</strong>
+              <span style="color:var(--text-muted-dark); font-size:12px; margin-left:8px;">${ord.orderDate || ''}</span>
             </div>
             <span class="order-badge">${ord.status || 'Confirmed'}</span>
           </div>
-          <div style="color:var(--cream); margin-bottom:10px;">
+          <div style="color:var(--obsidian); margin-bottom:10px;">
             ${itemsHtml}
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          <div style="font-size:12px; color:var(--text-muted-dark); margin-bottom:10px;">
             <strong>Delivery Address:</strong> ${ord.address || ''}<br>
             <strong>Payment:</strong> ${ord.paymentMode || ''}${couponLineHtml}
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #2b1c14; padding-top:10px;">
-            <strong style="color:var(--gold); font-size:15px;">Total: ₹${Number(ord.total || 0).toLocaleString('en-IN')}</strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid var(--taupe-border); padding-top:10px;">
+            <strong style="color:var(--obsidian); font-size:15px;">Total: ₹${Number(ord.total || 0).toLocaleString('en-IN')}</strong>
             ${trackActionHtml}
           </div>
         `;
@@ -3540,7 +3609,7 @@ try {
       });
     } catch (err) {
       console.error('Error loading user orders:', err);
-      container.innerHTML = '<p style="color:#ff7b7b; text-align:center; font:13px Arial;">Could not load orders right now. Please refresh and try again.</p>';
+      container.innerHTML = '<p style="color:#b42318; text-align:center; font:13px Arial;">Could not load orders right now. Please refresh and try again.</p>';
     }
   };
 
