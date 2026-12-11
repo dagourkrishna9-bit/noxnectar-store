@@ -1673,7 +1673,7 @@ footer a:hover { color: var(--gucci-black); }
 
         <div class="coupon-box">
           <div class="coupon-row">
-            <input type="text" id="couponCodeInput" placeholder="Enter promo code (e.g. NOX50)" autocomplete="off">
+            <input type="text" id="couponCodeInput" placeholder="Enter promo code (e.g. UNTITLED50)" autocomplete="off">
             <button type="button" class="coupon-apply-btn" id="applyCouponBtn" onclick="applyCouponCode()">Apply</button>
             <button type="button" class="coupon-remove-btn" id="removeCouponBtn" onclick="removeCouponCode()" style="display:none;">Remove</button>
           </div>
@@ -1864,7 +1864,7 @@ async function applyCouponCode() {
 
   const code = String(input.value || '').trim().toUpperCase().replace(/\s+/g, '');
   if (!code) {
-    setCouponStatus('Please enter a promo code (e.g. NOX50).', false);
+    setCouponStatus('Please enter a promo code (e.g. UNTITLED50).', false);
     return;
   }
 
