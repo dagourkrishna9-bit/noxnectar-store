@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNTITLED Perfumes | Luxury Fragrances Online in India</title>
+<title>UNTITLED Perfumes | Luxury Fragrances Online</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://theuntitled.in/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFFFFF'/%3E%3Crect x='27' y='12' width='10' height='40' rx='3' fill='%23E88A16'/%3E%3C/svg%3E">
 
-<meta name="description" content="Shop UNTITLED Perfumes online at theuntitled.in. No Labels, No Boundaries, No Predefined Identity. Discover luxury Eau De Parfum signature fragrances and our 5x8ml Discovery Box with free prepaid shipping across India. WhatsApp: +91 94249 22807.">
+<meta name="description" content="Shop UNTITLED Perfumes online at theuntitled.in. No Labels, No Boundaries, No Predefined Identity. Discover luxury Eau De Parfum signature fragrances and our 5x8ml Discovery Box with free prepaid shipping. WhatsApp: +91 94249 22807.">
 <meta name="robots" content="index, follow">
 
 <!-- Open Graph / Social Preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UNTITLED Perfumes">
 <meta property="og:title" content="UNTITLED Perfumes | Luxury Fragrances">
-<meta property="og:description" content="Explore UNTITLED signature Eau De Parfum collection and Discovery Box. Free shipping on prepaid orders across India.">
+<meta property="og:description" content="Explore UNTITLED signature Eau De Parfum collection and Discovery Box. Free shipping on prepaid orders.">
 <meta property="og:url" content="https://theuntitled.in/">
 
 <!-- Google Brand & Store Structured Data -->
@@ -27,13 +27,7 @@
   "url": "https://theuntitled.in",
   "email": "the.untitled.369@gmail.com",
   "telephone": "+91-9424922807",
-  "description": "UNTITLED Perfumes is an Indian fragrance brand offering signature Eau De Parfum scents and discovery boxes online.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Satna",
-    "addressRegion": "Madhya Pradesh",
-    "addressCountry": "IN"
-  }
+  "description": "UNTITLED Perfumes is a luxury fragrance brand offering signature Eau De Parfum scents and discovery boxes online."
 }
 </script>
 
@@ -66,7 +60,7 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
-/* ==================== UNTITLED INTRO PRELOADER (RIGHT BAR -> LEFT SLIDE) ==================== */
+/* ==================== UNTITLED INTRO PRELOADER ==================== */
 #untitled-intro-overlay {
   position: fixed;
   top: 0;
@@ -92,7 +86,6 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: center;
   gap: 3px;
-  font-family: 'Skia', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
 .untitled-text-mask {
@@ -140,9 +133,8 @@ a { color: inherit; text-decoration: none; }
   .untitled-brand-word { font-size: 1.8rem; letter-spacing: 0.22em; margin-right: -0.22em; }
   .untitled-text-mask { padding-right: 2px; }
 }
-/* ==================== END INTRO PRELOADER ==================== */
 
-/* Minimal Crisp White Sticky Header */
+/* ==================== STICKY HEADER ==================== */
 nav {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -175,13 +167,11 @@ nav {
   gap: 12px;
 }
 
-/* Center Navbar Logo: UNTITLED | (Orange Bar Close to D) */
 .nav-brand-logo {
   display: inline-flex;
   align-items: center;
   gap: 3px;
   padding: 4px;
-  font-family: 'Skia', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
   transition: opacity 0.25s ease;
 }
 
@@ -207,6 +197,50 @@ nav {
   flex-shrink: 0;
 }
 
+/* ==================== LIVE FIREBASE RUNNING OFFER TICKER (BELOW LOGO) ==================== */
+.offer-marquee-bar {
+  background: var(--gucci-black);
+  color: var(--gucci-white);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+  border-bottom: 1px solid #222222;
+  position: relative;
+  z-index: 99;
+}
+
+.offer-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  animation: offerTickerScroll 24s linear infinite;
+}
+
+.offer-marquee-bar:hover .offer-marquee-track {
+  animation-play-state: paused;
+}
+
+.offer-marquee-item {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 0 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.offer-marquee-item .star-accent {
+  color: var(--brand-orange);
+  font-size: 12px;
+}
+
+@keyframes offerTickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 .hamburger {
   display: flex;
   flex-direction: column;
@@ -228,12 +262,12 @@ nav {
   transition: 0.3s;
 }
 
-.nav-search-btn {
+.nav-search-btn, .account-nav-btn {
   background: transparent;
   border: 1px solid var(--gucci-border);
   color: var(--gucci-black);
   border-radius: 2px;
-  padding: 7px 14px;
+  padding: 8px 14px;
   font-weight: 600;
   font-size: 11px;
   letter-spacing: 1px;
@@ -246,29 +280,7 @@ nav {
   transition: 0.25s;
 }
 
-.nav-search-btn:hover {
-  border-color: var(--gucci-black);
-}
-
-.account-nav-btn {
-  background: transparent;
-  border: 1px solid var(--gucci-border);
-  color: var(--gucci-black);
-  border-radius: 2px;
-  padding: 8px 14px;
-  font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  transition: 0.25s;
-}
-
-.account-nav-btn:hover {
+.nav-search-btn:hover, .account-nav-btn:hover {
   border-color: var(--gucci-black);
 }
 
@@ -304,9 +316,7 @@ nav {
   display: none;
 }
 
-.menu-backdrop.active {
-  display: block;
-}
+.menu-backdrop.active { display: block; }
 
 .menu-wrapper {
   position: fixed;
@@ -324,9 +334,7 @@ nav {
   color: var(--gucci-black);
 }
 
-.menu-wrapper.active {
-  left: 0;
-}
+.menu-wrapper.active { left: 0; }
 
 .menu-drawer-header {
   display: flex;
@@ -397,11 +405,9 @@ nav {
   letter-spacing: 0.8px;
 }
 
-.menu-wrapper .nav-links a:hover {
-  color: var(--brand-orange);
-}
+.menu-wrapper .nav-links a:hover { color: var(--brand-orange); }
 
-/* ==================== HERO SECTION: FULL LIGHT WHITE EDITORIAL ==================== */
+/* ==================== HERO SECTION ==================== */
 .hero {
   min-height: 540px;
   display: grid;
@@ -422,9 +428,7 @@ nav {
   text-transform: uppercase;
 }
 
-.hero .eyebrow {
-  color: var(--brand-orange);
-}
+.hero .eyebrow { color: var(--brand-orange); }
 
 .hero h1 {
   font-size: clamp(34px, 4.4vw, 56px);
@@ -460,7 +464,7 @@ nav {
   display: block;
 }
 
-/* Sharp Architectural Buttons */
+/* Buttons */
 .btn {
   display: inline-block;
   border-radius: 2px;
@@ -522,9 +526,7 @@ nav {
   transition: background 0.25s;
 }
 
-.google-btn:hover {
-  background: var(--gucci-charcoal);
-}
+.google-btn:hover { background: var(--gucci-charcoal); }
 
 /* Features Strip */
 .features {
@@ -548,7 +550,7 @@ nav {
   gap: 6px;
 }
 
-/* ==================== SHOP PERFUMES: GALLERY WHITE + #F7F7F7 CARDS ==================== */
+/* ==================== SHOP PERFUMES ==================== */
 .products-wrap {
   padding: 64px 4% 48px;
   text-align: center;
@@ -570,7 +572,6 @@ h2 {
   letter-spacing: 0.4px;
 }
 
-/* Live Search & Sort Filter Bar */
 .shop-controls-bar {
   max-width: 760px;
   margin: 0 auto 36px;
@@ -599,14 +600,8 @@ h2 {
   transition: border-color 0.25s;
 }
 
-.search-bar-wrap input::placeholder {
-  color: var(--gucci-gray);
-}
-
-.search-bar-wrap input:focus {
-  border-color: var(--gucci-black);
-  background: var(--gucci-white);
-}
+.search-bar-wrap input::placeholder { color: var(--gucci-gray); }
+.search-bar-wrap input:focus { border-color: var(--gucci-black); background: var(--gucci-white); }
 
 .search-bar-wrap .search-icon {
   position: absolute;
@@ -637,14 +632,9 @@ h2 {
   justify-content: center;
 }
 
-.search-bar-wrap .clear-search-btn:hover {
-  background: var(--gucci-black);
-  color: var(--gucci-white);
-}
+.search-bar-wrap .clear-search-btn:hover { background: var(--gucci-black); color: var(--gucci-white); }
 
-.sort-select-wrap {
-  min-width: 195px;
-}
+.sort-select-wrap { min-width: 195px; }
 
 .sort-select-wrap select {
   width: 100%;
@@ -661,10 +651,7 @@ h2 {
   transition: border-color 0.25s;
 }
 
-.sort-select-wrap select:focus,
-.sort-select-wrap select:hover {
-  border-color: var(--gucci-black);
-}
+.sort-select-wrap select:focus, .sort-select-wrap select:hover { border-color: var(--gucci-black); }
 
 .products {
   display: grid;
@@ -673,7 +660,6 @@ h2 {
   min-height: 220px;
 }
 
-/* Editorial Product Cards */
 .product {
   border: 1px solid var(--gucci-border);
   border-radius: 2px;
@@ -690,10 +676,7 @@ h2 {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
 }
 
-.product-clickable {
-  cursor: pointer;
-  text-align: left;
-}
+.product-clickable { cursor: pointer; text-align: left; }
 
 .visual {
   width: 100%;
@@ -717,9 +700,7 @@ h2 {
   transition: transform 0.4s ease;
 }
 
-.product:hover .visual img {
-  transform: scale(1.04);
-}
+.product:hover .visual img { transform: scale(1.04); }
 
 .mini {
   width: 72px;
@@ -737,10 +718,7 @@ h2 {
   padding: 4px;
 }
 
-.product-info-block {
-  text-align: left;
-  padding: 0 2px;
-}
+.product-info-block { text-align: left; padding: 0 2px; }
 
 .product h3 {
   font-size: 17px;
@@ -770,38 +748,12 @@ h2 {
   padding-top: 10px;
 }
 
-.size {
-  font-size: 12px;
-  color: var(--gucci-gray);
-  margin: 4px 0 0;
-}
+.size { font-size: 12px; color: var(--gucci-gray); margin: 4px 0 0; }
 
-/* Strikethrough MRP & % Off Badge */
-.price-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-
-.price-line {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.price {
-  font-weight: 600;
-  font-size: 18px;
-  color: var(--gucci-black);
-  margin: 0;
-}
-
-.mrp-cut {
-  font-size: 12px;
-  color: #9a9a9a;
-  text-decoration: line-through;
-}
+.price-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.price-line { display: flex; align-items: baseline; gap: 6px; }
+.price { font-weight: 600; font-size: 18px; color: var(--gucci-black); margin: 0; }
+.mrp-cut { font-size: 12px; color: #9a9a9a; text-decoration: line-through; }
 
 .discount-pill {
   background: var(--gucci-surface);
@@ -814,23 +766,9 @@ h2 {
   letter-spacing: 0.5px;
 }
 
-.stock-tag {
-  font-weight: 600;
-  font-size: 11px;
-  margin-top: 4px;
-  display: block;
-}
-
-.stock-low {
-  color: var(--brand-orange);
-}
-
-.stock-out-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
-}
+.stock-tag { font-weight: 600; font-size: 11px; margin-top: 4px; display: block; }
+.stock-low { color: var(--brand-orange); }
+.stock-out-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 
 .stock-out-badge {
   display: block;
@@ -864,32 +802,12 @@ h2 {
   transition: 0.2s;
 }
 
-.notify-stock-btn:hover {
-  background: var(--gucci-black);
-  color: var(--gucci-white);
-}
+.notify-stock-btn:hover { background: var(--gucci-black); color: var(--gucci-white); }
+.view-details-hint { font-size: 11px; color: var(--gucci-gray); margin-top: 4px; display: inline-block; }
+.card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.product .btn { font-size: 11px; padding: 11px; width: 100%; }
 
-.view-details-hint {
-  font-size: 11px;
-  color: var(--gucci-gray);
-  margin-top: 4px;
-  display: inline-block;
-}
-
-.card-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.product .btn {
-  font-size: 11px;
-  padding: 11px;
-  width: 100%;
-}
-
-/* ==================== DISCOVERY BOX: CLEAN GALLERY SURFACE BLOCK ==================== */
+/* ==================== DISCOVERY BOX ==================== */
 .discovery {
   margin: 15px 4% 64px;
   border: 1px solid var(--gucci-border);
@@ -911,17 +829,10 @@ h2 {
   justify-content: center;
 }
 
-.discovery h2 {
-  color: var(--gucci-black);
-}
+.discovery h2 { color: var(--gucci-black); }
+.discovery p { font-size: 14px; line-height: 1.8; color: var(--gucci-gray); }
 
-.discovery p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--gucci-gray);
-}
-
-/* ==================== BRAND STORY (ABOUT): CLEAN WHITE & BLACK TYPOGRAPHY ==================== */
+/* ==================== BRAND STORY ==================== */
 .about {
   text-align: center;
   background: var(--gucci-white);
@@ -930,20 +841,10 @@ h2 {
   border-top: 1px solid var(--gucci-border);
 }
 
-.about h2 {
-  color: var(--gucci-black);
-  font-size: 36px;
-}
+.about h2 { color: var(--gucci-black); font-size: 36px; }
+.about p { font-size: 15px; line-height: 1.85; color: var(--gucci-gray); max-width: 720px; margin: 16px auto 0; }
 
-.about p {
-  font-size: 15px;
-  line-height: 1.85;
-  color: var(--gucci-gray);
-  max-width: 720px;
-  margin: 16px auto 0;
-}
-
-/* ==================== FOOTER: CLEAN WHITE WITH MINIMAL DETAILS ==================== */
+/* ==================== FOOTER ==================== */
 footer {
   padding: 48px 6% 36px;
   background: var(--gucci-white);
@@ -965,10 +866,7 @@ footer h3 {
   margin-top: 0;
 }
 
-footer p {
-  color: var(--gucci-gray);
-}
-
+footer p { color: var(--gucci-gray); }
 footer a { display: block; color: var(--gucci-gray); transition: color 0.2s; }
 footer a:hover { color: var(--gucci-black); }
 
@@ -982,18 +880,10 @@ footer a:hover { color: var(--gucci-black); }
   border-top: 1px solid var(--gucci-border);
 }
 
-.legal a {
-  color: var(--gucci-black);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
+.legal a { color: var(--gucci-black); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.legal a:hover { color: var(--brand-orange); }
 
-.legal a:hover {
-  color: var(--brand-orange);
-}
-
-/* ==================== CHECKOUT & CUSTOM MODALS (CRISP WHITE & BLACK) ==================== */
+/* ==================== CHECKOUT & MODALS ==================== */
 .checkout-overlay {
   position: fixed;
   inset: 0;
@@ -1007,9 +897,7 @@ footer a:hover { color: var(--gucci-black); }
   padding: 30px 15px;
 }
 
-.checkout-overlay.open {
-  display: flex;
-}
+.checkout-overlay.open { display: flex; }
 
 .checkout-container {
   background: var(--gucci-white);
@@ -1032,11 +920,7 @@ footer a:hover { color: var(--gucci-black); }
   margin-bottom: 22px;
 }
 
-.checkout-header h2 {
-  font-size: 22px;
-  margin: 0;
-  color: var(--gucci-black);
-}
+.checkout-header h2 { font-size: 22px; margin: 0; color: var(--gucci-black); }
 
 .close-checkout {
   background: var(--gucci-white);
@@ -1049,13 +933,8 @@ footer a:hover { color: var(--gucci-black); }
   cursor: pointer;
 }
 
-.close-checkout:hover {
-  background: var(--gucci-black);
-  color: var(--gucci-white);
-  border-color: var(--gucci-black);
-}
+.close-checkout:hover { background: var(--gucci-black); color: var(--gucci-white); border-color: var(--gucci-black); }
 
-/* Checkout Login Gate */
 .checkout-login-gate {
   text-align: center;
   padding: 36px 20px;
@@ -1066,26 +945,10 @@ footer a:hover { color: var(--gucci-black); }
   margin: 10px auto;
 }
 
-.checkout-login-gate h3 {
-  font-size: 22px;
-  color: var(--gucci-black);
-  margin: 0 0 10px;
-}
+.checkout-login-gate h3 { font-size: 22px; color: var(--gucci-black); margin: 0 0 10px; }
+.checkout-login-gate p { font-size: 14px; line-height: 1.6; color: var(--gucci-gray); margin: 0 0 22px; }
 
-.checkout-login-gate p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--gucci-gray);
-  margin: 0 0 22px;
-}
-
-/* Product Detail Quick View Modal */
-.product-detail-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 26px;
-  align-items: center;
-}
+.product-detail-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; align-items: center; }
 
 .detail-img-box {
   width: 100%;
@@ -1099,22 +962,9 @@ footer a:hover { color: var(--gucci-black); }
   justify-content: center;
 }
 
-.detail-img-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 14px;
-}
-
-.detail-info-col {
-  text-align: left;
-}
-
-.detail-title {
-  font-size: 28px;
-  color: var(--gucci-black);
-  margin: 4px 0 8px;
-}
+.detail-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+.detail-info-col { text-align: left; }
+.detail-title { font-size: 28px; color: var(--gucci-black); margin: 4px 0 8px; }
 
 .detail-price-row {
   display: flex;
@@ -1126,11 +976,7 @@ footer a:hover { color: var(--gucci-black); }
   border-bottom: 1px solid var(--gucci-border);
 }
 
-.detail-price {
-  font-weight: 600;
-  font-size: 24px;
-  color: var(--gucci-black);
-}
+.detail-price { font-weight: 600; font-size: 24px; color: var(--gucci-black); }
 
 .detail-size-badge {
   background: var(--gucci-surface);
@@ -1143,12 +989,7 @@ footer a:hover { color: var(--gucci-black); }
   letter-spacing: 0.8px;
 }
 
-.detail-desc {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--gucci-black);
-  margin-bottom: 16px;
-}
+.detail-desc { font-size: 14px; line-height: 1.7; color: var(--gucci-black); margin-bottom: 16px; }
 
 .detail-disclaimer-box {
   background: var(--gucci-surface);
@@ -1161,18 +1002,9 @@ footer a:hover { color: var(--gucci-black); }
   margin-bottom: 18px;
 }
 
-.detail-disclaimer-box strong {
-  color: var(--gucci-black);
-  display: block;
-  margin-bottom: 4px;
-  font-size: 12px;
-}
+.detail-disclaimer-box strong { color: var(--gucci-black); display: block; margin-bottom: 4px; font-size: 12px; }
 
-.checkout-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 28px;
-}
+.checkout-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
 
 .checkout-section h3 {
   font-weight: 600;
@@ -1185,10 +1017,7 @@ footer a:hover { color: var(--gucci-black); }
   padding-bottom: 8px;
 }
 
-.form-group {
-  margin-bottom: 12px;
-  text-align: left;
-}
+.form-group { margin-bottom: 12px; text-align: left; }
 
 .form-group label {
   display: block;
@@ -1199,9 +1028,7 @@ footer a:hover { color: var(--gucci-black); }
   margin-bottom: 5px;
 }
 
-.form-group input,
-.form-group textarea,
-.form-group select {
+.form-group input, .form-group textarea, .form-group select {
   width: 100%;
   background: var(--gucci-white);
   border: 1px solid var(--gucci-border);
@@ -1212,35 +1039,11 @@ footer a:hover { color: var(--gucci-black); }
   outline: none;
 }
 
-.form-group input[readonly] {
-  background: var(--gucci-surface);
-  color: var(--gucci-gray);
-  cursor: not-allowed;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--gucci-black);
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.pincode-status-msg {
-  font-size: 12px;
-  line-height: 1.4;
-  margin-top: 6px;
-  min-height: 16px;
-}
-
-.cart-items-list {
-  max-height: 220px;
-  overflow-y: auto;
-  margin-bottom: 14px;
-}
+.form-group input[readonly] { background: var(--gucci-surface); color: var(--gucci-gray); cursor: not-allowed; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--gucci-black); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pincode-status-msg { font-size: 12px; line-height: 1.4; margin-top: 6px; min-height: 16px; }
+.cart-items-list { max-height: 220px; overflow-y: auto; margin-bottom: 14px; }
 
 .cart-item {
   display: flex;
@@ -1254,22 +1057,9 @@ footer a:hover { color: var(--gucci-black); }
   font-size: 13px;
 }
 
-.cart-item-info strong {
-  display: block;
-  color: var(--gucci-black);
-  font-size: 14px;
-}
-
-.cart-item-info span {
-  color: var(--gucci-gray);
-  font-size: 12px;
-}
-
-.qty-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.cart-item-info strong { display: block; color: var(--gucci-black); font-size: 14px; }
+.cart-item-info span { color: var(--gucci-gray); font-size: 12px; }
+.qty-controls { display: flex; align-items: center; gap: 8px; }
 
 .qty-btn {
   background: var(--gucci-white);
@@ -1282,12 +1072,8 @@ footer a:hover { color: var(--gucci-black); }
   font-weight: bold;
 }
 
-.qty-btn:hover {
-  background: var(--gucci-black);
-  color: var(--gucci-white);
-}
+.qty-btn:hover { background: var(--gucci-black); color: var(--gucci-white); }
 
-/* Coupon & Savings Summary Styles */
 .coupon-box {
   background: var(--gucci-surface);
   border: 1px solid var(--gucci-border);
@@ -1296,11 +1082,7 @@ footer a:hover { color: var(--gucci-black); }
   margin-bottom: 14px;
 }
 
-.coupon-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
+.coupon-row { display: flex; gap: 8px; align-items: center; }
 
 .coupon-row input {
   flex: 1;
@@ -1316,9 +1098,7 @@ footer a:hover { color: var(--gucci-black); }
   outline: none;
 }
 
-.coupon-row input:focus {
-  border-color: var(--gucci-black);
-}
+.coupon-row input:focus { border-color: var(--gucci-black); }
 
 .coupon-apply-btn {
   background: var(--gucci-black);
@@ -1334,14 +1114,8 @@ footer a:hover { color: var(--gucci-black); }
   white-space: nowrap;
 }
 
-.coupon-apply-btn:hover:not(:disabled) {
-  background: var(--gucci-charcoal);
-}
-
-.coupon-apply-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+.coupon-apply-btn:hover:not(:disabled) { background: var(--gucci-charcoal); }
+.coupon-apply-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .coupon-remove-btn {
   background: var(--gucci-white);
@@ -1355,12 +1129,7 @@ footer a:hover { color: var(--gucci-black); }
   white-space: nowrap;
 }
 
-.coupon-status-msg {
-  font-size: 11px;
-  line-height: 1.4;
-  margin-top: 7px;
-  min-height: 14px;
-}
+.coupon-status-msg { font-size: 11px; line-height: 1.4; margin-top: 7px; min-height: 14px; }
 
 .summary-box {
   background: var(--gucci-surface);
@@ -1370,12 +1139,7 @@ footer a:hover { color: var(--gucci-black); }
   font-size: 13px;
 }
 
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  color: var(--gucci-gray);
-}
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--gucci-gray); }
 
 .summary-row.savings-highlight {
   background: var(--gucci-white);
@@ -1396,13 +1160,7 @@ footer a:hover { color: var(--gucci-black); }
   color: var(--gucci-black);
 }
 
-.payment-options {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 14px 0;
-  font-size: 13px;
-}
+.payment-options { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; font-size: 13px; }
 
 .payment-option {
   display: flex;
@@ -1415,7 +1173,6 @@ footer a:hover { color: var(--gucci-black); }
   cursor: pointer;
 }
 
-/* Custom Order Confirmation Modal */
 .confirm-modal-box {
   background: var(--gucci-white);
   color: var(--gucci-black);
@@ -1453,7 +1210,6 @@ footer a:hover { color: var(--gucci-black); }
   color: var(--gucci-black);
 }
 
-/* My Orders History Cards */
 .order-history-card {
   background: var(--gucci-surface);
   border: 1px solid var(--gucci-border);
@@ -1487,7 +1243,6 @@ footer a:hover { color: var(--gucci-black); }
   font-weight: 600;
 }
 
-/* Policy Modal Content */
 .policy-body {
   font-size: 14px;
   line-height: 1.75;
@@ -1498,11 +1253,7 @@ footer a:hover { color: var(--gucci-black); }
   padding-right: 6px;
 }
 
-.policy-body h4 {
-  color: var(--gucci-black);
-  margin: 16px 0 6px;
-  font-size: 15px;
-}
+.policy-body h4 { color: var(--gucci-black); margin: 16px 0 6px; font-size: 15px; }
 
 .toast {
   position: fixed;
@@ -1532,10 +1283,7 @@ footer a:hover { color: var(--gucci-black); }
 }
 
 @media(max-width: 520px) {
-  nav {
-    padding: 14px 4%;
-    grid-template-columns: 1fr auto 1fr;
-  }
+  nav { padding: 14px 4%; grid-template-columns: 1fr auto 1fr; }
   .nav-left { gap: 10px; }
   .nav-brand-logo { gap: 2px; }
   .nav-brand-bar { width: 3px; height: 20px; }
@@ -1560,7 +1308,7 @@ footer a:hover { color: var(--gucci-black); }
 
 <body>
 
-<!-- ==================== UNTITLED INTRO PRELOADER OVERLAY (RIGHT BAR -> LEFT TEXT) ==================== -->
+<!-- ==================== UNTITLED INTRO PRELOADER OVERLAY ==================== -->
 <div id="untitled-intro-overlay">
   <div class="untitled-logo-wrapper">
     <div class="untitled-text-mask">
@@ -1580,10 +1328,9 @@ footer a:hover { color: var(--gucci-black); }
     }
   });
 </script>
-<!-- ==================== END INTRO PRELOADER OVERLAY ==================== -->
 
+<!-- ==================== STICKY HEADER ==================== -->
 <nav>
-  <!-- 1. Left: 3-Line Hamburger Button & Search Button -->
   <div class="nav-left">
     <button class="hamburger" id="menu-btn" aria-label="Open Menu">
       <span></span>
@@ -1599,7 +1346,6 @@ footer a:hover { color: var(--gucci-black); }
     </button>
   </div>
 
-  <!-- 2. Center: Black UNTITLED + Right Orange Vertical Bar -->
   <div class="nav-center">
     <a href="#" class="nav-brand-logo" aria-label="UNTITLED Perfumes">
       <span class="nav-brand-text">UNTITLED</span>
@@ -1607,7 +1353,6 @@ footer a:hover { color: var(--gucci-black); }
     </a>
   </div>
 
-  <!-- 3. Right: My Orders / Account + Sleek Monochromatic Bag Button -->
   <div class="nav-right">
     <button class="account-nav-btn" id="navAccountBtn" onclick="openMyOrdersModal()">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1626,6 +1371,18 @@ footer a:hover { color: var(--gucci-black); }
     </button>
   </div>
 </nav>
+
+<!-- ==================== LIVE FIREBASE RUNNING OFFER BAR (BELOW LOGO) ==================== -->
+<div class="offer-marquee-bar" id="offerBannerBar">
+  <div class="offer-marquee-track" id="offerBannerTrack">
+    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
+  </div>
+</div>
 
 <!-- Backdrop Overlay -->
 <div class="menu-backdrop" id="menu-backdrop" onclick="closeMobileMenu()"></div>
@@ -1673,7 +1430,7 @@ footer a:hover { color: var(--gucci-black); }
   </ul>
 </div>
 
-<!-- Hero Section: Full Crisp White Editorial -->
+<!-- Hero Section -->
 <header class="hero">
   <div>
     <div class="eyebrow">U N T I T L E D</div>
@@ -1701,17 +1458,16 @@ footer a:hover { color: var(--gucci-black); }
   <span>✧ Signature Fragrances</span>
   <span>✧ Premium Presentation</span>
   <span>✧ Free Prepaid Shipping</span>
-  <span>✧ India Based Brand</span>
+  <span>✧ Long-Lasting Sillage</span>
 </div>
 
-<!-- Shop Perfumes: Pure White Gallery + #F7F7F7 Product Frames -->
+<!-- Shop Perfumes -->
 <section class="products-wrap" id="shop">
   <h2>Our Signature Collection</h2>
   <div class="sub">
     Click on any fragrance to view notes, details & disclaimer.
   </div>
 
-  <!-- Live Search & Price Sort Controls -->
   <div class="shop-controls-bar">
     <div class="search-bar-wrap">
       <span class="search-icon">
@@ -1738,13 +1494,12 @@ footer a:hover { color: var(--gucci-black); }
     </div>
   </div>
 
-  <!-- Live Firestore Products Container -->
   <div class="products" id="productsGrid">
     <p class="sub" style="grid-column: 1 / -1; padding: 35px 10px;">Loading fragrances...</p>
   </div>
 </section>
 
-<!-- Discovery Box: Light Surface Editorial Block -->
+<!-- Discovery Box -->
 <section class="discovery" id="discovery">
   <div class="symbol" id="discoveryVisualBox">✦ ✦ ✦</div>
   <div>
@@ -1769,7 +1524,7 @@ footer a:hover { color: var(--gucci-black); }
   </div>
 </section>
 
-<!-- Brand Story: Clean White Background with Black Typography -->
+<!-- Brand Story -->
 <section class="about" id="about">
   <div class="eyebrow" style="color:var(--gucci-gray); margin-bottom:10px;">BRAND STORY</div>
   <h2>About UNTITLED</h2>
@@ -1780,7 +1535,7 @@ footer a:hover { color: var(--gucci-black); }
   </p>
 </section>
 
-<!-- Footer: Crisp White with Minimal Black Details -->
+<!-- Footer -->
 <footer id="contact">
   <div>
     <h3>UNTITLED PERFUMES</h3>
@@ -1852,7 +1607,7 @@ footer a:hover { color: var(--gucci-black); }
   </div>
 </div>
 
-<!-- ==================== CHECKOUT PAGE MODAL (GOOGLE SIGN-IN REQUIRED) ==================== -->
+<!-- ==================== CHECKOUT PAGE MODAL ==================== -->
 <div class="checkout-overlay" id="checkoutOverlay">
   <div class="checkout-container">
     <div class="checkout-header">
@@ -1860,7 +1615,6 @@ footer a:hover { color: var(--gucci-black); }
       <button class="close-checkout" onclick="closeCheckout()" title="Close">✕</button>
     </div>
 
-    <!-- Step 0: Mandatory Google Sign-In Gate -->
     <div id="checkoutLoginGate" class="checkout-login-gate" style="display:none;">
       <div class="eyebrow" style="margin-bottom:8px;">VERIFIED CHECKOUT</div>
       <h3>Sign in with Google to Order</h3>
@@ -1872,7 +1626,6 @@ footer a:hover { color: var(--gucci-black); }
       </button>
     </div>
 
-    <!-- Empty Bag Message -->
     <div id="emptyCartMsg" style="text-align:center; padding:40px 10px; display:none;">
       <p style="font-size:15px; color:var(--gucci-gray); margin-bottom:20px;">
         Your shopping bag is currently empty.
@@ -1880,9 +1633,7 @@ footer a:hover { color: var(--gucci-black); }
       <button class="btn" onclick="closeCheckout()">Continue Shopping</button>
     </div>
 
-    <!-- Main Checkout Form (Shown Only After Google Sign-In) -->
     <form id="checkoutForm" class="checkout-grid" onsubmit="handlePlaceOrder(event)" style="display:none;">
-      <!-- Left: Shipping Details -->
       <div class="checkout-section">
         <h3>1. Delivery Address</h3>
 
@@ -1937,12 +1688,10 @@ footer a:hover { color: var(--gucci-black); }
         </div>
       </div>
 
-      <!-- Right: Order Summary + Coupon + Savings Breakdown -->
       <div class="checkout-section">
         <h3>3. Order Summary</h3>
         <div class="cart-items-list" id="checkoutItemsList"></div>
 
-        <!-- Coupon Code Box -->
         <div class="coupon-box">
           <div class="coupon-row">
             <input type="text" id="couponCodeInput" placeholder="Enter promo code (e.g. NOX50)" autocomplete="off">
@@ -2000,7 +1749,7 @@ footer a:hover { color: var(--gucci-black); }
   </div>
 </div>
 
-<!-- ==================== MY ORDERS HISTORY MODAL (GOOGLE LOGIN) ==================== -->
+<!-- ==================== MY ORDERS HISTORY MODAL ==================== -->
 <div class="checkout-overlay" id="myOrdersOverlay">
   <div class="checkout-container" style="max-width: 720px;">
     <div class="checkout-header">
@@ -2008,7 +1757,6 @@ footer a:hover { color: var(--gucci-black); }
       <button class="close-checkout" onclick="closeMyOrdersModal()" title="Close">✕</button>
     </div>
 
-    <!-- State 1: Not Logged In -->
     <div id="ordersLoggedOutView" style="text-align:center; padding:30px 15px;">
       <p style="font-size:15px; line-height:1.6; color:var(--gucci-black); margin-bottom:8px;">
         Sign in with the Google account you used during checkout to view your complete order history.
@@ -2021,7 +1769,6 @@ footer a:hover { color: var(--gucci-black); }
       </button>
     </div>
 
-    <!-- State 2: Logged In -->
     <div id="ordersLoggedInView" style="display:none;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--gucci-surface); border:1px solid var(--gucci-border); padding:12px 16px; border-radius:2px; margin-bottom:20px; font-size:13px;">
         <div>
@@ -3166,7 +2913,7 @@ const POLICIES = {
       <h4>4. Intellectual Property</h4>
       <p>All brand names, logos, fragrance names, formulations, and visual assets belong exclusively to UNTITLED Perfumes. Unauthorized reproduction or commercial use is strictly prohibited.</p>
       <h4>5. Governing Law & Jurisdiction</h4>
-      <p>These terms and conditions are governed by the laws of India. Any disputes arising out of transactions on theuntitled.in shall be subject to the exclusive jurisdiction of the courts in <strong>Satna, Madhya Pradesh, India</strong>.</p>
+      <p>These terms and conditions are governed by applicable local laws. Any disputes arising out of transactions on theuntitled.in shall be subject to the exclusive jurisdiction of the courts in <strong>Satna, Madhya Pradesh</strong>.</p>
     `
   },
   privacy: {
@@ -3189,7 +2936,7 @@ const POLICIES = {
     title: "Shipping Policy",
     html: `
       <h4>1. Shipping & COD Charges</h4>
-      <p>We offer <strong>FREE shipping</strong> on all prepaid orders across serviceable pin codes in India. For Cash on Delivery (COD) orders, a nominal <strong>₹50 COD handling charge</strong> applies.</p>
+      <p>We offer <strong>FREE shipping</strong> on all prepaid orders across serviceable pin codes. For Cash on Delivery (COD) orders, a nominal <strong>₹50 COD handling charge</strong> applies.</p>
       <h4>2. Order Processing & Dispatch</h4>
       <p>Orders are typically processed and dispatched within <strong>1 to 2 business days</strong> (excluding Sundays and public holidays). Cash on Delivery (COD) orders may require quick phone/WhatsApp verification before dispatch.</p>
       <h4>3. Delivery Timeline</h4>
@@ -3236,7 +2983,7 @@ function closePolicyModal() {
 updateCartBadge();
 </script>
 
-<!-- ==================== FIREBASE PRODUCTS, COUPONS, DISCOVERY BOX SYNC, STOCK ALERTS & GOOGLE AUTH ==================== -->
+<!-- ==================== FIREBASE PRODUCTS, OFFER BANNER, COUPONS, DISCOVERY BOX, STOCK ALERTS & AUTH ==================== -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, increment, serverTimestamp, query, where, getDocs, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -3250,6 +2997,32 @@ function element(tag, className, value) {
   if (className) el.className = className;
   if (value !== undefined) el.textContent = String(value);
   return el;
+}
+
+/* ==================== LIVE RUNNING OFFER BANNER UPDATER ==================== */
+function renderOfferBanner(text, active = true) {
+  const bar = document.getElementById('offerBannerBar');
+  const track = document.getElementById('offerBannerTrack');
+  if (!bar || !track) return;
+
+  if (active === false || !String(text || '').trim()) {
+    bar.style.display = 'none';
+    return;
+  }
+
+  bar.style.display = 'block';
+  const cleanText = String(text).trim();
+  track.replaceChildren();
+
+  for (let i = 0; i < 8; i++) {
+    const item = document.createElement('span');
+    item.className = 'offer-marquee-item';
+    const star = document.createElement('span');
+    star.className = 'star-accent';
+    star.textContent = '✦';
+    item.append(star, ' ' + cleanText);
+    track.append(item);
+  }
 }
 
 /* ==================== LIVE DISCOVERY BOX BANNER UPDATER ==================== */
@@ -3338,7 +3111,7 @@ function updateDiscoverySection(d) {
       size: dSize,
       stock: stock,
       imageUrl: d.imageUrl || '',
-      description: d.description || 'Includes five 8 ml travel atomizers of our signature collection: OUD MAJESTY, NIGHT OUT, SOULMATE, DICTATOR, and VIBE.',
+      description: d.description || 'Includes five 8 ml travel atomizers of our signature collection.',
       notes: d.notes || 'All 5 Signature Eau De Parfum Vials • Over 500+ total sprays',
       disclaimer: d.disclaimer || '',
       available: available
@@ -3462,7 +3235,6 @@ function drawProducts(products) {
     grid.append(card);
   });
 
-  // Re-apply active sort and search filter after live Firestore sync
   const sortSelect = document.getElementById('priceSortSelect');
   if (sortSelect && sortSelect.value !== 'default') {
     window.sortProductsByPrice(sortSelect.value);
@@ -3479,6 +3251,22 @@ try {
   const db = getFirestore(app);
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
+
+  // Live Listener for Offer Banner (Firestore: settings/offer_banner)
+  onSnapshot(doc(db, 'settings', 'offer_banner'), (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      renderOfferBanner(
+        data.text || 'UPTO 50% OFF ON FIRST ORDER',
+        data.active !== false
+      );
+    } else {
+      renderOfferBanner('UPTO 50% OFF ON FIRST ORDER', true);
+    }
+  }, (err) => {
+    console.warn('Offer banner listener using default:', err);
+    renderOfferBanner('UPTO 50% OFF ON FIRST ORDER', true);
+  });
 
   // Fetch Coupon Document from Firestore coupons/{CODE}
   window.fetchCouponFromFirestore = async function(code) {
@@ -3688,7 +3476,6 @@ try {
     }
   };
 
-  // Google Sign-In & Sign-Out Handlers
   window.signInWithGoogle = async function() {
     try {
       await signInWithPopup(auth, googleProvider);
@@ -3708,7 +3495,6 @@ try {
     }
   };
 
-  // Auth State Observer
   onAuthStateChanged(auth, user => {
     window.currentNoxUser = user || null;
 
