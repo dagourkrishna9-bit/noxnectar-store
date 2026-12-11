@@ -169,7 +169,7 @@ nav {
   display:grid;
   grid-template-columns: 1fr auto 1fr;
   align-items:center;
-  padding:10px 6%;
+  padding:16px 6%;
   background:#090608;
   border-bottom:1px solid #29151c;
   position:sticky;
@@ -197,11 +197,35 @@ nav {
   gap:8px;
 }
 
-nav img {
-  width:210px;
-  height:92px;
-  object-fit:contain;
-  mix-blend-mode: lighten;
+/* ==================== CENTER NAVBAR UNTITLED LOGO ==================== */
+.nav-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  transition: opacity 0.25s ease;
+}
+
+.nav-brand-logo:hover {
+  opacity: 0.88;
+}
+
+.nav-brand-bar {
+  width: 3.5px;
+  height: 26px;
+  background-color: #e59824;
+  border-radius: 3px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nav-brand-text {
+  color: #f7e9d5;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1;
 }
 
 .hamburger {
@@ -1380,12 +1404,19 @@ footer a:hover { color:var(--gold); }
 
 @media(max-width:520px) {
   nav {
-    padding: 8px 4%;
+    padding: 12px 4%;
     grid-template-columns: 1fr auto 1fr;
   }
-  nav img {
-    width: 145px;
-    height: 66px;
+  .nav-brand-logo {
+    gap: 7px;
+  }
+  .nav-brand-bar {
+    width: 3px;
+    height: 20px;
+  }
+  .nav-brand-text {
+    font-size: 16px;
+    letter-spacing: 0.18em;
   }
   .nav-search-btn {
     padding: 6px 10px;
@@ -1463,10 +1494,11 @@ footer a:hover { color:var(--gold); }
     </button>
   </div>
 
-  <!-- 2. Center: Brand Logo -->
+  <!-- 2. Center: UNTITLED Bar Brand Logo -->
   <div class="nav-center">
-    <a href="#">
-      <img src="WhatsApp Image 2026-12-01 at 11.18.34 PM.jpeg" alt="UNTITLED Perfumes">
+    <a href="#" class="nav-brand-logo" aria-label="UNTITLED Perfumes">
+      <span class="nav-brand-bar"></span>
+      <span class="nav-brand-text">UNTITLED</span>
     </a>
   </div>
 
