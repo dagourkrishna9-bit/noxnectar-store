@@ -407,13 +407,14 @@ nav {
 
 .menu-wrapper .nav-links a:hover { color: var(--brand-orange); }
 
-/* ==================== HERO SECTION ==================== */
+ /* ==================== HERO SECTION ==================== */
 .hero {
-  min-height: 540px;
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 42px;
+  text-align: center;
   padding: 64px 7%;
   background: var(--gucci-white);
   color: var(--gucci-black);
@@ -442,27 +443,10 @@ nav {
   font-size: 15px;
   line-height: 1.7;
   color: var(--gucci-gray);
-  margin-bottom: 30px;
+  margin: 0 auto 30px;
   max-width: 470px;
 }
 
-.hero-video-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.hero-video-box {
-  width: 100%;
-  max-width: 580px;
-  aspect-ratio: 4 / 3;
-  border-radius: 2px;
-  object-fit: cover;
-  border: 1px solid var(--gucci-border);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.10);
-  display: block;
-}
 
 /* Buttons */
 .btn {
@@ -1441,8 +1425,13 @@ footer a:hover { color: var(--gucci-black); }
     </p>
     <a class="btn" href="#shop">Explore Collection →</a>
   </div>
+  <div class="hero-media-wrapper">
+    <img 
+      class="hero-media-box" 
+      src="YAHAN_APNA_CLOUDINARY_PHOTO_LINK_PASTE_KAREIN" 
+      alt="UNTITLED Perfumes Editorial">
+  </div>
 </header>
-
 
 <div class="features">
   <span>✧ Signature Fragrances</span>
