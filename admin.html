@@ -332,10 +332,10 @@
 
     <section id="loginPanel" class="panel">
       <h2>Administrator Access</h2>
-      <p class="muted">Store management portal. Customers do not require sign-in.</p>
+      <p class="muted">Authorized staff &amp; admin portal. Customers do not require sign-in.</p>
       <form id="loginForm">
-        <label>Admin Email
-          <input id="email" type="email" value="admin@theuntitled.in" required autocomplete="username">
+        <label>Admin / Staff Email
+          <input id="email" type="email" placeholder="admin@theuntitled.in" required autocomplete="username">
         </label>
         <label>Password
           <input id="password" type="password" required autocomplete="current-password">
@@ -347,7 +347,10 @@
     <section id="dashboard" class="hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px">
         <h2 style="margin:0">Catalog &amp; Promotions</h2>
-        <button id="logout" type="button" class="secondary" style="margin:0">Sign Out</button>
+        <div style="display:flex;align-items:center;gap:16px">
+          <span id="loggedUser" class="muted"></span>
+          <button id="logout" type="button" class="secondary" style="margin:0">Sign Out</button>
+        </div>
       </div>
 
       <div class="panel">
@@ -366,7 +369,7 @@
             <label class="checkbox-label"><input id="inStock" type="checkbox" checked> Available for Order</label>
           </div>
           <button id="save" type="submit">Save Fragrance</button>
-          <button id="reset" type="button" class="secondary">Clear / Add New</button>
+          <button id="clearProductBtn" type="button" class="secondary">Clear / Add New</button>
         </form>
       </div>
 
@@ -406,7 +409,7 @@
             </label>
           </div>
           <button id="saveCoupon" type="submit">Save Promo Code</button>
-          <button id="resetCoupon" type="button" class="secondary">Clear Form</button>
+          <button id="clearCouponBtn" type="button" class="secondary">Clear Form</button>
         </form>
 
         <div style="overflow-x:auto">
@@ -483,6 +486,7 @@
             return;
           }
           admin = true;
+          $('loggedUser').textContent = user.email;
           $('loginPanel').classList.add('hidden');
           $('dashboard').classList.remove('hidden');
           notify('Authenticated — UNTITLED Admin');
@@ -514,8 +518,8 @@
       });
 
       $('logout').addEventListener('click', () => signOut(auth));
-      $('reset').addEventListener('click', resetProductForm);
-      $('resetCoupon').addEventListener('click', resetCouponForm);
+      $('clearProductBtn').addEventListener('click', clearProductForm);
+      $('clearCouponBtn').addEventListener('click', clearCouponForm);
 
       $('productForm').addEventListener('submit', async e => {
         e.preventDefault();
@@ -543,8 +547,8 @@
           } else {
             await addDoc(collection(db, 'products'), data);
           }
-          notify('Fragrance saved.');
-          resetProductForm();
+          notify('Fragrance saved successfully.');
+          clearProductForm();
         } catch (err) {
           notify('Save failed: ' + err.message);
         } finally {
@@ -588,7 +592,7 @@
           }, { merge: true });
 
           notify(`Promo code ${code} saved.`);
-          resetCouponForm();
+          clearCouponForm();
         } catch (err) {
           notify('Coupon save failed: ' + err.message);
         } finally {
@@ -597,8 +601,8 @@
       });
     }
 
-    function resetProductForm() {
-      $('productForm').reset();
+    function clearProductForm() {
+      HTMLFormElement.prototype.reset.call($('productForm'));
       $('size').value = '100 ml';
       $('stock').value = '25';
       $('visible').checked = true;
@@ -608,8 +612,8 @@
       $('save').textContent = 'Save Fragrance';
     }
 
-    function resetCouponForm() {
-      $('couponForm').reset();
+    function clearCouponForm() {
+      HTMLFormElement.prototype.reset.call($('couponForm'));
       $('cpMinOrder').value = '499';
       $('cpMaxDiscount').value = '0';
     }
