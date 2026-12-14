@@ -288,10 +288,10 @@ nav {
 
 .nav-search-btn, .account-nav-btn {
   background: transparent;
-  border: 1px solid var(--gucci-border);
+  border: none;
   color: var(--gucci-black);
   border-radius: 2px;
-  padding: 8px 12px;
+  padding: 8px;
   font-weight: 600;
   font-size: 11px;
   letter-spacing: 1px;
@@ -302,11 +302,12 @@ nav {
   justify-content: center;
   gap: 6px;
   white-space: nowrap;
-  transition: 0.25s;
+  transition: opacity 0.25s ease;
 }
 
 .nav-search-btn:hover, .account-nav-btn:hover {
-  border-color: var(--gucci-black);
+  opacity: 0.65;
+  border: none;
 }
 
 .cart-trigger {
@@ -1320,8 +1321,7 @@ footer a:hover { color: var(--gucci-black); }
   .nav-brand-bar { width: 3px; height: 20px; }
   .nav-brand-text { font-size: 16px; letter-spacing: 0.22em; margin-right: -0.22em; }
   .nav-brand-tm { font-size: 7px; margin-left: 1px; }
-  .nav-search-btn { padding: 7px 9px; }
-  .nav-search-btn span { display: none; }
+  .nav-search-btn { padding: 7px; }
   .cart-trigger { padding: 8px 11px; font-size: 10px; gap: 5px; }
   .shop-controls-bar { flex-direction: column; align-items: stretch; }
   .products { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1369,12 +1369,11 @@ footer a:hover { color: var(--gucci-black); }
       <span></span>
       <span></span>
     </button>
-    <button class="nav-search-btn" onclick="focusProductSearch()" aria-label="Search Products">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <button class="nav-search-btn" onclick="focusProductSearch()" aria-label="Search Products" title="Search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <span>Search</span>
     </button>
   </div>
 
@@ -2984,11 +2983,11 @@ const POLICIES = {
       <h4>3. Damaged, Leaking, or Wrong Product</h4>
       <p>A replacement or refund is eligible <strong>only</strong> if you receive a physically damaged, leaking, or wrong product. To claim this:</p>
       <p>• You must report the issue within <strong>48 hours of delivery</strong> via WhatsApp (+91 94249 22807) or email (the.untitled.369@gmail.com).<br>
-- A <strong>clear, uncut 360-degree unboxing video</strong> starting from showing the intact shipping label before opening the package is mandatory. Claims without a proper unboxing video will not be accepted.</p>
+• A <strong>clear, uncut 360-degree unboxing video</strong> starting from showing the intact shipping label before opening the package is mandatory. Claims without a proper unboxing video will not be accepted.</p>
       <h4>4. Refund Processing</h4>
       <p>Once your claim is verified and approved (within 24 to 48 hours):</p>
       <p>• <strong>Prepaid Orders:</strong> Approved refunds are credited back to the original payment method within <strong>5 to 7 business days</strong>.<br>
-- <strong>Cash on Delivery (COD) Orders:</strong> Approved refunds are transferred via UPI or bank transfer within <strong>5 to 7 business days</strong> after verifying your account details. Please note that the ₹50 COD handling fee is non-refundable unless the wrong or damaged item was shipped by us.</p>
+• <strong>Cash on Delivery (COD) Orders:</strong> Approved refunds are transferred via UPI or bank transfer within <strong>5 to 7 business days</strong> after verifying your account details. Please note that the ₹50 COD handling fee is non-refundable unless the wrong or damaged item was shipped by us.</p>
     `
   }
 };
@@ -3593,4 +3592,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </body>
 </html>
-```[cite: 3]
+```[cite: 3, 4]
