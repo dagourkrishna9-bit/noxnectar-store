@@ -260,11 +260,6 @@ nav {
   gap: 12px;
 }
 
-.offer-marquee-item .star-accent {
-  color: var(--brand-orange);
-  font-size: 12px;
-}
-
 @keyframes offerTickerScroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -296,7 +291,7 @@ nav {
   border: 1px solid var(--gucci-border);
   color: var(--gucci-black);
   border-radius: 2px;
-  padding: 8px 14px;
+  padding: 8px 12px;
   font-weight: 600;
   font-size: 11px;
   letter-spacing: 1px;
@@ -304,6 +299,7 @@ nav {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   white-space: nowrap;
   transition: 0.25s;
@@ -318,7 +314,7 @@ nav {
   color: var(--gucci-white);
   border: 1px solid var(--gucci-black);
   border-radius: 2px;
-  padding: 9px 16px;
+  padding: 9px 14px;
   font-weight: 600;
   font-size: 11px;
   letter-spacing: 1.2px;
@@ -326,6 +322,7 @@ nav {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
   white-space: nowrap;
   transition: 0.25s;
@@ -855,7 +852,9 @@ h2 {
 }
 
 .discovery .symbol {
-  font-size: 48px;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 4px;
   color: var(--brand-orange);
   display: flex;
   align-items: center;
@@ -1323,7 +1322,6 @@ footer a:hover { color: var(--gucci-black); }
   .nav-brand-tm { font-size: 7px; margin-left: 1px; }
   .nav-search-btn { padding: 7px 9px; }
   .nav-search-btn span { display: none; }
-  .account-nav-btn { display: none; }
   .cart-trigger { padding: 8px 11px; font-size: 10px; gap: 5px; }
   .shop-controls-bar { flex-direction: column; align-items: stretch; }
   .products { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1389,20 +1387,19 @@ footer a:hover { color: var(--gucci-black); }
   </div>
 
   <div class="nav-right">
-    <button class="account-nav-btn" id="navAccountBtn" onclick="openMyOrdersModal()">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button class="account-nav-btn" id="navAccountBtn" onclick="openMyOrdersModal()" aria-label="My Orders" title="My Orders">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
-      <span id="navAccountText">My Orders</span>
     </button>
-    <button class="cart-trigger" onclick="openCheckout()">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button class="cart-trigger" onclick="openCheckout()" aria-label="Shopping Bag" title="Shopping Bag">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <path d="M16 10a4 4 0 0 1-8 0"></path>
       </svg>
-      <span>Bag (<span id="cartCount">0</span>)</span>
+      <span id="cartCount">0</span>
     </button>
   </div>
 </nav>
@@ -1410,12 +1407,12 @@ footer a:hover { color: var(--gucci-black); }
 <!-- ==================== LIVE FIREBASE RUNNING OFFER BAR (BELOW LOGO) ==================== -->
 <div class="offer-marquee-bar" id="offerBannerBar">
   <div class="offer-marquee-track" id="offerBannerTrack">
-    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
-    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
-    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
-    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
-    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
-    <span class="offer-marquee-item"><span class="star-accent">✦</span> UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item">UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item">UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item">UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item">UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item">UPTO 50% OFF ON FIRST ORDER</span>
+    <span class="offer-marquee-item">UPTO 50% OFF ON FIRST ORDER</span>
   </div>
 </div>
 
@@ -1485,10 +1482,10 @@ footer a:hover { color: var(--gucci-black); }
 </header>
 
 <div class="features">
-  <span>✧ Curated Lifestyle</span>
-  <span>✧ Premium Presentation</span>
-  <span>✧ Free Prepaid Shipping</span>
-  <span>✧ Elevated Everyday</span>
+  <span>Curated Lifestyle</span>
+  <span>Premium Presentation</span>
+  <span>Free Prepaid Shipping</span>
+  <span>Elevated Everyday</span>
 </div>
 
 <!-- Shop Collection -->
@@ -1531,7 +1528,7 @@ footer a:hover { color: var(--gucci-black); }
 
 <!-- Discovery Box -->
 <section class="discovery" id="discovery">
-  <div class="symbol" id="discoveryVisualBox">✦ ✦ ✦</div>
+  <div class="symbol" id="discoveryVisualBox">5 × 8 ML</div>
   <div>
     <div class="eyebrow" style="color:var(--brand-orange);">DISCOVERY BOX</div>
     <h2 id="discoveryHeading">Try All 5 Editions</h2>
@@ -1603,7 +1600,7 @@ footer a:hover { color: var(--gucci-black); }
 <div class="checkout-overlay" id="productDetailOverlay">
   <div class="checkout-container" style="max-width: 780px;">
     <div class="checkout-header">
-      <h2>✦ Product Details</h2>
+      <h2>Product Details</h2>
       <button class="close-checkout" onclick="closeProductDetail()" title="Close">✕</button>
     </div>
     <div class="product-detail-grid" id="productDetailBody"></div>
@@ -1631,7 +1628,7 @@ footer a:hover { color: var(--gucci-black); }
         <input type="tel" id="notifyWhatsappPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit WhatsApp number">
       </div>
       <button type="submit" id="notifySubmitBtn" class="btn" style="width:100%; margin-top:8px;">
-        🔔 Notify Me on WhatsApp →
+        Notify Me on WhatsApp →
       </button>
     </form>
   </div>
@@ -1641,7 +1638,7 @@ footer a:hover { color: var(--gucci-black); }
 <div class="checkout-overlay" id="checkoutOverlay">
   <div class="checkout-container">
     <div class="checkout-header">
-      <h2>✦ UNTITLED Secure Checkout</h2>
+      <h2>UNTITLED Secure Checkout</h2>
       <button class="close-checkout" onclick="closeCheckout()" title="Close">✕</button>
     </div>
 
@@ -1783,7 +1780,7 @@ footer a:hover { color: var(--gucci-black); }
 <div class="checkout-overlay" id="myOrdersOverlay">
   <div class="checkout-container" style="max-width: 720px;">
     <div class="checkout-header">
-      <h2>✦ My Orders & Account</h2>
+      <h2>My Orders & Account</h2>
       <button class="close-checkout" onclick="closeMyOrdersModal()" title="Close">✕</button>
     </div>
 
@@ -2229,7 +2226,7 @@ async function submitNotifyStock(e) {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.textContent = '🔔 Notify Me on WhatsApp →';
+      btn.textContent = 'Notify Me on WhatsApp →';
     }
   }
 }
@@ -2452,7 +2449,7 @@ function openProductDetail(product) {
        </div>`
     : `<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
          <span class="stock-out-badge" style="width:auto; padding:10px 18px;">Out of Stock</span>
-         <button class="notify-stock-btn" style="width:auto; padding:11px 18px; font-size:11px;" id="detailNotifyBtn">🔔 Notify Me on WhatsApp</button>
+         <button class="notify-stock-btn" style="width:auto; padding:11px 18px; font-size:11px;" id="detailNotifyBtn">Notify Me on WhatsApp</button>
        </div>`;
 
   body.innerHTML = `
@@ -2468,7 +2465,7 @@ function openProductDetail(product) {
       <p class="detail-desc">${pDesc}</p>
       ${pNotes ? `<div style="font-size:13px; line-height:1.6; color:var(--gucci-black); margin-bottom:14px;"><strong>Notes & Profile:</strong> ${pNotes}</div>` : ''}
       <div class="detail-disclaimer-box">
-        <strong>✦ Product Disclaimer & Safety Information</strong>
+        <strong>Product Disclaimer & Safety Information</strong>
         ${pDisclaimer}
       </div>
       ${actionButtonsHtml}
@@ -2987,11 +2984,11 @@ const POLICIES = {
       <h4>3. Damaged, Leaking, or Wrong Product</h4>
       <p>A replacement or refund is eligible <strong>only</strong> if you receive a physically damaged, leaking, or wrong product. To claim this:</p>
       <p>• You must report the issue within <strong>48 hours of delivery</strong> via WhatsApp (+91 94249 22807) or email (the.untitled.369@gmail.com).<br>
-• A <strong>clear, uncut 360-degree unboxing video</strong> starting from showing the intact shipping label before opening the package is mandatory. Claims without a proper unboxing video will not be accepted.</p>
+- A <strong>clear, uncut 360-degree unboxing video</strong> starting from showing the intact shipping label before opening the package is mandatory. Claims without a proper unboxing video will not be accepted.</p>
       <h4>4. Refund Processing</h4>
       <p>Once your claim is verified and approved (within 24 to 48 hours):</p>
       <p>• <strong>Prepaid Orders:</strong> Approved refunds are credited back to the original payment method within <strong>5 to 7 business days</strong>.<br>
-• <strong>Cash on Delivery (COD) Orders:</strong> Approved refunds are transferred via UPI or bank transfer within <strong>5 to 7 business days</strong> after verifying your account details. Please note that the ₹50 COD handling fee is non-refundable unless the wrong or damaged item was shipped by us.</p>
+- <strong>Cash on Delivery (COD) Orders:</strong> Approved refunds are transferred via UPI or bank transfer within <strong>5 to 7 business days</strong> after verifying your account details. Please note that the ₹50 COD handling fee is non-refundable unless the wrong or damaged item was shipped by us.</p>
     `
   }
 };
@@ -3047,10 +3044,7 @@ function renderOfferBanner(text, active = true) {
   for (let i = 0; i < 8; i++) {
     const item = document.createElement('span');
     item.className = 'offer-marquee-item';
-    const star = document.createElement('span');
-    star.className = 'star-accent';
-    star.textContent = '✦';
-    item.append(star, ' ' + cleanText);
+    item.textContent = cleanText;
     track.append(item);
   }
 }
@@ -3090,7 +3084,7 @@ function updateDiscoverySection(d) {
     if (typeof d.imageUrl === 'string' && /^https:\/\//i.test(d.imageUrl)) {
       visualBox.innerHTML = `<img src="${d.imageUrl}" alt="${dName}" style="width:210px; height:210px; object-fit:contain; border-radius:2px;">`;
     } else {
-      visualBox.textContent = '✦ ✦ ✦';
+      visualBox.textContent = dSize;
     }
   }
 
@@ -3130,7 +3124,7 @@ function updateDiscoverySection(d) {
       outBadge.style.width = 'auto';
       outBadge.style.padding = '10px 18px';
 
-      const notifyBtn = element('button', 'notify-stock-btn', '🔔 Notify Me on WhatsApp');
+      const notifyBtn = element('button', 'notify-stock-btn', 'Notify Me on WhatsApp');
       notifyBtn.style.width = 'auto';
       notifyBtn.style.padding = '10px 18px';
       notifyBtn.onclick = () => window.openNotifyModal(dName, dSize);
@@ -3260,7 +3254,7 @@ function drawProducts(products) {
       const outWrap = element('div', 'stock-out-wrap');
       outWrap.append(element('div', 'stock-out-badge', 'Out of Stock'));
 
-      const notifyBtn = element('button', 'notify-stock-btn', '🔔 Notify Me on WhatsApp');
+      const notifyBtn = element('button', 'notify-stock-btn', 'Notify Me on WhatsApp');
       notifyBtn.onclick = () => window.openNotifyModal(pName, pSize);
       outWrap.append(notifyBtn);
 
@@ -3533,7 +3527,6 @@ try {
   onAuthStateChanged(auth, user => {
     window.currentNoxUser = user || null;
 
-    const navText = document.getElementById('navAccountText');
     const drawerLoggedOut = document.getElementById('drawerLoggedOut');
     const drawerLoggedIn = document.getElementById('drawerLoggedIn');
     const ordersLoggedOutView = document.getElementById('ordersLoggedOutView');
@@ -3541,10 +3534,6 @@ try {
     const checkoutOverlay = document.getElementById('checkoutOverlay');
 
     if (user) {
-      const cleanName = (user.displayName || 'My Orders').replace(/^(mr|mrs|ms|dr)\.?\s+/i, '').trim();
-      const firstName = cleanName.split(' ')[0] || 'My Orders';
-      if (navText) navText.textContent = firstName;
-
       if (drawerLoggedOut) drawerLoggedOut.style.display = 'none';
       if (drawerLoggedIn) drawerLoggedIn.style.display = 'block';
       document.getElementById('drawerUserName').textContent = user.displayName || 'Customer';
@@ -3565,7 +3554,6 @@ try {
 
       window.loadUserOrders(user.email);
     } else {
-      if (navText) navText.textContent = 'My Orders';
       if (drawerLoggedOut) drawerLoggedOut.style.display = 'block';
       if (drawerLoggedIn) drawerLoggedIn.style.display = 'none';
       if (ordersLoggedOutView) ordersLoggedOutView.style.display = 'block';
@@ -3605,3 +3593,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </body>
 </html>
+```[cite: 3]
