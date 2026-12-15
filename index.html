@@ -3676,6 +3676,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+ const HERO_BANNER_IMAGES = [
+  "https://yahan-apni-pehli-image-ka-direct-url.jpg",
+  "https://yahan-apni-dusri-image-ka-direct-url.jpg",
+  "https://yahan-teesri-image-ka-direct-url.jpg"
+];
+
+const HERO_SLIDE_INTERVAL_MS = 2000;
+
+(function initHeroSlideshow() {
+  const wrapper = document.getElementById("heroSlides");
+  if (!wrapper || !Array.isArray(HERO_BANNER_IMAGES)) return;
+
+  const urls = HERO_BANNER_IMAGES.filter((u) => typeof u === "string" && u.trim() !== "");
+  if (urls.length === 0) return;
+
+  wrapper.innerHTML = "";
+
+  const imgs = urls.map((url, idx) => {
+    const img = document.createElement("img");
+    img.className = idx === 0 ? "hero-media-box active" : "hero-media-box";
+    img.src = url.trim();
+    img.alt = "UNTITLED Signature Fragrance Editorial";
+    wrapper.appendChild(img);
+    return img;
+  });
+
+  if (imgs.length === 1) return;
+
+  let current = 0;
+  setInterval(() => {
+    imgs[current].classList.remove("active");
+    current = (current + 1) % imgs.length;
+    imgs[current].classList.add("active");
+  }, HERO_SLIDE_INTERVAL_MS);
+})();
+
 </script>
 
 </body>
