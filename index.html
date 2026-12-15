@@ -330,7 +330,7 @@ nav {
 }
 
 .cart-trigger:hover {
-  background: var(--gucci-charcoal);
+  opacity: 0.65;
 }
 
 /* Menu Backdrop & Left Slide Drawer */
@@ -434,19 +434,54 @@ nav {
 
 .menu-wrapper .nav-links a:hover { color: var(--brand-orange); }
 
-/* ==================== HERO SECTION ==================== */
+/* ==================== GUCCI-STYLE EDITORIAL HERO SECTION ==================== */
 .hero {
-  min-height: 440px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 64px 7%;
+  position: relative;
+  width: 100%;
   background: var(--gucci-white);
   color: var(--gucci-black);
   border-bottom: 1px solid var(--gucci-border);
-  gap: 28px;
+  overflow: hidden;
+}
+
+.hero-media-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 78vh, 840px);
+  background: #141210;
+  overflow: hidden;
+}
+
+.hero-media-box {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.hero-gradient-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-overlay-content {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(32px, 6vh, 64px);
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 780px;
+  text-align: center;
+  z-index: 2;
+  color: var(--gucci-white);
 }
 
 .eyebrow {
@@ -457,42 +492,79 @@ nav {
   text-transform: uppercase;
 }
 
-.hero .eyebrow { color: var(--brand-orange); }
+.hero-overlay-content .eyebrow {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
 
-.hero h1 {
-  font-size: clamp(34px, 4.4vw, 56px);
-  line-height: 1.14;
+.hero-overlay-content h1 {
+  font-size: clamp(28px, 4vw, 50px);
+  line-height: 1.15;
   font-weight: 400;
-  color: var(--gucci-black);
-  margin: 18px 0;
+  color: var(--gucci-white);
+  margin: 12px 0 10px;
+  letter-spacing: 0.8px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
 }
 
-.hero p {
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--gucci-gray);
-  margin: 0 auto 30px;
-  max-width: 470px;
+.hero-overlay-content p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 auto 22px;
+  max-width: 480px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
 }
 
-.hero-media-wrapper {
-  width: 100%;
-  max-width: 680px;
+.hero-cta-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
-.hero-media-box {
-  width: 100%;
-  max-height: 360px;
-  object-fit: cover;
+.btn-hero-glass {
+  display: inline-block;
   border-radius: 2px;
-  display: block;
-  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--gucci-black);
+  padding: 13px 28px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-.hero-media-box[src=""],
-.hero-media-box:not([src]),
-.hero-media-box[src*="YAHAN_APNA_CLOUDINARY_PHOTO_LINK_PASTE_KAREIN"] {
-  display: none;
+.btn-hero-glass:hover {
+  background: var(--gucci-black);
+  color: var(--gucci-white);
+  border-color: var(--gucci-black);
+}
+
+.btn-hero-outline {
+  display: inline-block;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(4px);
+  color: var(--gucci-white);
+  padding: 13px 26px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-hero-outline:hover {
+  background: var(--gucci-white);
+  color: var(--gucci-black);
+  border-color: var(--gucci-white);
 }
 
 /* Buttons */
@@ -1306,8 +1378,7 @@ footer a:hover { color: var(--gucci-black); }
 
 @media(max-width: 850px) {
   .products { grid-template-columns: repeat(2, 1fr); }
-  .hero { text-align: center; }
-  .hero p { margin-inline: auto; }
+  .hero-media-wrapper { height: 64vh; min-height: 420px; }
   footer { grid-template-columns: 1fr 1fr; }
   .checkout-grid { grid-template-columns: 1fr; }
   .product-detail-grid { grid-template-columns: 1fr; }
@@ -1323,6 +1394,11 @@ footer a:hover { color: var(--gucci-black); }
   .nav-brand-tm { font-size: 7px; margin-left: 1px; }
   .nav-search-btn { padding: 7px; }
   .cart-trigger { padding: 8px 11px; font-size: 10px; gap: 5px; }
+  .hero-media-wrapper { height: 58vh; min-height: 380px; }
+  .hero-media-box { object-position: center 18%; }
+  .hero-overlay-content h1 { font-size: 24px; }
+  .hero-overlay-content p { font-size: 13px; margin-bottom: 16px; }
+  .btn-hero-glass, .btn-hero-outline { padding: 11px 20px; font-size: 10px; }
   .shop-controls-bar { flex-direction: column; align-items: stretch; }
   .products { grid-template-columns: 1fr 1fr; gap: 12px; }
   .product { padding: 10px; }
@@ -1461,22 +1537,25 @@ footer a:hover { color: var(--gucci-black); }
   </ul>
 </div>
 
-<!-- Hero Section -->
+<!-- ==================== GUCCI-STYLE FULL-BLEED EDITORIAL HERO ==================== -->
 <header class="hero">
-  <div>
-    <div class="eyebrow">U N T I T L E D</div>
-    <h1>No Labels, No Boundaries,<br>No Predefined Identity</h1>
-    <p>
-      Discover your everyday identity.
-      A lifestyle collection designed to make every moment memorable.
-    </p>
-    <a class="btn" href="#shop">Explore Collection →</a>
-  </div>
   <div class="hero-media-wrapper">
     <img 
       class="hero-media-box" 
-      src="YAHAN_APNA_CLOUDINARY_PHOTO_LINK_PASTE_KAREIN" 
-      alt="UNTITLED Lifestyle Editorial">
+      src="hero.jpg" 
+      alt="UNTITLED Signature Fragrance Editorial">
+    <div class="hero-gradient-scrim"></div>
+    <div class="hero-overlay-content">
+      <div class="eyebrow">U N T I T L E D</div>
+      <h1>No Labels, No Boundaries,<br>No Predefined Identity</h1>
+      <p>
+        Discover your everyday identity. A curated fragrance collection designed to make every moment memorable.
+      </p>
+      <div class="hero-cta-group">
+        <a class="btn-hero-glass" href="#shop">Explore Collection</a>
+        <a class="btn-hero-outline" href="#discovery">Discovery Box</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1589,8 +1668,8 @@ footer a:hover { color: var(--gucci-black); }
 
 <div class="legal">
   © 2026 UNTITLED. All rights reserved.<br>
-  <a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms & Conditions</a> · 
-  <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a> · 
+  <a href="/terms">Terms & Conditions</a> · 
+  <a href="/privacy-policy">Privacy Policy</a> · 
   <a href="javascript:void(0)" onclick="openPolicyModal('shipping')">Shipping Policy</a> · 
   <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Cancellation, Return & Refund Policy</a>
 </div>
@@ -1955,6 +2034,7 @@ async function applyCouponCode() {
 
     appliedCoupon = {
       code: rule.code || code,
+      collection: rule._collection || 'coupons',
       creator: rule.creator || '',
       type: rule.type || 'flat',
       value: Number(rule.value) || 0,
@@ -2815,7 +2895,7 @@ async function handlePlaceOrder(e) {
     }
 
     if (activeCouponSnapshot && typeof window.recordCouponUsageInFirestore === 'function') {
-      await window.recordCouponUsageInFirestore(activeCouponSnapshot.code, grandTotal);
+      await window.recordCouponUsageInFirestore(activeCouponSnapshot.code, grandTotal, activeCouponSnapshot.collection);
     }
 
     const emailData = {
@@ -3296,25 +3376,40 @@ try {
     renderOfferBanner('UPTO 50% OFF ON FIRST ORDER', true);
   });
 
-  // Fetch Coupon Document from Firestore coupons/{CODE}
+  // Fetch Coupon Document from Firestore coupons/{CODE} with promo_codes/{CODE} fallback
   window.fetchCouponFromFirestore = async function(code) {
     const cleanCode = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
     if (!cleanCode) return null;
-    const snap = await getDoc(doc(db, 'coupons', cleanCode));
-    if (!snap.exists()) return null;
-    return { id: snap.id, ...snap.data() };
+
+    const couponSnap = await getDoc(doc(db, 'coupons', cleanCode));
+    if (couponSnap.exists()) {
+      return { id: couponSnap.id, _collection: 'coupons', ...couponSnap.data() };
+    }
+
+    const promoSnap = await getDoc(doc(db, 'promo_codes', cleanCode));
+    if (promoSnap.exists()) {
+      return { id: promoSnap.id, _collection: 'promo_codes', ...promoSnap.data() };
+    }
+
+    return null;
   };
 
-  // Increment usageCount & totalRevenue on Firestore coupons/{CODE}
-  window.recordCouponUsageInFirestore = async function(code, orderTotal) {
+  // Increment usageCount & totalRevenue on Firestore coupons/{CODE} or promo_codes/{CODE}
+  window.recordCouponUsageInFirestore = async function(code, orderTotal, targetCollection = 'coupons') {
     const cleanCode = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
     if (!cleanCode) return;
     try {
-      await updateDoc(doc(db, 'coupons', cleanCode), {
-        usageCount: increment(1),
-        totalRevenue: increment(Number(orderTotal) || 0),
-        updatedAt: serverTimestamp()
-      });
+      if (targetCollection === 'promo_codes') {
+        await updateDoc(doc(db, 'promo_codes', cleanCode), {
+          usageCount: increment(1)
+        });
+      } else {
+        await updateDoc(doc(db, 'coupons', cleanCode), {
+          usageCount: increment(1),
+          totalRevenue: increment(Number(orderTotal) || 0),
+          updatedAt: serverTimestamp()
+        });
+      }
     } catch (err) {
       console.error('Failed to update coupon usage stats:', err);
     }
@@ -3592,4 +3687,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </body>
 </html>
-```[cite: 3, 4]
