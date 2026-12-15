@@ -444,21 +444,17 @@ nav {
   overflow: hidden;
 }
 
-.hero-media-wrapper {
-  position: relative;
-  width: 100%;
-  height: clamp(460px, 78vh, 840px);
-  background: #141210;
-  overflow: hidden;
+.hero-media-wrapper .hero-media-box {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
 }
 
-.hero-media-box {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  display: block;
+.hero-media-wrapper .hero-media-box.active {
+  opacity: 1;
 }
+
 
 .hero-gradient-scrim {
   position: absolute;
@@ -1538,26 +1534,23 @@ footer a:hover { color: var(--gucci-black); }
 </div>
 
 <!-- ==================== GUCCI-STYLE FULL-BLEED EDITORIAL HERO ==================== -->
-<header class="hero">
-  <div class="hero-media-wrapper">
-    <img 
-      class="hero-media-box" 
-      src="hero.jpg" 
-      alt="UNTITLED Signature Fragrance Editorial">
-    <div class="hero-gradient-scrim"></div>
-    <div class="hero-overlay-content">
-      <div class="eyebrow">U N T I T L E D</div>
-      <h1>No Labels, No Boundaries,<br>No Predefined Identity</h1>
-      <p>
-        Discover your everyday identity. A curated fragrance collection designed to make every moment memorable.
-      </p>
-      <div class="hero-cta-group">
-        <a class="btn-hero-glass" href="#shop">Explore Collection</a>
-        <a class="btn-hero-outline" href="#discovery">Discovery Box</a>
-      </div>
+ <!-- ================== GUCCI-STYLE FULL-BLEED EDITORIAL HERO ================== -->
+<header class="hero" id="untitledHero">
+  <div class="hero-media-wrapper" id="heroSlides">
+    <img class="hero-media-box" src="hero.jpg" alt="UNTITLED Signature Fragrance Editorial">
+  </div>
+  <div class="hero-gradient-scrim"></div>
+  <div class="hero-overlay-content">
+    <div class="eyebrow">U N T I T L E D</div>
+    <h1>No Labels, No Boundaries,<br>No Predefined Identity</h1>
+    <p>Discover your everyday identity. A curated fragrance collection designed to make every moment memorable.</p>
+    <div class="hero-cta-group">
+      <a class="btn-hero-glass" href="#shop">Explore Collection</a>
+      <a class="btn-hero-outline" href="#discovery">Discovery Box</a>
     </div>
   </div>
 </header>
+
 
 <div class="features">
   <span>Curated Lifestyle</span>
