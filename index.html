@@ -434,12 +434,12 @@ nav {
 
 .menu-wrapper .nav-links a:hover { color: var(--brand-orange); }
 
-/* ==================== GUCCI-STYLE EDITORIAL HERO SECTION ==================== */
+/* ==================== FULL-IMAGE EDITORIAL HERO SECTION ==================== */
 .hero {
   position: relative;
   width: 100%;
-  background: var(--gucci-white);
-  color: var(--gucci-black);
+  background: var(--gucci-black);
+  color: var(--gucci-white);
   border-bottom: 1px solid var(--gucci-border);
   overflow: hidden;
 }
@@ -447,51 +447,47 @@ nav {
 .hero-media-wrapper {
   position: relative;
   width: 100%;
-  height: clamp(460px, 78vh, 840px);
-  background: #141210;
+  min-height: 360px;
+  background: #0b0b0c;
   overflow: hidden;
 }
 
 .hero-media-wrapper .hero-media-box {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  display: none;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  display: block;
-  opacity: 0;
-  transition: opacity 0.55s ease-in-out;
-  will-change: opacity;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  object-position: center center;
+  margin: 0 auto;
 }
 
 .hero-media-wrapper .hero-media-box.active {
-  opacity: 1;
-}
-
-.hero-gradient-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.68) 0%,
-    rgba(0, 0, 0, 0.22) 42%,
-    rgba(0, 0, 0, 0.04) 100%
-  );
-  pointer-events: none;
-  z-index: 1;
+  display: block;
 }
 
 .hero-overlay-content {
   position: absolute;
   left: 50%;
-  bottom: clamp(32px, 6vh, 64px);
+  bottom: clamp(24px, 5vh, 52px);
   transform: translateX(-50%);
   width: 92%;
   max-width: 780px;
   text-align: center;
   z-index: 2;
   color: var(--gucci-white);
+  pointer-events: none;
+}
+
+.hero-overlay-content h1 {
+  font-size: clamp(24px, 3.8vw, 46px);
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--gucci-white);
+  margin: 0;
+  letter-spacing: 0.8px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
 }
 
 .eyebrow {
@@ -500,81 +496,6 @@ nav {
   font-weight: 600;
   font-size: 11px;
   text-transform: uppercase;
-}
-
-.hero-overlay-content .eyebrow {
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
-}
-
-.hero-overlay-content h1 {
-  font-size: clamp(28px, 4vw, 50px);
-  line-height: 1.15;
-  font-weight: 400;
-  color: var(--gucci-white);
-  margin: 12px 0 10px;
-  letter-spacing: 0.8px;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
-}
-
-.hero-overlay-content p {
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.88);
-  margin: 0 auto 22px;
-  max-width: 480px;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
-}
-
-.hero-cta-group {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.btn-hero-glass {
-  display: inline-block;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--gucci-black);
-  padding: 13px 28px;
-  font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  border: 1px solid rgba(255, 255, 255, 0.94);
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.btn-hero-glass:hover {
-  background: var(--gucci-black);
-  color: var(--gucci-white);
-  border-color: var(--gucci-black);
-}
-
-.btn-hero-outline {
-  display: inline-block;
-  border-radius: 2px;
-  background: rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(4px);
-  color: var(--gucci-white);
-  padding: 13px 26px;
-  font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.btn-hero-outline:hover {
-  background: var(--gucci-white);
-  color: var(--gucci-black);
-  border-color: var(--gucci-white);
 }
 
 /* Buttons */
@@ -1388,7 +1309,6 @@ footer a:hover { color: var(--gucci-black); }
 
 @media(max-width: 850px) {
   .products { grid-template-columns: repeat(2, 1fr); }
-  .hero-media-wrapper { height: 64vh; min-height: 420px; }
   footer { grid-template-columns: 1fr 1fr; }
   .checkout-grid { grid-template-columns: 1fr; }
   .product-detail-grid { grid-template-columns: 1fr; }
@@ -1404,11 +1324,7 @@ footer a:hover { color: var(--gucci-black); }
   .nav-brand-tm { font-size: 7px; margin-left: 1px; }
   .nav-search-btn { padding: 7px; }
   .cart-trigger { padding: 8px 11px; font-size: 10px; gap: 5px; }
-  .hero-media-wrapper { height: 58vh; min-height: 380px; }
-  .hero-media-wrapper .hero-media-box { object-position: center 18%; }
-  .hero-overlay-content h1 { font-size: 24px; }
-  .hero-overlay-content p { font-size: 13px; margin-bottom: 16px; }
-  .btn-hero-glass, .btn-hero-outline { padding: 11px 20px; font-size: 10px; }
+  .hero-overlay-content h1 { font-size: 22px; }
   .shop-controls-bar { flex-direction: column; align-items: stretch; }
   .products { grid-template-columns: 1fr 1fr; gap: 12px; }
   .product { padding: 10px; }
@@ -1547,20 +1463,13 @@ footer a:hover { color: var(--gucci-black); }
   </ul>
 </div>
 
-<!-- ==================== GUCCI-STYLE FULL-BLEED EDITORIAL HERO ==================== -->
+<!-- ==================== FULL-IMAGE EDITORIAL HERO ==================== -->
 <header class="hero" id="untitledHero">
   <div class="hero-media-wrapper" id="heroSlides">
     <img class="hero-media-box active" src="https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-15%20at%209.48.29%20PM.jpeg?raw=true" alt="UNTITLED Signature Fragrance Editorial">
   </div>
-  <div class="hero-gradient-scrim"></div>
   <div class="hero-overlay-content">
-    <div class="eyebrow">U N T I T L E D</div>
     <h1>No Labels, No Boundaries,<br>No Predefined Identity</h1>
-    <p>Discover your everyday identity. A curated fragrance collection designed to make every moment memorable.</p>
-    <div class="hero-cta-group">
-      <a class="btn-hero-glass" href="#shop">Explore Collection</a>
-      <a class="btn-hero-outline" href="#discovery">Discovery Box</a>
-    </div>
   </div>
 </header>
 
@@ -3714,7 +3623,7 @@ const HERO_SLIDE_INTERVAL_MS = 2000;
     return img;
   });
 
-  if (imgs.length === 1) return;
+  if (imgs.length <= 1) return;
 
   let current = 0;
   setInterval(() => {
@@ -3727,3 +3636,9 @@ const HERO_SLIDE_INTERVAL_MS = 2000;
 
 </body>
 </html>
+```[cite: 12, 13]
+
+### Aage kya karein:
+1. GitHub par `noxnectar-store/index.html` mein is poore code ko paste karke **Commit changes** dabayein[cite: 12].
+2. Jab baad mein 2–3 photos lagani hon, toh neeche `HERO_BANNER_IMAGES` array mein comma `,` laga kar naye URLs add kar dein—woh har **2 seconds** mein apne aap change hoti rahengi[cite: 12].
+3. `theuntitled.in` par **Ctrl + Shift + R** (hard refresh) karke check karein[cite: 12].
