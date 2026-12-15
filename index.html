@@ -444,17 +444,30 @@ nav {
   overflow: hidden;
 }
 
+.hero-media-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 78vh, 840px);
+  background: #141210;
+  overflow: hidden;
+}
+
 .hero-media-wrapper .hero-media-box {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
   opacity: 0;
-  transition: opacity 0.5s ease-in-out;
+  transition: opacity 0.55s ease-in-out;
+  will-change: opacity;
 }
 
 .hero-media-wrapper .hero-media-box.active {
   opacity: 1;
 }
-
 
 .hero-gradient-scrim {
   position: absolute;
@@ -466,6 +479,7 @@ nav {
     rgba(0, 0, 0, 0.04) 100%
   );
   pointer-events: none;
+  z-index: 1;
 }
 
 .hero-overlay-content {
@@ -1391,7 +1405,7 @@ footer a:hover { color: var(--gucci-black); }
   .nav-search-btn { padding: 7px; }
   .cart-trigger { padding: 8px 11px; font-size: 10px; gap: 5px; }
   .hero-media-wrapper { height: 58vh; min-height: 380px; }
-  .hero-media-box { object-position: center 18%; }
+  .hero-media-wrapper .hero-media-box { object-position: center 18%; }
   .hero-overlay-content h1 { font-size: 24px; }
   .hero-overlay-content p { font-size: 13px; margin-bottom: 16px; }
   .btn-hero-glass, .btn-hero-outline { padding: 11px 20px; font-size: 10px; }
@@ -1534,10 +1548,9 @@ footer a:hover { color: var(--gucci-black); }
 </div>
 
 <!-- ==================== GUCCI-STYLE FULL-BLEED EDITORIAL HERO ==================== -->
- <!-- ================== GUCCI-STYLE FULL-BLEED EDITORIAL HERO ================== -->
 <header class="hero" id="untitledHero">
   <div class="hero-media-wrapper" id="heroSlides">
-    <img class="hero-media-box" src="hero.jpg" alt="UNTITLED Signature Fragrance Editorial">
+    <img class="hero-media-box active" src="https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-15%20at%209.48.29%20PM.jpeg?raw=true" alt="UNTITLED Signature Fragrance Editorial">
   </div>
   <div class="hero-gradient-scrim"></div>
   <div class="hero-overlay-content">
@@ -1550,7 +1563,6 @@ footer a:hover { color: var(--gucci-black); }
     </div>
   </div>
 </header>
-
 
 <div class="features">
   <span>Curated Lifestyle</span>
@@ -3656,7 +3668,7 @@ try {
 }
 </script>
 
-<!-- ==================== HAMBURGER MENU SCRIPT ==================== -->
+<!-- ==================== HAMBURGER MENU & HERO SLIDESHOW SCRIPT ==================== -->
 <script>
 function closeMobileMenu() {
   const menuWrapper = document.getElementById('nav-menu');
@@ -3676,10 +3688,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
- const HERO_BANNER_IMAGES = [
-  "https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-15%20at%209.48.29%20PM.jpeg?raw=true",
-  "https://yahan-apni-dusri-image-ka-direct-url.jpg",
-  "https://yahan-teesri-image-ka-direct-url.jpg"
+
+// Yahan apne image URLs dalein (1, 2, 3 ya jitne chahein — har 2 seconds mein change honge)
+const HERO_BANNER_IMAGES = [
+  "https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-15%20at%209.48.29%20PM.jpeg?raw=true"
 ];
 
 const HERO_SLIDE_INTERVAL_MS = 2000;
@@ -3711,7 +3723,6 @@ const HERO_SLIDE_INTERVAL_MS = 2000;
     imgs[current].classList.add("active");
   }, HERO_SLIDE_INTERVAL_MS);
 })();
-
 </script>
 
 </body>
