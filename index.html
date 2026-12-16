@@ -1492,7 +1492,7 @@ footer a:hover { color: var(--gucci-black); }
 <!-- ==================== FULL-IMAGE EDITORIAL HERO ==================== -->
 <header class="hero" id="untitledHero">
   <div class="hero-media-wrapper" id="heroSlides">
-    <img class="hero-media-box active" src="https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-15%20at%2011.47.33%20PM.jpeg?raw=true" alt="UNTITLED Signature Fragrance Editorial">
+    <img class="hero-media-box active" src="https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-16%20at%203.47.46%20PM.jpeg?raw=true" alt="UNTITLED Signature Fragrance Editorial">
   </div>
   <div class="hero-gradient-scrim"></div>
   <div class="hero-overlay-content">
@@ -1604,7 +1604,7 @@ footer a:hover { color: var(--gucci-black); }
     <h3>Contact</h3>
     <a href="https://wa.me/919424922807" target="_blank" rel="noopener noreferrer">WhatsApp: +91 94249 22807</a>
     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=the.untitled.369@gmail.com" target="_blank" rel="noopener noreferrer">Gmail: the.untitled.369@gmail.com</a>
-    <a href="https://www.instagram.com/noxnectar.official/" target="_blank" rel="noopener noreferrer">Instagram: @noxnectar.official</a>
+    <a href="https://www.instagram.com/Noxnectar.official/" target="_blank" rel="noopener noreferrer">Instagram: @Noxnectar.official</a>
   </div>
 </footer>
 
@@ -3605,7 +3605,7 @@ try {
 }
 </script>
 
-<!-- ==================== HAMBURGER MENU & HERO SLIDESHOW SCRIPT ==================== -->
+<!-- ==================== HAMBURGER MENU & RESPONSIVE HERO SLIDESHOW SCRIPT ==================== -->
 <script>
 function closeMobileMenu() {
   const menuWrapper = document.getElementById('nav-menu');
@@ -3626,39 +3626,66 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Yahan apne image URLs dalein (1, 2, 3 ya jitne chahein — har 2 seconds mein change honge)
-const HERO_BANNER_IMAGES = [
-  "https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-15%20at%2011.47.33%20PM.jpeg?raw=true"
+const MOBILE_HERO_IMAGES = [
+  "https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-16%20at%203.40.09%20PM.jpeg?raw=true",
+  "https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-16%20at%201.50.53%20PM.jpeg?raw=true"
+];
+
+const DESKTOP_HERO_IMAGES = [
+  "https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-16%20at%203.47.46%20PM.jpeg?raw=true"
 ];
 
 const HERO_SLIDE_INTERVAL_MS = 2000;
 
 (function initHeroSlideshow() {
   const wrapper = document.getElementById("heroSlides");
-  if (!wrapper || !Array.isArray(HERO_BANNER_IMAGES)) return;
+  if (!wrapper) return;
 
-  const urls = HERO_BANNER_IMAGES.filter((u) => typeof u === "string" && u.trim() !== "");
-  if (urls.length === 0) return;
+  const mobileQuery = window.matchMedia("(max-width: 767px)");
+  let slideTimer = null;
 
-  wrapper.innerHTML = "";
-
-  const imgs = urls.map((url, idx) => {
-    const img = document.createElement("img");
-    img.className = idx === 0 ? "hero-media-box active" : "hero-media-box";
-    img.src = url.trim();
-    img.alt = "UNTITLED Signature Fragrance Editorial";
-    wrapper.appendChild(img);
-    return img;
+  [...MOBILE_HERO_IMAGES, ...DESKTOP_HERO_IMAGES].forEach((url) => {
+    const preload = new Image();
+    preload.src = url.trim();
   });
 
-  if (imgs.length <= 1) return;
+  function renderSlides() {
+    if (slideTimer) {
+      clearInterval(slideTimer);
+      slideTimer = null;
+    }
 
-  let current = 0;
-  setInterval(() => {
-    imgs[current].classList.remove("active");
-    current = (current + 1) % imgs.length;
-    imgs[current].classList.add("active");
-  }, HERO_SLIDE_INTERVAL_MS);
+    const activeList = mobileQuery.matches ? MOBILE_HERO_IMAGES : DESKTOP_HERO_IMAGES;
+    const urls = activeList.filter((u) => typeof u === "string" && u.trim() !== "");
+    if (urls.length === 0) return;
+
+    wrapper.innerHTML = "";
+
+    const imgs = urls.map((url, idx) => {
+      const img = document.createElement("img");
+      img.className = idx === 0 ? "hero-media-box active" : "hero-media-box";
+      img.src = url.trim();
+      img.alt = "UNTITLED Signature Fragrance Editorial";
+      wrapper.appendChild(img);
+      return img;
+    });
+
+    if (imgs.length <= 1) return;
+
+    let current = 0;
+    slideTimer = setInterval(() => {
+      imgs[current].classList.remove("active");
+      current = (current + 1) % imgs.length;
+      imgs[current].classList.add("active");
+    }, HERO_SLIDE_INTERVAL_MS);
+  }
+
+  renderSlides();
+  if (typeof mobileQuery.addEventListener === "function") {
+    mobileQuery.addEventListener("change", renderSlides);
+  } else {
+    window.addEventListener("resize", renderSlides);
+  }
 })();
 </script>
 
