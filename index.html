@@ -3089,6 +3089,16 @@ function element(tag, className, value) {
   return el;
 }
 
+function getProductOrderValue(p) {
+  const raw = p && p.order !== undefined && p.order !== null && p.order !== ''
+    ? p.order
+    : (p && p.priority !== undefined && p.priority !== null && p.priority !== ''
+      ? p.priority
+      : (p && p.position !== undefined && p.position !== null && p.position !== '' ? p.position : NaN));
+  const num = Number(raw);
+  return Number.isFinite(num) ? num : Infinity;
+}
+
 /* ==================== LIVE RUNNING OFFER BANNER UPDATER ==================== */
 function renderOfferBanner(text, active = true) {
   const bar = document.getElementById('offerBannerBar');
@@ -3245,12 +3255,19 @@ function updateDiscoverySection(d) {
 
 function drawProducts(products) {
   grid.replaceChildren();
-  const visible = products.filter(p => {
-    if (p.visible === false) return false;
-    const isDiscovery = String(p.id || '').toLowerCase().includes('discovery') ||
-                        String(p.name || '').toLowerCase().includes('discovery');
-    return !isDiscovery;
-  });
+  const visible = products
+    .filter(p => {
+      if (p.visible === false) return false;
+      const isDiscovery = String(p.id || '').toLowerCase().includes('discovery') ||
+                          String(p.name || '').toLowerCase().includes('discovery');
+      return !isDiscovery;
+    })
+    .sort((a, b) => {
+      const orderA = getProductOrderValue(a);
+      const orderB = getProductOrderValue(b);
+      if (orderA !== orderB) return orderA - orderB;
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
 
   if (!visible.length) {
     const emptyMsg = element('p', 'sub', 'No products are currently available. Please check back soon.');
@@ -3443,7 +3460,7 @@ try {
     }
   };
 
-  // Live Products, Discovery Box, Badges, MRP & Inventory Sync
+  // Live Products, Order (1, 2, 3...), Discovery Box, Badges, MRP & Inventory Sync
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
       window.liveProductInventory = {};
@@ -3473,6 +3490,7 @@ try {
           mrp: Number(data.mrp || 0),
           badge: String(data.badge || '').trim(),
           badgeColor: String(data.badgeColor || '').trim(),
+          order: getProductOrderValue(data),
           inStock: data.inStock !== false,
           visible: data.visible !== false
         };
