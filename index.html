@@ -1586,8 +1586,8 @@ footer a:hover { color: var(--gucci-black); }
     </div>
     <h2 id="discoveryHeading">Try All 5 Editions</h2>
     <p id="discoveryText">
-      UNTITLED Discovery Box · 5 × 8 ml · ₹499<br>
-      Experience all five curated scents before choosing your full edition.
+      <span id="discoveryBoxNameText">UNTITLED Discovery Box (5 x 8ml)</span> · <span id="discoveryBoxSizeText">5 × 8 ml</span> · <strong id="discoveryBoxPriceText" style="color:var(--gucci-black); font-size:16px;">₹499</strong><span id="discoveryBoxMrpWrap"></span><br>
+      <span id="discoveryBoxDescText">Experience all five curated scents before choosing your full edition.</span>
     </p>
     <div id="discoveryStockTag" style="font-weight:600; font-size:12px; color:var(--brand-orange); margin-top:6px; display:none;"></div>
     <div id="discoveryActions" style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
@@ -3168,13 +3168,25 @@ function updateDiscoverySection(d) {
     }
   }
 
-  const textEl = document.getElementById('discoveryText');
-  if (textEl) {
-    const descLine = d.description || 'Experience all five curated scents before choosing your full edition.';
-    const mrpMarkup = hasDiscount
+  const nameEl = document.getElementById('discoveryBoxNameText');
+  if (nameEl) nameEl.textContent = dName;
+
+  const sizeEl = document.getElementById('discoveryBoxSizeText');
+  if (sizeEl) sizeEl.textContent = dSize;
+
+  const priceEl = document.getElementById('discoveryBoxPriceText');
+  if (priceEl) priceEl.textContent = priceStr;
+
+  const mrpWrapEl = document.getElementById('discoveryBoxMrpWrap');
+  if (mrpWrapEl) {
+    mrpWrapEl.innerHTML = hasDiscount
       ? ` <span style="color:#9a9a9a; text-decoration:line-through; font-size:13px;">₹${mrp.toLocaleString('en-IN')}</span> <span class="discount-pill" style="margin-left:4px;">${discountPct}% OFF</span>`
       : '';
-    textEl.innerHTML = `${dName} · ${dSize} · <strong style="color:var(--gucci-black); font-size:16px;">${priceStr}</strong>${mrpMarkup}<br>${descLine}`;
+  }
+
+  const descEl = document.getElementById('discoveryBoxDescText');
+  if (descEl) {
+    descEl.textContent = d.description || 'Experience all five curated scents before choosing your full edition.';
   }
 
   const stockTag = document.getElementById('discoveryStockTag');
@@ -3192,7 +3204,7 @@ function updateDiscoverySection(d) {
     actionsEl.replaceChildren();
 
     if (available && Number.isFinite(price)) {
-      const buyBtn = element('button', 'btn', `Buy Discovery Box — ${priceStr} →`);
+      const buyBtn = element('button', 'btn', `Buy ${dName} — ${priceStr} →`);
       buyBtn.onclick = () => window.buyNow(dName, price, dSize, mrp);
 
       const bagBtn = element('button', 'btn-outline', '+ Add to Bag');
@@ -3290,7 +3302,7 @@ function drawProducts(products) {
 
     const infoBlock = element('div', 'product-info-block');
     infoBlock.append(element('h3', '', pName));
-    infoBlock.append(element('p', '', p.description || 'Curated edition'));
+    infoBlock.append(element('p', '', p.description || ''));
 
     const metaRow = element('div', 'product-meta-row');
     metaRow.append(element('span', 'size', pSize));
