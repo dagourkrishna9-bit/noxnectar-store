@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNTITLED | Lifestyle Brand Online</title>
 <link rel="canonical" href="https://theuntitled.in/">
-<link rel="icon" type="image/jpeg" sizes="48x48" href="https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-16%20at%2012.51.11%20AM.jpeg?raw=true">
-<link rel="icon" type="image/jpeg" sizes="192x192" href="https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-16%20at%2012.51.11%20AM.jpeg?raw=true">
-<link rel="apple-touch-icon" href="https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-16%20at%2012.51.11%20AM.jpeg?raw=true">
-<link rel="shortcut icon" href="https://github.com/dagourkrishna9-bit/noxnectar-store/blob/main/WhatsApp%20Image%202026-12-16%20at%2012.51.11%20AM.jpeg?raw=true">
+<link rel="icon" type="image/jpeg" sizes="48x48" href="https://raw.githubusercontent.com/dagourkrishna9-bit/noxnectar-store/main/WhatsApp%20Image%202026-12-16%20at%2012.51.11%20AM.jpeg">
+<link rel="icon" type="image/jpeg" sizes="192x192" href="https://raw.githubusercontent.com/dagourkrishna9-bit/noxnectar-store/main/WhatsApp%20Image%202026-12-16%20at%2012.51.11%20AM.jpeg">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/dagourkrishna9-bit/noxnectar-store/main/WhatsApp%20Image%202026-12-16%20at%2012.51.11%20AM.jpeg">
+<link rel="shortcut icon" href="https://raw.githubusercontent.com/dagourkrishna9-bit/noxnectar-store/main/WhatsApp%20Image%202026-12-16%20at%2012.51.11%20AM.jpeg">
 
 <meta name="description" content="Shop UNTITLED online at theuntitled.in. No Labels, No Boundaries, No Predefined Identity. Discover curated lifestyle essentials, Eau De Parfum scents, and our 5x8ml Discovery Box with free prepaid shipping. WhatsApp: +91 94249 22807.">
 <meta name="robots" content="index, follow">
@@ -2287,14 +2287,8 @@ async function submitNotifyStock(e) {
 
 function getLiveStockInfo(name) {
   const key = String(name || '').trim().toLowerCase();
-  if (window.liveProductInventory[key]) {
-    return window.liveProductInventory[key];
-  }
-  if (key.includes('discovery')) {
-    const foundKey = Object.keys(window.liveProductInventory).find(k => k.includes('discovery'));
-    if (foundKey) return window.liveProductInventory[foundKey];
-  }
-  return null;
+  if (!key) return null;
+  return window.liveProductInventory[key] || null;
 }
 
 function addToCart(name, price, size = '100 ml', mrp = 0) {
