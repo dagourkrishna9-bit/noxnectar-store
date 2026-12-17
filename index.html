@@ -1000,6 +1000,103 @@ footer a:hover { color: var(--gucci-black); }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
+/* ==================== FULL-PAGE PRODUCT DETAIL VIEW ==================== */
+#productDetailOverlay {
+  background: var(--gucci-white);
+  backdrop-filter: none;
+  padding: 0;
+  z-index: 995;
+}
+
+#productDetailOverlay .full-page-detail-container {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--gucci-white);
+}
+
+.detail-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--gucci-white);
+  border-bottom: 1px solid var(--gucci-border);
+  padding: 16px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--gucci-border);
+  color: var(--gucci-black);
+  padding: 9px 14px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.detail-back-btn:hover {
+  background: var(--gucci-black);
+  color: var(--gucci-white);
+  border-color: var(--gucci-black);
+}
+
+.detail-topbar-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gucci-gray);
+}
+
+.share-product-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--gucci-surface);
+  border: 1px solid var(--gucci-border);
+  color: var(--gucci-black);
+  padding: 9px 14px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.share-product-btn:hover {
+  background: var(--gucci-black);
+  color: var(--gucci-white);
+  border-color: var(--gucci-black);
+}
+
+.detail-page-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 6% 70px;
+  flex: 1;
+}
+
 .checkout-header {
   display: flex;
   justify-content: space-between;
@@ -1037,11 +1134,11 @@ footer a:hover { color: var(--gucci-black); }
 .checkout-login-gate h3 { font-size: 22px; color: var(--gucci-black); margin: 0 0 10px; }
 .checkout-login-gate p { font-size: 14px; line-height: 1.6; color: var(--gucci-gray); margin: 0 0 22px; }
 
-.product-detail-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; align-items: center; }
+.product-detail-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
 
 .detail-img-box {
   width: 100%;
-  height: 380px;
+  height: 520px;
   border-radius: 2px;
   border: 1px solid var(--gucci-border);
   overflow: hidden;
@@ -1052,47 +1149,61 @@ footer a:hover { color: var(--gucci-black); }
   position: relative;
 }
 
-.detail-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+.detail-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 24px; }
 .detail-info-col { text-align: left; }
-.detail-title { font-size: 28px; color: var(--gucci-black); margin: 4px 0 8px; }
+.detail-title { font-size: 36px; color: var(--gucci-black); margin: 6px 0 12px; letter-spacing: 0.6px; }
 
 .detail-price-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin: 12px 0 16px;
-  padding-bottom: 12px;
+  margin: 14px 0 18px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--gucci-border);
 }
 
-.detail-price { font-weight: 600; font-size: 24px; color: var(--gucci-black); }
+.detail-price { font-weight: 600; font-size: 28px; color: var(--gucci-black); }
 
 .detail-size-badge {
   background: var(--gucci-surface);
   border: 1px solid var(--gucci-border);
   color: var(--gucci-black);
-  padding: 4px 12px;
+  padding: 5px 12px;
   border-radius: 2px;
   font-weight: 600;
   font-size: 11px;
   letter-spacing: 0.8px;
 }
 
-.detail-desc { font-size: 14px; line-height: 1.7; color: var(--gucci-black); margin-bottom: 16px; }
+.detail-desc { font-size: 15px; line-height: 1.8; color: var(--gucci-black); margin-bottom: 18px; }
 
 .detail-disclaimer-box {
   background: var(--gucci-surface);
   border: 1px solid var(--gucci-border);
   border-radius: 2px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--gucci-gray);
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .detail-disclaimer-box strong { color: var(--gucci-black); display: block; margin-bottom: 4px; font-size: 12px; }
+
+.detail-share-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.share-feedback-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-orange);
+}
 
 .checkout-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
 
@@ -1365,8 +1476,10 @@ footer a:hover { color: var(--gucci-black); }
   .products { grid-template-columns: repeat(2, 1fr); }
   footer { grid-template-columns: 1fr 1fr; }
   .checkout-grid { grid-template-columns: 1fr; }
-  .product-detail-grid { grid-template-columns: 1fr; }
-  .detail-img-box { height: 280px; }
+  .product-detail-grid { grid-template-columns: 1fr; gap: 24px; }
+  .detail-img-box { height: 340px; }
+  .detail-page-inner { padding: 24px 5% 60px; }
+  .detail-title { font-size: 28px; }
 }
 
 @media(max-width: 520px) {
@@ -1391,6 +1504,8 @@ footer a:hover { color: var(--gucci-black); }
   .discovery { flex-direction: column; text-align: center; padding: 30px 20px; }
   footer { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
+  .detail-topbar { padding: 12px 4%; }
+  .detail-topbar-title { display: none; }
 }
 </style>
 </head>
@@ -1649,14 +1764,28 @@ footer a:hover { color: var(--gucci-black); }
   <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Cancellation, Return & Refund Policy</a>
 </div>
 
-<!-- ==================== PRODUCT DETAIL & DISCLAIMER MODAL ==================== -->
+<!-- ==================== FULL-PAGE PRODUCT DETAIL & SHARE VIEW ==================== -->
 <div class="checkout-overlay" id="productDetailOverlay">
-  <div class="checkout-container" style="max-width: 780px;">
-    <div class="checkout-header">
-      <h2>Product Details</h2>
-      <button class="close-checkout" onclick="closeProductDetail()" title="Close">✕</button>
+  <div class="full-page-detail-container">
+    <div class="detail-topbar">
+      <button type="button" class="detail-back-btn" onclick="closeProductDetail()" title="Back to Store">
+        ← Back to Store
+      </button>
+      <div class="detail-topbar-title">UNTITLED Product Details</div>
+      <button type="button" class="share-product-btn" id="detailTopShareBtn" title="Share Product Link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        Share
+      </button>
     </div>
-    <div class="product-detail-grid" id="productDetailBody"></div>
+    <div class="detail-page-inner">
+      <div class="product-detail-grid" id="productDetailBody"></div>
+    </div>
   </div>
 </div>
 
@@ -1910,6 +2039,10 @@ const COD_CHARGE_FEE = 50;
 const DEFAULT_DISCLAIMER = "For external use only. Flammable: Keep away from heat, sparks, and open flame. Avoid spraying near eyes or irritated skin. Store in a cool, dry place away from direct sunlight. Keep out of reach of children.";
 
 window.liveProductInventory = window.liveProductInventory || {};
+window.allLoadedProducts = window.allLoadedProducts || [];
+window.activeDetailProduct = null;
+window._deepLinkHandled = false;
+
 let selectedNotifyProduct = { name: '', size: '' };
 let appliedCoupon = null;
 
@@ -1939,6 +2072,95 @@ function showToast(text) {
   window._toastTimer = setTimeout(() => {
     toast.style.display = 'none';
   }, 3000);
+}
+
+/* ==================== SHARE LINK HELPERS ==================== */
+function getProductSlug(product) {
+  if (!product) return 'item';
+  if (product.slug) return String(product.slug).trim().toLowerCase();
+  if (product.id) return String(product.id).trim();
+  return String(product.name || 'item')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function getProductShareUrl(product) {
+  const baseUrl = `${window.location.origin}${window.location.pathname}`;
+  const identifier = getProductSlug(product);
+  return `${baseUrl}?product=${encodeURIComponent(identifier)}`;
+}
+
+async function handleShareProduct(product, feedbackEl) {
+  if (!product) return;
+  const shareUrl = getProductShareUrl(product);
+  const shareData = {
+    title: `UNTITLED — ${product.name || 'Product'}`,
+    text: `Check out ${product.name || 'this edition'} at UNTITLED`,
+    url: shareUrl
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      if (feedbackEl) {
+        feedbackEl.textContent = '✓ Shared';
+        setTimeout(() => { feedbackEl.textContent = ''; }, 2500);
+      }
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    showToast('✓ Product link copied!');
+    if (feedbackEl) {
+      feedbackEl.textContent = '✓ Link copied!';
+      setTimeout(() => { feedbackEl.textContent = ''; }, 2500);
+    }
+  } catch (err) {
+    window.prompt('Copy this product link:', shareUrl);
+  }
+}
+
+function tryOpenSharedProductFromUrl(productsList) {
+  if (window._deepLinkHandled || !Array.isArray(productsList) || !productsList.length) return;
+  const params = new URLSearchParams(window.location.search);
+  const target = (params.get('product') || '').trim().toLowerCase();
+  if (!target) return;
+
+  const matched = productsList.find(p => {
+    const idMatch = String(p.id || '').trim().toLowerCase() === target;
+    const slugMatch = getProductSlug(p).toLowerCase() === target;
+    const nameMatch = String(p.name || '').trim().toLowerCase() === target;
+    return idMatch || slugMatch || nameMatch;
+  });
+
+  if (matched) {
+    window._deepLinkHandled = true;
+    const hasStockField = matched.stock !== undefined && matched.stock !== null && matched.stock !== '';
+    const stock = hasStockField ? Number(matched.stock) : NaN;
+    const available = matched.inStock !== false && (!Number.isFinite(stock) || stock > 0);
+    openProductDetail({
+      id: matched.id || '',
+      slug: matched.slug || '',
+      name: matched.name || 'UNTITLED Edition',
+      price: Number(matched.price),
+      mrp: Number(matched.mrp || 0),
+      size: matched.size || '100 ml',
+      stock: stock,
+      badge: String(matched.badge || '').trim(),
+      badgeColor: String(matched.badgeColor || '').trim(),
+      imageUrl: matched.imageUrl || '',
+      description: matched.description || '',
+      notes: matched.notes || '',
+      disclaimer: matched.disclaimer || '',
+      available: available
+    }, false);
+  }
 }
 
 /* ==================== FIRESTORE COUPON CODE HANDLERS ==================== */
@@ -2234,7 +2456,9 @@ function openNotifyModal(productName, productSize = '') {
 
 function closeNotifyModal() {
   document.getElementById('notifyStockOverlay').classList.remove('open');
-  document.body.style.overflow = '';
+  if (!document.getElementById('productDetailOverlay').classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
 }
 
 async function submitNotifyStock(e) {
@@ -2456,9 +2680,13 @@ async function checkPincodeDelivery(rawPin) {
   }
 }
 
-/* ==================== PRODUCT DETAIL MODAL ==================== */
-function openProductDetail(product) {
+/* ==================== FULL-PAGE PRODUCT DETAIL VIEW ==================== */
+function openProductDetail(product, pushUrl = true) {
+  window.activeDetailProduct = product;
+  const overlay = document.getElementById('productDetailOverlay');
   const body = document.getElementById('productDetailBody');
+  const topShareBtn = document.getElementById('detailTopShareBtn');
+
   const pName = product.name || 'UNTITLED Edition';
   const pSize = product.size || '100 ml';
   const pPrice = Number(product.price);
@@ -2484,11 +2712,11 @@ function openProductDetail(product) {
 
   const imgHtml = (typeof product.imageUrl === 'string' && /^https:\/\//i.test(product.imageUrl))
     ? `<img src="${product.imageUrl}" alt="${pName}">`
-    : `<div class="mini" style="width:110px; height:170px; font-size:13px;">UNTITLED<br>${pName}</div>`;
+    : `<div class="mini" style="width:140px; height:210px; font-size:15px;">UNTITLED<br>${pName}</div>`;
 
   const priceBlockHtml = Number.isFinite(pPrice)
     ? `<span class="detail-price">₹${pPrice.toLocaleString('en-IN')}</span>` +
-      (hasDiscount ? `<span style="font-size:15px; color:#9a9a9a; text-decoration:line-through;">₹${resolvedMrp.toLocaleString('en-IN')}</span><span class="discount-pill" style="font-size:11px; padding:4px 10px;">${discountPct}% OFF</span>` : '')
+      (hasDiscount ? `<span style="font-size:16px; color:#9a9a9a; text-decoration:line-through;">₹${resolvedMrp.toLocaleString('en-IN')}</span><span class="discount-pill" style="font-size:11px; padding:4px 10px;">${discountPct}% OFF</span>` : '')
     : `<span class="detail-price">Price on request</span>`;
 
   const stockInfoLine = Number.isFinite(liveStock)
@@ -2501,8 +2729,8 @@ function openProductDetail(product) {
 
   const actionButtonsHtml = available
     ? `<div style="display:flex; gap:12px; flex-wrap:wrap;">
-         <button class="btn" style="flex:1; min-width:140px;" id="detailBuyBtn">Buy Now →</button>
-         <button class="btn-outline" style="flex:1; min-width:140px; padding:12px 16px; font-size:11px;" id="detailAddBtn">+ Add to Bag</button>
+         <button class="btn" style="flex:1; min-width:150px;" id="detailBuyBtn">Buy Now →</button>
+         <button class="btn-outline" style="flex:1; min-width:150px; padding:12px 16px; font-size:11px;" id="detailAddBtn">+ Add to Bag</button>
        </div>`
     : `<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
          <span class="stock-out-badge" style="width:auto; padding:10px 18px;">Out of Stock</span>
@@ -2520,12 +2748,25 @@ function openProductDetail(product) {
       </div>
       ${stockInfoLine}
       <p class="detail-desc">${pDesc}</p>
-      ${pNotes ? `<div style="font-size:13px; line-height:1.6; color:var(--gucci-black); margin-bottom:14px;"><strong>Notes & Profile:</strong> ${pNotes}</div>` : ''}
+      ${pNotes ? `<div style="font-size:14px; line-height:1.65; color:var(--gucci-black); margin-bottom:16px;"><strong>Notes & Profile:</strong> ${pNotes}</div>` : ''}
       <div class="detail-disclaimer-box">
         <strong>Product Disclaimer & Safety Information</strong>
         ${pDisclaimer}
       </div>
       ${actionButtonsHtml}
+      <div class="detail-share-row">
+        <button type="button" class="share-product-btn" id="detailShareBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          Share Link
+        </button>
+        <span class="share-feedback-text" id="detailShareFeedback"></span>
+      </div>
     </div>
   `;
 
@@ -2541,20 +2782,57 @@ function openProductDetail(product) {
     const notifyBtn = document.getElementById('detailNotifyBtn');
     if (notifyBtn) {
       notifyBtn.onclick = () => {
-        closeProductDetail();
         openNotifyModal(pName, pSize);
       };
     }
   }
 
-  document.getElementById('productDetailOverlay').classList.add('open');
+  const shareFeedback = document.getElementById('detailShareFeedback');
+  const shareBtn = document.getElementById('detailShareBtn');
+  if (shareBtn) {
+    shareBtn.onclick = () => handleShareProduct(product, shareFeedback);
+  }
+  if (topShareBtn) {
+    topShareBtn.onclick = () => handleShareProduct(product, shareFeedback);
+  }
+
+  if (pushUrl && window.history && typeof window.history.pushState === 'function') {
+    const shareUrl = getProductShareUrl(product);
+    if (window.location.href !== shareUrl) {
+      window.history.pushState({ productOpen: true, product: getProductSlug(product) }, '', shareUrl);
+    }
+  }
+
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }
 
-function closeProductDetail() {
+function closeProductDetail(updateUrl = true) {
   document.getElementById('productDetailOverlay').classList.remove('open');
   document.body.style.overflow = '';
+  window.activeDetailProduct = null;
+
+  if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('product')) {
+      url.searchParams.delete('product');
+      const cleanPath = url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash;
+      window.history.replaceState({}, '', cleanPath);
+    }
+  }
 }
+
+window.addEventListener('popstate', () => {
+  const params = new URLSearchParams(window.location.search);
+  const target = params.get('product');
+  if (!target) {
+    closeProductDetail(false);
+  } else if (Array.isArray(window.allLoadedProducts) && window.allLoadedProducts.length > 0) {
+    window._deepLinkHandled = false;
+    tryOpenSharedProductFromUrl(window.allLoadedProducts);
+  }
+});
 
 function changeQty(index, delta) {
   const item = cart[index];
@@ -2606,7 +2884,9 @@ function openCheckout() {
 
 function closeCheckout() {
   document.getElementById('checkoutOverlay').classList.remove('open');
-  document.body.style.overflow = '';
+  if (!document.getElementById('productDetailOverlay').classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
 }
 
 function openMyOrdersModal() {
@@ -2619,7 +2899,9 @@ function openMyOrdersModal() {
 
 function closeMyOrdersModal() {
   document.getElementById('myOrdersOverlay').classList.remove('open');
-  document.body.style.overflow = '';
+  if (!document.getElementById('productDetailOverlay').classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
 }
 
 function openOrderConfirmModal(orderId, email, paymentId, totalAmount) {
@@ -2636,7 +2918,9 @@ function openOrderConfirmModal(orderId, email, paymentId, totalAmount) {
 
 function closeOrderConfirmModal() {
   document.getElementById('orderConfirmOverlay').classList.remove('open');
-  document.body.style.overflow = '';
+  if (!document.getElementById('productDetailOverlay').classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
 }
 
 function renderCheckoutItems() {
@@ -3061,7 +3345,9 @@ function openPolicyModal(key) {
 
 function closePolicyModal() {
   document.getElementById('policyOverlay').classList.remove('open');
-  document.body.style.overflow = '';
+  if (!document.getElementById('productDetailOverlay').classList.contains('open')) {
+    document.body.style.overflow = '';
+  }
 }
 
 updateCartBadge();
@@ -3230,6 +3516,8 @@ function updateDiscoverySection(d) {
 
     const detailBtn = element('button', 'btn-outline', 'View Details & Disclaimer');
     detailBtn.onclick = () => window.openProductDetail({
+      id: d.id || 'discovery-box',
+      slug: d.slug || '',
       name: dName,
       price: price,
       mrp: mrp,
@@ -3341,6 +3629,8 @@ function drawProducts(products) {
 
     clickableArea.append(visual, infoBlock);
     clickableArea.onclick = () => window.openProductDetail({
+      id: p.id || '',
+      slug: p.slug || '',
       name: pName,
       price: price,
       mrp: mrp,
@@ -3458,6 +3748,7 @@ try {
   onSnapshot(collection(db, 'products'), snapshot => {
     if (snapshot.empty) {
       window.liveProductInventory = {};
+      window.allLoadedProducts = [];
       grid.innerHTML = '<p class="sub" style="grid-column: 1 / -1; padding: 30px 10px;">No products are currently available. Please check back soon.</p>';
       return;
     }
@@ -3492,10 +3783,12 @@ try {
     });
 
     window.liveProductInventory = invMap;
+    window.allLoadedProducts = productList;
     drawProducts(productList);
     if (discoveryDocData) {
       updateDiscoverySection(discoveryDocData);
     }
+    tryOpenSharedProductFromUrl(productList);
 
     const checkoutOverlay = document.getElementById('checkoutOverlay');
     if (checkoutOverlay && checkoutOverlay.classList.contains('open') && window.currentNoxUser) {
