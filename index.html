@@ -1052,34 +1052,6 @@ footer a:hover { color: var(--gucci-black); }
   background: var(--gucci-surface);
 }
 
-.product-page-topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.share-product-btn {
-  background: var(--gucci-white);
-  border: 1px solid var(--gucci-black);
-  color: var(--gucci-black);
-  padding: 9px 14px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-}
-
-.share-product-btn:hover {
-  background: var(--gucci-black);
-  color: var(--gucci-white);
-}
-
 .detail-title-row {
   display: flex;
   align-items: center;
@@ -1774,17 +1746,6 @@ footer a:hover { color: var(--gucci-black); }
       <button type="button" class="product-page-back-btn" onclick="closeProductDetail()" title="Back to Store">
         ← Back to Store
       </button>
-      <div class="product-page-topbar-actions">
-        <button type="button" class="share-product-btn" id="detailShareBtn" onclick="shareActiveProduct()" title="Share Product Link">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-        </button>
-      </div>
     </div>
     <div class="product-page-inner">
       <div class="product-detail-grid" id="productDetailBody"></div>
